@@ -29,7 +29,7 @@ namespace Helper
         {
             // TODO: implement!
             // TODO: Make sure base fields are serialized for derived types.
-            return string.Empty;
+            return JsonConvert.SerializeObject(jsonObject);
         }
 
         /// <summary>
@@ -43,8 +43,7 @@ namespace Helper
             // TODO: convert json string (array) to C# instances
             // May need special treatments if it is an array.
             // TODO: Make sure base fields are deserialized for derived types.
-
-            return default;
+            return JsonConvert.DeserializeObject<T>(json);
         }
 
         /// <summary>
@@ -53,9 +52,14 @@ namespace Helper
         /// <param name="token"></param>
         /// <returns></returns>
         public static string Decode(string token)
-        { 
+        {
             // TODO: implement!
-            return default;
+            if (token == null || token == "")
+            {
+                return "";
+            }
+            byte[] bytes = System.Convert.FromBase64String(token);
+            return System.Text.Encoding.UTF8.GetString(bytes);
         }
 
         /// <summary>
@@ -64,9 +68,14 @@ namespace Helper
         /// <param name="buffer"></param>
         /// <returns></returns>
         public static string Encode(string buffer)
-        { 
+        {
             // TODO: implement!
-            return default;
+            if (buffer == null ||buffer == "")
+            {
+                return "";
+            }
+            byte[] bytes = System.Text.Encoding.UTF8.GetBytes(buffer);
+            return System.Convert.ToBase64String(bytes);
         }
 
         /// <summary>
