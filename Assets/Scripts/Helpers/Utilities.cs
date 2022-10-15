@@ -6,6 +6,7 @@ namespace Helper
 {
     public static class Utilities
     {
+        public static double side_length = 100;
         public static void NotImplMsg(string classname, string method)
         {
             Debug.LogError(classname + "::" + method + " called without implementations");
@@ -86,7 +87,10 @@ namespace Helper
         public static Vector3 FromAbsCoordinate(Point point)
         {
             // TODO: implement!
-            return default;
+            int x = point.X;
+            int y = point.Y;
+            Vector3 position = new Vector3((float)(1.732*side_length * x-((y % 2 == 0) ? 0: 1.732 / 2 * side_length)), (float)(1.5 * side_length * y), 0f);
+            return position;
         }
 
         /// <summary>
@@ -97,7 +101,20 @@ namespace Helper
         public static Point ToAbsCoordinate(Vector3 vectorPos)
         {
             // TODO: Implement
-            return default;
+            int y = (int)vectorPos.x/ (int)(1.5*side_length);
+            int x;
+            if (y % 2 == 0)
+            {
+                x = (int)vectorPos.x / (int)(1.732 * side_length);
+            }
+            else
+            {
+                x = (int)(vectorPos.x - 1.732 / 2 * side_length) / (int)(1.732 * side_length);
+            }
+            Point point = new Point();
+            point.X = x;
+            point.Y = y;
+            return point;
         }
     }
 }
