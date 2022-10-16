@@ -5,6 +5,7 @@ using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class GameController : MonoBehaviour
     public GameObject barrackTemplate;
     public GameObject towerTemplate;
     public GameObject antTemplate;
+    public Text text;
 
     ClientController clientController;
     FrontendController frontendController;
@@ -41,20 +43,84 @@ public class GameController : MonoBehaviour
     /// WARNING: Do not call directly in background thread,
     /// instead call in main thread.
     /// </summary>
-    /// <param name="datum">Instance of a frame.</param>
+    /// <param name="datum">Instance of a frame.</param>    
     public void LoadFrame(RenderDatum datum)
     {
         // TODO: read all fields required in datum
-
+        List<Ant> datumAnts = datum.Ants;
+        List<Building> datumCamps = datum.Camps;
+        List<Building> datumTowers = datum.Towers;
+        int datumCoins = datum.Coins;
+        
         // TODO: Deploy/Move(call position property setter) an ant
-
+        
+        for(int i = 0;i < ants.Count;i++)
+        {
+            AntController antController = ants[i].GetComponent<AntController>();
+            //TODO:Hitpoint,Player
+            antController.Position = datumAnts[i].Position;
+        }
+        for(int i = ants.Count;i < datumAnts.Count;i++)
+        {
+            GameObject ant = Instantiate(antTemplate);
+            AntController antController = ant.GetComponent<AntController>();
+            antController.Position= datumAnts[i].Position;
+            //TODO:Hitpoint,Player
+            ants.Add(ant);
+        }
+        
         // TODO: Deploy/Upgrade/Demolish a building
+                
+        for(int i = 0;i < defenseTowers.Count;i++)
+        {
+            TowerController towerController = defenseTowers[i].GetComponent<TowerController>();
+            switch(datumTowers[i].Type)
+            { 
+                case Building.Behavior.Demolish:
+                    towerController.Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    towerController.Deploy();
+                    break;
+             }
+            towerController.tower.attack = datumTowers[i].attack;
+        }
+        for(int i = defenseTowers.Count;i < datumTowers.Count;i++)
+        {
+            GameObject tower = Instantiate(towerTemplate);
+            TowerController towerController = tower.GetComponent<TowerController>();
+            switch(datumTowers[i].Type)
+            { 
+                case Building.Behavior.Demolish:
+                    towerController.Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    towerController.Deploy();
+                    break;
+             }
+            //TODO:
+            towerController.tower.attack = datumTowers[i].attack;
+            defenseTowers.Add(tower);
+        }
 
         // TODO: Defense tower attacking an ant 
+        for(int i = 0;i < defenseTowers.Count;i++)
+        {
+            GameObject tower = defenseTowers[i];
+            TowerController towerController = tower.GetComponent<TowerController>();
+            AntController antController = ants[towerController.tower.attack].GetComponent<AntController>();
 
+            towerController.Attack(antController,50);
+        }
         // TODO: Update number of coins and show it on screen.
+        text.text = datumCoins.ToString();
+        
     }
-
+    
     /// <summary>
     /// Helper function to initialize ants
     /// </summary>

@@ -1,12 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Helper;
 namespace Models
 {
     public class AntController : BaseController
     {
         private Ant ant;
-
+        public override Point Position
+        {
+            set
+            {
+                ant.Position = value;
+                //gameObject.transform.position = Utilities.FromAbsCoordinate(value);
+                gameObject.transform.position = new Vector3(1,1,1);
+            }
+            get { return ant.Position; }
+        }
         // TODO: Override Position property of the BaseController to implement animations
 
         /// <summary>
