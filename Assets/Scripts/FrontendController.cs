@@ -38,7 +38,8 @@ namespace Frontend
         public void HandleMessage(string buffer)
         {
             // TODO: Deserialize buffer as FrontendData
-
+            Debug.Log(buffer);
+            return;
             var msg = Helper.Utilities.Deserialize<FrontendData>(buffer);
             var _message = msg.message;
             var _payload = msg.payload;
