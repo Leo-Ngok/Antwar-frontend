@@ -7,10 +7,18 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using static Helper.FrontendData;
 
+
+
 namespace Frontend
 {
     // https://www.patrykgalach.com/2020/05/04/communication-between-unity-webgl-and-page/
     // https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html
+
+    public class BottonController : MonoBehaviour
+    {
+
+    }
+
     public class FrontendController : MonoBehaviour
     {
         ClientController clientController;
@@ -30,9 +38,43 @@ namespace Frontend
         public void HandleMessage(string buffer)
         {
             // TODO: Deserialize buffer as FrontendData
+
+            var msg = Helper.Utilities.Deserialize<FrontendData>(buffer);
+            var _message = msg.message;
+            var _payload = msg.payload;
+            //var _message = int.Parse(buffer);
+            //var _payload = "test";
+
             // TODO: implement a switch case statement for msgtype
             // But DO NOT implement the actual procedures, but instead:
             // TODO: Call the functions defined below.
+            switch (_message)
+            {
+                case MsgType.init_player_player:
+                    EstablishConnection(_payload);
+                    UnityEngine.Debug.Log("init_player_player!");
+                    break;
+                case MsgType.init_replay_player:
+                    LoadFrames(_payload);
+                    UnityEngine.Debug.Log("init_replay_player!");
+                    break;
+                case MsgType.init_spectator_player:
+                    EstablishConnection(_payload);
+                    UnityEngine.Debug.Log("init_spectator_player");
+                    break;
+                case MsgType.load_frame:
+                    recordHandler.RenderFrameAt(int.Parse(_payload));
+                    break;
+                case MsgType.load_next_frame:
+                    PlayNext();
+                    break;
+                case MsgType.load_prev_frame:
+                    PlayPrev();
+                    break;
+                default:
+                    break;
+            }
+
         }
 
         /// <summary>
@@ -43,13 +85,14 @@ namespace Frontend
         {
             string uri = Utilities.Decode(token);
             bool res = await clientController.Connect(uri);
-            if(res)
+            if (res)
             {
                 clientController.ReplyConnectionSuceed(token);
             }
             else
             {
                 // TODO: notify the user that a connection to server has failed.
+                UnityEngine.Debug.Log("Connection failed!");
             }
         }
         /// <summary>
@@ -60,6 +103,8 @@ namespace Frontend
         private void LoadFrames(string json)
         {
             // TODO: convert json to suitable format and call RecordHandler::LoadArray
+            recordHandler.LoadArray(json);
+            Resume();
         }
 
         /// <summary>
@@ -79,7 +124,7 @@ namespace Frontend
         }
 
         /// <summary>
-        /// Play the next frame "<<"
+        /// Play the prev frame "<<"
         /// </summary>
         private void PlayPrev()
         {
@@ -106,7 +151,8 @@ namespace Frontend
         /// </summary>
         private void SaveRecord()
         {
-           string record = recordHandler.DumpRecord();
+            string record = recordHandler.DumpRecord();
+            return;
             // TODO: serialize record into JSON format and send it back to frontend
         }
 
@@ -118,6 +164,7 @@ namespace Frontend
         public void DumpUserName(string self, string opponent)
         {
             // TODO: serialize the fields into JSON format and send it back to frontend
+            return;
         }
 
         /// <summary>
@@ -127,6 +174,7 @@ namespace Frontend
         public void DumpFrameCount(int count)
         {
             // TODO: serialize the fields into JSON format and send it back to frontend
+            return;
         }
 
         /// <summary>
