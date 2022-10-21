@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
-    public GameObject tileTemplate;
+    //public GameObject tileTemplate;
     public GameObject barrackTemplate;
     public GameObject towerTemplate;
     public GameObject antTemplate;
@@ -29,7 +29,7 @@ public class GameController : MonoBehaviour
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
-        ConstructTiles();
+        //ConstructTiles();
     }
     
     // Update is called once per frame
@@ -129,12 +129,12 @@ public class GameController : MonoBehaviour
         tiles = new List<GameObject>();
 
         // TODO: Augment this code snippet to spawn all tiles 
-        GameObject tile = Instantiate(tileTemplate);
-        TileController tc = tile.GetComponent<TileController>();
-        tc.GameController = this;
-        tc.Position = new Point();
-        tc.SetTileStyle(Tile.TileType.Neutral);
-        tiles.Add(tile);
+        //GameObject tile = Instantiate(tileTemplate);
+        //TileController tc = tile.GetComponent<TileController>();
+        //tc.GameController = this;
+        //tc.Position = new Point();
+        //tc.SetTileStyle(Tile.TileType.Neutral);
+        //tiles.Add(tile);
 
     }
 

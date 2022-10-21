@@ -3,68 +3,42 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 namespace Models
 {
     public class TileController : BaseController
     {
-        public Tile tile { get; set; }
-        public Material tile_self;
-        public Material tile_opponent;
-        public Material tile_neutral;
-        
-        public Material Curr { 
-            get { return this.GetComponent<MeshRenderer>().material; } 
-            set { this.GetComponent<MeshRenderer>().material = value; }
-        }
-        public GameController GameController { set; private get; }
-        /// <summary>
-        /// Overrides Position property of base class
-        /// </summary>
-        public override Point Position
-        {
-            set
-            {
-                if (tile == null) tile = new Tile();
-                tile.Position = value;
-                gameObject.transform.position = Utilities.FromAbsCoordinate(value);
-            }
-            get { return tile.Position; }
-        }
+        //TODO
+        //Use "tile" class and eventSystem to realize the thing that
+        //if one click a tile, and press space, the program will report the color of the clicked tile.
+        Tilemap tilemap;
         void Start()
-        {  
-        }
-        /// <summary>
-        /// Handle mouse click event for a tile.
-        /// Implement animations here.
-        /// </summary>
-        public void OnMouseDown()
         {
-            GameController.OnTileClick(this);
-            // TODO: (optional) display animation that the tile is being clicked.
+            tilemap = GetComponent<Tilemap>();
         }
+        void Update()
+        {
+            //If click a tile and press space, print the position of the clicked tile
+            //For explicit documentation, check "tilemap" and "tile" in Unity docs.
+            var mouse = Mouse.current;
+            if (mouse == null)
+                return;
 
-        /// <summary>
-        /// Set material (color) of the tile.
-        /// </summary>
-        /// <param name="tileType"></param>
-        public void SetTileStyle(Tile.TileType tileType)
-        {
-            tile.tileType = tileType;
-            
-            switch (tile.tileType)
+            if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
             {
-                case Tile.TileType.Self:
-                    Curr = tile_self;
-                    break;
-                case Tile.TileType.Opponent:
-                    Curr = tile_opponent;
-                    break;
-                case Tile.TileType.Neutral:
-                    Curr = tile_neutral;
-                    break;
-                default:
-                    throw new KeyNotFoundException("Unknown type key");
+                var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                Debug.Log(worldPoint);
+                var tpos = tilemap.WorldToCell(worldPoint);
+                tpos.z = 0;
+                Debug.Log("tpos: " + tpos);
+                var tile = tilemap.GetTile(tpos);
+                if (tile)
+                {
+                    Debug.Log("tile!");
+                    Debug.Log(tilemap.GetColor(tpos));
+                }
             }
         }
     }
