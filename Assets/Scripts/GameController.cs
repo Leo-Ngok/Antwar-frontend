@@ -25,6 +25,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //text = GameObject.Find("Canvas").transform.GetChild(0).gameObject.GetComponent<Text>();
         clientController = GetComponent<ClientController>();
         frontendController = GetComponent<FrontendController>();
         ants = new List<GameObject>();
@@ -122,6 +123,8 @@ public class GameController : MonoBehaviour
 
             towerController.Attack(antController,50);
         }
+
+
         // TODO: Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
         
