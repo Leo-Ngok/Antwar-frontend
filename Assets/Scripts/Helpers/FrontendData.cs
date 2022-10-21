@@ -1,6 +1,8 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
+using System.Collections.Generic;
+
 namespace Helper
 {
     /// <summary>
@@ -26,6 +28,8 @@ namespace Helper
         [JsonConverter(typeof(StringEnumConverter))]
         public MsgType message { get; set; }
         public string payload { get; set; }
+        public string token { get; set; }
+        public List<RenderDatum> replay_data { get; set; }
     }
 }
 

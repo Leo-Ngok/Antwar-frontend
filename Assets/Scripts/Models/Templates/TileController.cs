@@ -13,7 +13,6 @@ namespace Models
         //TODO
         //Use "tile" class and eventSystem to realize the thing that
         //if one click a tile, and press space, the program will report the color of the clicked tile.
-        Tilemap tilemap;
         void Start()
         {
             tilemap = GetComponent<Tilemap>();
@@ -29,15 +28,15 @@ namespace Models
             if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
             {
                 var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                Debug.Log(worldPoint);
+                Debug.Log("Concrete position: "+worldPoint);
                 var tpos = tilemap.WorldToCell(worldPoint);
                 tpos.z = 0;
-                Debug.Log("tpos: " + tpos);
+                Debug.Log("Abstract position: " + tpos);
                 var tile = tilemap.GetTile(tpos);
                 if (tile)
                 {
-                    Debug.Log("tile!");
-                    Debug.Log(tilemap.GetColor(tpos));
+                    //Debug.Log("tile!");
+                    //Debug.Log(tilemap.GetColor(tpos));
                 }
             }
         }

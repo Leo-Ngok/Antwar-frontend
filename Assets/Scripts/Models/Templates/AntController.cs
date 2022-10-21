@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Helper;
+using UnityEngine.Tilemaps;
+
 namespace Models
 {
     public class AntController : BaseController
@@ -11,11 +13,11 @@ namespace Models
         {
             set
             {
-                ant.Position = value;
-                //gameObject.transform.position = Utilities.FromAbsCoordinate(value);
-                gameObject.transform.position = new Vector3(1,1,1);
+                ant.pos = value;
+                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
+                //gameObject.transform.position = new Vector3(1,1,1);
             }
-            get { return ant.Position; }
+            get { return ant.pos; }
         }
         // TODO: Override Position property of the BaseController to implement animations
 
@@ -25,8 +27,8 @@ namespace Models
         /// <param name="hp">REMAINING Hitpoint</param>
         public void Hurt(int hp)
         {
-            ant.Hitpoint = hp;
-            if(ant.Hitpoint <= 0)
+            ant.hp = hp;
+            if(ant.hp <= 0)
             {
                 Die();
             }
@@ -38,6 +40,13 @@ namespace Models
         void Die()
         {
             // TODO: Call Destroy to hide the ant.
+        }
+
+        public void Setup(Ant ant, Tilemap tilemap)
+        {
+            this.ant = ant;
+            this.tilemap = tilemap;
+            this.Position = ant.pos;
         }
     }
 }

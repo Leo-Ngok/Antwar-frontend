@@ -11,7 +11,7 @@ namespace Helper
     [Serializable]
     public class RenderDatum
     {
-        public List<Ant> Ants { get; set; }
+        public List<Ant> ants { get; set; }
         public List<Building> Camps { get; set; }
         public List<Building> Towers { get; set; }
         public int Coins { get; set; }
@@ -21,6 +21,13 @@ namespace Helper
         /// </summary>
         public int TimeStamp { get; set; }
         // TODO: define more fields for pratical usages.
+        public RenderDatum()
+        {
+            ants = new List<Ant>();
+            Camps = new List<Building>();
+            Towers = new List<Building>();
+
+        }
     }
     /// <summary>
     /// The abstract point defined.
@@ -28,8 +35,8 @@ namespace Helper
     [Serializable]
     public class Point
     {
-        public int X { get; set; }
-        public int Y { get; set; }
+        public int x { get; set; }
+        public int y { get; set; }
     }
 }
 

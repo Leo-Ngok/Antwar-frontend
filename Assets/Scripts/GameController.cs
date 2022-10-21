@@ -5,6 +5,7 @@ using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
@@ -18,7 +19,7 @@ public class GameController : MonoBehaviour
     ClientController clientController;
     FrontendController frontendController;
     List<GameObject> ants;
-    List<GameObject> tiles;
+    public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
     // Start is called before the first frame update
@@ -47,28 +48,33 @@ public class GameController : MonoBehaviour
     public void LoadFrame(RenderDatum datum)
     {
         // TODO: read all fields required in datum
-        List<Ant> datumAnts = datum.Ants;
+        List<Ant> datumAnts = datum.ants;
         List<Building> datumCamps = datum.Camps;
         List<Building> datumTowers = datum.Towers;
         int datumCoins = datum.Coins;
-        
+        Debug.Log(datumAnts.Count);
         // TODO: Deploy/Move(call position property setter) an ant
         
-        for(int i = 0;i < ants.Count;i++)
+        for(int i = 0;i < datumAnts.Count; i++)
         {
-            AntController antController = ants[i].GetComponent<AntController>();
-            //TODO:Hitpoint,Player
-            antController.Position = datumAnts[i].Position;
+            AntController antController;
+            if (datumAnts[i].id < ants.Count)
+            {
+                antController = ants[datumAnts[i].id].GetComponent<AntController>();
+
+                antController.Position = datumAnts[i].pos;
+            } 
+            else
+            {
+                GameObject ant = Instantiate(antTemplate);
+                antController = ant.GetComponent<AntController>();
+                antController.Setup(datumAnts[i], tile);
+                //TODO:Hitpoint,Player
+                ants.Add(ant);
+            }
+            
         }
-        for(int i = ants.Count;i < datumAnts.Count;i++)
-        {
-            GameObject ant = Instantiate(antTemplate);
-            AntController antController = ant.GetComponent<AntController>();
-            antController.Position= datumAnts[i].Position;
-            //TODO:Hitpoint,Player
-            ants.Add(ant);
-        }
-        
+        return;
         // TODO: Deploy/Upgrade/Demolish a building
                 
         for(int i = 0;i < defenseTowers.Count;i++)
@@ -120,23 +126,6 @@ public class GameController : MonoBehaviour
         text.text = datumCoins.ToString();
         
     }
-    
-    /// <summary>
-    /// Helper function to initialize ants
-    /// </summary>
-    private void ConstructTiles()
-    {
-        tiles = new List<GameObject>();
-
-        // TODO: Augment this code snippet to spawn all tiles 
-        //GameObject tile = Instantiate(tileTemplate);
-        //TileController tc = tile.GetComponent<TileController>();
-        //tc.GameController = this;
-        //tc.Position = new Point();
-        //tc.SetTileStyle(Tile.TileType.Neutral);
-        //tiles.Add(tile);
-
-    }
 
     /// <summary>
     /// Handle click event (for a tile).
@@ -149,7 +138,7 @@ public class GameController : MonoBehaviour
         if (Input.GetKey(KeyCode.Space) && controller is TileController)
         {
             Point pos = controller.Position;
-            Debug.Log("Tile at (" + pos.X + ", " + pos.Y + ") clicked, the user has also pressed space key.");
+            Debug.Log("Tile at (" + pos.x + ", " + pos.y + ") clicked, the user has also pressed space key.");
         }
         // TODO: Call ClientController::SendAction to send user action to Judger.
         

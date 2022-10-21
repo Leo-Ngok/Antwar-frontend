@@ -2,11 +2,15 @@ using Helper;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+
 namespace Models
 {
     public abstract class BaseController : MonoBehaviour
     {
         private Base _base;
+
+        protected Tilemap tilemap;
         /// <summary>
         /// An example. Should be overriden in actual implementation.
         /// At least `_base' should be replaced by the data model
@@ -16,10 +20,17 @@ namespace Models
         {
             set
             {
-                _base.Position = value;
-                gameObject.transform.position = Utilities.FromAbsCoordinate(value);
+                _base.pos = value;
+                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
             }
-            get { return _base.Position; }
+            get { return _base.pos; }
+        }
+
+        public void Setup(Base _base, Tilemap tilemap)
+        {
+            this._base = _base;
+            this.tilemap = tilemap;
+            this.Position = _base.pos;
         }
     }
 }
