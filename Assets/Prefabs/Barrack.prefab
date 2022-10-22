@@ -88,6 +88,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
+  tmp: 0
 --- !u!65 &-7764312544405621422
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -112,7 +113,7 @@ GameObject:
   - component: {fileID: 8072761933468140607}
   - component: {fileID: 5225013832333369765}
   - component: {fileID: 6025883159822208736}
-  - component: {fileID: 880222442720287772}
+  - component: {fileID: 151435131}
   m_Layer: 0
   m_Name: barrack
   m_TagString: Untagged
@@ -204,19 +205,17 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!111 &880222442720287772
-Animation:
+--- !u!114 &151435131
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8274897951872345437}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: f9545c0a0c21d544f9f4aa07ac33440c, type: 2}
-  m_Animations:
-  - {fileID: 0}
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53bd68f792bc4814bbf0ac2bb83c3b35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anim: {fileID: 0}
+  tmp: 0

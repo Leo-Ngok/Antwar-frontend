@@ -123,25 +123,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &151435127 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8274897951872345437, guid: f3485c79d83aaed44b0aa3474b8e6de6, type: 3}
-  m_PrefabInstance: {fileID: 1471709125}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &151435131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 151435127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53bd68f792bc4814bbf0ac2bb83c3b35, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim: {fileID: 0}
-  tmp: 0
 --- !u!1 &970941101
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,12 +330,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrack
       objectReference: {fileID: 0}
-    - target: {fileID: 8274897951872345437, guid: f3485c79d83aaed44b0aa3474b8e6de6, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 880222442720287772, guid: f3485c79d83aaed44b0aa3474b8e6de6, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3485c79d83aaed44b0aa3474b8e6de6, type: 3}
 --- !u!1 &2039895024
 GameObject:
