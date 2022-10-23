@@ -1,15 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using System;
 using System.Net.WebSockets;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using Helper;
 using RecordIO;
+using Newtonsoft.Json;
 
 namespace SocketConn
 {
+    class Info
+    {
+        public string request { get; set; }
+        public string token { get; set; }
+        public string content { get; set; }
+    }
     // TODO: check for ws implementation in 
     // https://stackoverflow.com/questions/30523478/connecting-to-websocket-using-c-sharp-i-can-connect-using-javascript-but-c-sha
     /// <summary>
@@ -19,6 +25,7 @@ namespace SocketConn
     {
         ClientWebSocket ws;
         RecordHandler recordHandler;
+        private string tokenB64;
         // Start is called before the first frame update
         void Start()
         {
@@ -38,14 +45,19 @@ namespace SocketConn
         /// </returns>
         public async Task<bool> Connect(string uri)
         {
-            // TODO: Remove the line after you have implemented this function
-            await Utilities.PlaceHolderTask("ClientController", "Connect");
             // TODO: Connect the player to the room 
-            // References:
-            // https://docs.saiblo.net/developer/developer.html#_20
-            // https://docs.saiblo.net/developer/developer.html#_25
-
-            return false;
+            try
+            {
+                byte[] token = Encoding.Default.GetBytes(uri);
+                tokenB64 = Encoding.Default.GetString(token);
+                await ws.ConnectAsync(new Uri("wss://" + uri), CancellationToken.None);
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+            
+            return true;
         }
 
         /// <summary>
@@ -55,8 +67,18 @@ namespace SocketConn
         public void ReplyConnectionSuceed(string token)
         {
             // TODO: encapsulate the payload token in a JSON object that to be sent to Judger.
+            Info info = new Info()
+            {
+                request = "connect", 
+                token = token, 
+                content = null
+            };
             // TODO: Serialize as JSON string.
+            JsonSerializerSettings settings = new JsonSerializerSettings();
+            settings.NullValueHandling = NullValueHandling.Ignore;
+            string jsonString = JsonConvert.SerializeObject(info, settings);
             // TODO: Call Write
+            Write(jsonString);
         }
 
         /// <summary>
@@ -66,8 +88,17 @@ namespace SocketConn
         public void SendAction (ActionRequest actionRequest)
         {
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
+            string content = JsonConvert.SerializeObject(actionRequest);
+            Info info = new Info()
+            {
+                request = "action", 
+                content = content,
+                token = tokenB64
+            };
             // TODO: Serialize as JSON string.
+            string jsonString = JsonConvert.SerializeObject(info);
             // TODO: Call Write
+            Write(jsonString);
         }
 
         /// <summary>
@@ -76,9 +107,10 @@ namespace SocketConn
         /// <param name="buffer">Serialzied JSON string.</param>
         private async Task Write(string buffer)
         {
-            // TODO: Remove the line after you have implemented this function
-            await Utilities.PlaceHolderTask("ClientController", "Write");
             // TODO: Encode the JSON string in UTF-8 byte array and send it to remote Judger (implement yourself)
+            var bytes = Encoding.UTF8.GetBytes(buffer);
+            var buf = new ArraySegment<Byte>(bytes, 0, bytes.Length);
+            await ws.SendAsync(buf, WebSocketMessageType.Text, true, CancellationToken.None);
         }
 
         /// <summary>
@@ -87,9 +119,8 @@ namespace SocketConn
         /// <returns></returns>
         private async void Read()
         {
-            // TODO: Remove the line after you have implemented this function
-            await Utilities.PlaceHolderTask("ClientController", "Read");
             // TODO: Implement decoder (in UTF-8) for received byte stream
+            
             // TODO: receive messages from Judger and Deserialize: use functions in Utilities where necessary
         }
 
@@ -100,7 +131,11 @@ namespace SocketConn
         private void OnDestroy()
         {
             // TODO: Close the web socket here
-            // TODO: release memory for the thread that receives data from Judger
+            if (ws != null) ws.Dispose();
+            // TODO: release memory for the thread that receives data from Judger 
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
         }
     }
 }
