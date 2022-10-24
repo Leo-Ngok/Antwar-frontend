@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Collections.Generic;
 using System.Net.WebSockets;
 using System.Text;
 using System.Threading;
@@ -16,6 +18,19 @@ namespace SocketConn
         public string token { get; set; }
         public string content { get; set; }
     }
+
+    class HistoryInfo
+    {
+        public string request { get; set; }
+        public List<RenderDatum> content { get; set; }
+    }
+
+    class WatchInfo
+    {
+        public string request { get; set; }
+        public RenderDatum content { get; set; }
+    }
+    
     // TODO: check for ws implementation in 
     // https://stackoverflow.com/questions/30523478/connecting-to-websocket-using-c-sharp-i-can-connect-using-javascript-but-c-sha
     /// <summary>
@@ -25,7 +40,7 @@ namespace SocketConn
     {
         ClientWebSocket ws;
         RecordHandler recordHandler;
-        private string tokenB64;
+        string tokenB64;
         // Start is called before the first frame update
         void Start()
         {
@@ -120,8 +135,41 @@ namespace SocketConn
         private async void Read()
         {
             // TODO: Implement decoder (in UTF-8) for received byte stream
-            
             // TODO: receive messages from Judger and Deserialize: use functions in Utilities where necessary
+            ArraySegment<Byte> buffer = new ArraySegment<Byte>(new Byte[8192]);
+            while (ws.State == WebSocketState.Open)
+            {
+                WebSocketReceiveResult result;
+                using (var ms = new MemoryStream())
+                {
+                    do
+                    {
+                        result = await ws.ReceiveAsync(buffer, CancellationToken.None);
+                        ms.Write(buffer.Array, buffer.Offset, result.Count);
+                    } 
+                    while (!result.EndOfMessage);
+
+                    ms.Seek(0, SeekOrigin.Begin);
+
+                    string str = Encoding.UTF8.GetString(ms.ToArray());
+                    if (str.Contains("history"))
+                    {
+                        HistoryInfo info = Utilities.Deserialize<HistoryInfo>(str);
+                        recordHandler.LoadArray(info.content);
+                    }
+                    else if (str.Contains("watch"))
+                    {
+                        WatchInfo info = Utilities.Deserialize<WatchInfo>(str);
+                        recordHandler.Load(info.content);
+                    }
+
+                    if (result.MessageType == WebSocketMessageType.Close)
+                    {
+                        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, string.Empty, CancellationToken.None); 
+                    }
+                }
+            }
+
         }
 
         /// <summary>
