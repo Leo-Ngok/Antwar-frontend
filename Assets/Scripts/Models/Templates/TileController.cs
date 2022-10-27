@@ -12,8 +12,12 @@ namespace Models
     public class TileController : BaseController
     {
         // 0 is empty, 1 is tower, 2 is barrack
-        public static int[,] BuildingTypeStore = new int[40, 40];
-        public static void StoreBuilding(Point point, int type)
+        public enum BuildingType
+        {
+            empty, tower, barrack
+        }
+        public static BuildingType[,] BuildingTypeStore = new BuildingType[40, 40];
+        public static void StoreBuilding(Point point, BuildingType type)
         {
             int x = point.x + 20; int y = point.y + 20;
             BuildingTypeStore[x, y] = type;
@@ -23,7 +27,7 @@ namespace Models
             int x = point.x + 20; int y = point.y + 20;
             BuildingTypeStore[x, y] = 0;
         }
-        public static int GetBuildingTypeByTpos(Vector3Int tpos)
+        public static BuildingType GetBuildingTypeByTpos(Vector3Int tpos)
         {
             int x = tpos.x + 20; int y = tpos.y + 20;
             return BuildingTypeStore[x, y];

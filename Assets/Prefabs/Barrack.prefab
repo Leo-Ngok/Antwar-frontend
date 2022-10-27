@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 5496122930031621807}
   - component: {fileID: 5418816797311501897}
   - component: {fileID: 4549255666981103144}
+  - component: {fileID: 9028875718814261633}
   m_Layer: 0
-  m_Name: barrack
+  m_Name: Barrack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -95,3 +96,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53bd68f792bc4814bbf0ac2bb83c3b35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &9028875718814261633
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2346846841780723725}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
