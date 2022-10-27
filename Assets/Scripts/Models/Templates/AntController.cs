@@ -28,6 +28,7 @@ namespace Models
         public void Hurt(int damage)
         {
             ant.hp -= damage;
+            Debug.Log(ant.hp);
             if(ant.hp <= 0)
             {
                 Die();
