@@ -24,13 +24,6 @@ namespace Models
             get { return ant.pos; }
         }
         // TODO: Override Position property of the BaseController to implement animations
-        public GameObject antPrefeb;
-        Quaternion initQuaternion = new Quaternion(0, 0, 0, 0);
-        public GameObject AntBorn(Vector3 position)
-        {
-            GameObject newAnt = GameObject.Instantiate(antPrefeb, position, initQuaternion) as GameObject;
-            return newAnt;
-        }
         /// <summary>
         /// Mimic the ant being hurt by defense tower.
         /// </summary>
@@ -51,7 +44,8 @@ namespace Models
         void Die()
         {
             // TODO: Call Destroy to hide the ant.
-            DestroyImmediate(antPrefeb);
+            if(gameObject.activeInHierarchy)
+            Destroy(this.gameObject);
         }
 
         public void Setup(Ant ant, Tilemap tilemap)
