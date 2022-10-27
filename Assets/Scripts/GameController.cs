@@ -22,6 +22,7 @@ public class GameController : MonoBehaviour
     public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
+    public AntController antController;
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +32,8 @@ public class GameController : MonoBehaviour
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
         //ConstructTiles();
+        GameObject ant = Instantiate(antTemplate);
+        antController = ant.GetComponent<AntController>();
     }
     
     // Update is called once per frame
@@ -125,5 +128,9 @@ public class GameController : MonoBehaviour
         // TODO: Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
         
+    }
+    public void DebugBtnClick()
+    {
+        antController.Hurt(10);
     }
 }

@@ -79,7 +79,7 @@ namespace SocketConn
         /// Confirm that a connection to server is established.
         /// </summary>
         /// <param name="token">B64 token of the URI</param>
-        public void ReplyConnectionSuceed(string token)
+        public async void ReplyConnectionSuceed(string token)
         {
             // TODO: encapsulate the payload token in a JSON object that to be sent to Judger.
             Info info = new Info()
@@ -93,14 +93,14 @@ namespace SocketConn
             settings.NullValueHandling = NullValueHandling.Ignore;
             string jsonString = JsonConvert.SerializeObject(info, settings);
             // TODO: Call Write
-            Write(jsonString);
+            await Write(jsonString);
         }
 
         /// <summary>
         /// Organize an action in 
         /// </summary>
         /// <param name="actionRequest"></param>
-        public void SendAction (ActionRequest actionRequest)
+        public async void SendAction (ActionRequest actionRequest)
         {
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
             string content = JsonConvert.SerializeObject(actionRequest);
@@ -113,7 +113,7 @@ namespace SocketConn
             // TODO: Serialize as JSON string.
             string jsonString = JsonConvert.SerializeObject(info);
             // TODO: Call Write
-            Write(jsonString);
+            await Write(jsonString);
         }
 
         /// <summary>
