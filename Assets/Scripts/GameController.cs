@@ -126,21 +126,4 @@ public class GameController : MonoBehaviour
         text.text = datumCoins.ToString();
         
     }
-
-    /// <summary>
-    /// Handle click event (for a tile).
-    /// </summary>
-    /// <param name="controller">instance of the tile controller</param>
-    public void OnTileClick(BaseController controller)
-    {
-        if (!(controller is TileController)) return;
-        // TODO: Consider for other key combinations to implement more actions
-        if (Input.GetKey(KeyCode.Space) && controller is TileController)
-        {
-            Point pos = controller.Position;
-            Debug.Log("Tile at (" + pos.x + ", " + pos.y + ") clicked, the user has also pressed space key.");
-        }
-        // TODO: Call ClientController::SendAction to send user action to Judger.
-        
-    }
 }
