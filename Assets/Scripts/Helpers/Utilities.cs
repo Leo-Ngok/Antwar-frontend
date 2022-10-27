@@ -1,11 +1,14 @@
 using System.Threading.Tasks;
 using UnityEngine;
 using Newtonsoft.Json;
+using System;
+using UnityEngine.Tilemaps;
 
 namespace Helper
 {
     public static class Utilities
     {
+
         public static void NotImplMsg(string classname, string method)
         {
             Debug.LogError(classname + "::" + method + " called without implementations");
@@ -29,7 +32,7 @@ namespace Helper
         {
             // TODO: implement!
             // TODO: Make sure base fields are serialized for derived types.
-            return string.Empty;
+            return JsonConvert.SerializeObject(jsonObject);
         }
 
         /// <summary>
@@ -43,8 +46,7 @@ namespace Helper
             // TODO: convert json string (array) to C# instances
             // May need special treatments if it is an array.
             // TODO: Make sure base fields are deserialized for derived types.
-
-            return default;
+            return JsonConvert.DeserializeObject<T>(json);
         }
 
         /// <summary>
@@ -53,9 +55,14 @@ namespace Helper
         /// <param name="token"></param>
         /// <returns></returns>
         public static string Decode(string token)
-        { 
+        {
             // TODO: implement!
-            return default;
+            if (token == null || token == "")
+            {
+                return "";
+            }
+            byte[] bytes = Convert.FromBase64String(token);
+            return System.Text.Encoding.UTF8.GetString(bytes);
         }
 
         /// <summary>
@@ -64,20 +71,28 @@ namespace Helper
         /// <param name="buffer"></param>
         /// <returns></returns>
         public static string Encode(string buffer)
-        { 
+        {
             // TODO: implement!
-            return default;
+            if (buffer == null ||buffer == "")
+            {
+                return "";
+            }
+            byte[] bytes = System.Text.Encoding.UTF8.GetBytes(buffer);
+            return Convert.ToBase64String(bytes);
         }
 
         /// <summary>
         /// Convert abstract integer coordinate to concrete coordinate on screen.
         /// </summary>
         /// <param name="point">The abstract coordinate</param>
+        /// <param name="converter">Converter function from abstract cell coordinate to world coordinate</param>
         /// <returns></returns>
-        public static Vector3 FromAbsCoordinate(Point point)
+        public static Vector3 FromAbsCoordinate(Point point, Tilemap tilemap)
         {
             // TODO: implement!
-            return default;
+            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x: 15 - point.x, point.y - 15, 0);
+
+            return tilemap.CellToWorld(abstractPos);
         }
 
         /// <summary>
@@ -85,7 +100,7 @@ namespace Helper
         /// </summary>
         /// <param name="vectorPos">Concrete coordinate, usually correspond to mouse position</param>
         /// <returns></returns>
-        public static Point ToAbsCoordinate(Vector3 vectorPos)
+        public static Point ToAbsCoordinate(Vector3 vectorPos, Tilemap tilemap)
         {
             // TODO: Implement
             return default;

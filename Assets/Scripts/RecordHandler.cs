@@ -119,6 +119,7 @@ namespace RecordIO
             if(!AssertValidIndex(index)) return;
             CurrFrame = index;
             gameController.LoadFrame(data[CurrFrame]);
+            frontendController.DumpCurrFrame(index);
         }
 
         /// <summary>

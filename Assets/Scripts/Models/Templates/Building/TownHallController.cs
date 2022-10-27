@@ -14,8 +14,8 @@ namespace Models
         /// <param name="hp">REMAINING Hitpoint</param>
         public void Hurt(int hp)
         {
-            townHall.Hitpoint = hp;
-            if (townHall.Hitpoint <= 0)
+            townHall.hp = hp;
+            if (townHall.hp <= 0)
             {
                 Demolish();
             }

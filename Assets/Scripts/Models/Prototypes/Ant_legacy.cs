@@ -10,6 +10,7 @@ namespace Models
         public int hp = 100;
         public float speed = 10;
         // TODO: Implement extra fields here for sake of convenience.
+        public int move { get; set; }
     }
 }
 

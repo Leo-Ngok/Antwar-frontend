@@ -6,8 +6,7 @@ namespace Models
 {
     public class TowerController : BaseController
     {
-        private Building tower;
-                       
+        public Building tower;
         /// <summary>
         /// Attack an ant 
         /// </summary>
