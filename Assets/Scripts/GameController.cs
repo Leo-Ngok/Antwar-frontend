@@ -30,8 +30,6 @@ public class GameController : MonoBehaviour
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
-        
-        //ConstructTiles();
     }
     
     // Update is called once per frame
@@ -56,14 +54,13 @@ public class GameController : MonoBehaviour
         int datumCoins = datum.Coins;
         Debug.Log(datumAnts.Count);
         // TODO: Deploy/Move(call position property setter) an ant
-
+        
         for(int i = 0;i < datumAnts.Count; i++)
         {
             AntController antController;
             if (datumAnts[i].id < ants.Count)
             {
                 antController = ants[datumAnts[i].id].GetComponent<AntController>();
-
                 antController.Position = datumAnts[i].pos;
             } 
             else
