@@ -168,4 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73bbb78c992c59e42a7eaa414e99d019, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  antPrefeb: {fileID: 1740178557041752728}
+  ant:
+    hp: 100
+    speed: 10
+  antPrefeb: {fileID: 5631538560476558812}

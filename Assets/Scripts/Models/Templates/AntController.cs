@@ -8,7 +8,7 @@ namespace Models
 {
     public class AntController : BaseController
     {
-        private Ant ant;
+        public Ant ant;
         float moveTo = 10000000000001;
         bool moving = false;
         double startTime;
