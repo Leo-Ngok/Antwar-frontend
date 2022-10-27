@@ -15,6 +15,9 @@ namespace Models
             Deploy = -1, Demolish = 0, Nil = 1
         }
         public Behavior Type { get; set; }
+
+        public int attack;
+        public int attackPower;
     }
 }
 

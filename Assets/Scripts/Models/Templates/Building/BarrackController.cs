@@ -1,54 +1,48 @@
-using Helper;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using Helper;
 
 namespace Models
 {
     public class BarrackController : BaseController
     {
         public Building barrack;
-        // public Animation anim;
         public Animator anim;
-        public bool tmp=false;
+        public int i = 0;
         /// <summary>
         /// Display animation
         /// </summary>
-        public void Start () {
-             anim = GetComponent<Animator>();
-             anim.SetBool("click",false);
-
+        public override Point Position
+        {
+            set
+            {
+                barrack.pos = value;
+                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
+                //gameObject.transform.position = new Vector3(1,1,1);
+            }
+            get { return barrack.pos; }
         }
-        public void Update(){
-             if(Input.GetMouseButton(0)){
-                anim.SetBool("click",!tmp);
-                tmp = !tmp;
-             }
+        public void Setup(Building barrack)
+        {
+            this.barrack = barrack;
+            this.Position = barrack.pos;
+            this.barrack.id = barrack.id;
+            anim = GetComponent<Animator>();
         }
         public void Deploy()
         {
-            if(Input.GetMouseButton(0)){
-                anim.SetBool("click",!tmp);
-                tmp = !tmp;
-             }
-            anim.SetBool("click",false);
+            // TODO: (Suggestion:) Add component animator in the prefab, and play the animation here
         }
-        public override Point Position{
-            set
-            {
-                if (barrack == null) barrack = new Building();
-                barrack.Position = value;
-                gameObject.transform.position = Utilities.FromAbsCoordinate(value);
-            }
-            get { return barrack.Position; }
-        }
+
         /// <summary>
         /// Display animation for a tower being upgraded.
         /// </summary>
         /// <param name="targetLevel">level desired to be upgraded to.</param>
         public void Upgrade(int targetLevel)
         {
+ 
+            anim.SetBool("up_load", true);
             // TODO: Implement.
         }
 
@@ -57,6 +51,7 @@ namespace Models
         /// </summary>
         public void Demolish()
         {
+            anim.SetBool("delete", true);
             // TODO: Implement
         }
     }

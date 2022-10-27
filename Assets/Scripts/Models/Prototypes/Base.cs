@@ -9,20 +9,20 @@ namespace Models
         /// <summary>
         /// Unique identifier of the GameObject
         /// </summary>
-        public int ID { get; set; }
+        public int id { get; set; }
         /// <summary>
         /// Abstract coordinate of GameObject
         /// </summary>
-        public Point Position { get; set; }
+        public Point pos { get; set; }
         /// <summary>
         /// Owner the GameObject.
         /// </summary>
-        public string Player { get; set; }
+        public int player { get; set; }
         /// <summary>
         /// CURRENT hitpoint of GameObject,
         /// *** not maximum hitpoint (we don't care about maximum). ***
         /// </summary>
-        public int Hitpoint { get; set; }
+        public int hp { get; set; }
     }
 }
 
