@@ -1,15 +1,35 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Helper;
 
 namespace Models
 {
     public class BarrackController : BaseController
     {
-        private Building barrack;
+        public Building barrack;
+        public Animator anim;
+        public int i = 0;
         /// <summary>
         /// Display animation
         /// </summary>
+        public override Point Position
+        {
+            set
+            {
+                barrack.pos = value;
+                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
+                //gameObject.transform.position = new Vector3(1,1,1);
+            }
+            get { return barrack.pos; }
+        }
+        public void Setup(Building barrack)
+        {
+            this.barrack = barrack;
+            this.Position = barrack.pos;
+            this.barrack.id = barrack.id;
+            anim = GetComponent<Animator>();
+        }
         public void Deploy()
         {
             // TODO: (Suggestion:) Add component animator in the prefab, and play the animation here
@@ -21,6 +41,8 @@ namespace Models
         /// <param name="targetLevel">level desired to be upgraded to.</param>
         public void Upgrade(int targetLevel)
         {
+ 
+            anim.SetBool("up_load", true);
             // TODO: Implement.
         }
 
@@ -29,6 +51,7 @@ namespace Models
         /// </summary>
         public void Demolish()
         {
+            anim.SetBool("delete", true);
             // TODO: Implement
         }
     }
