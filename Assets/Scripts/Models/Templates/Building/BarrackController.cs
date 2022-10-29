@@ -31,17 +31,45 @@ namespace Models
             get { return barrack.pos; }
         }
 
-        public void Setup(Building barrack,Tilemap tilemap)
+        public override void Setup(Base barrack,Tilemap tilemap)
         {
             this.tilemap = tilemap;
-            this.barrack = barrack;
+            this.barrack = (Building) barrack;
             this.Position = barrack.pos;
-            this.barrack.id = barrack.id;
             anim = GetComponent<Animator>();
+            switch (this.barrack.Type)
+            {
+                case Building.Behavior.Demolish:
+                    Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    Deploy();
+                    break;
+            }
+        }
+
+        public override void Set(Base barrack)
+        {
+            this.barrack = (Building)barrack;
+            switch (this.barrack.Type)
+            {
+                case Building.Behavior.Demolish:
+                    Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    Deploy();
+                    break;
+            }
+
         }
         public void Deploy()
         {
             // TODO: (Suggestion:) Add component animator in the prefab, and play the animation here
+            Debug.Log("Barrack ID " + barrack.id + " built.");
         }
 
         /// <summary>
@@ -60,8 +88,13 @@ namespace Models
         /// </summary>
         public void Demolish()
         {
-            anim.SetBool("delete", true);
             // TODO: Implement
+            if(gameObject != null)
+            {
+                anim.SetBool("delete", true);
+                Destroy(gameObject);
+                Debug.Log("Barrack ID " + barrack.id + " destroyed.");
+            }
         }
     }
 }

@@ -12,21 +12,22 @@ namespace Helper
     public class RenderDatum
     {
         public List<Ant> ants { get; set; }
-        public List<Building> Camps { get; set; }
-        public List<Building> Towers { get; set; }
+        public List<Building> camps { get; set; }
+        public List<Building> towers { get; set; }
+        public List<Bullet> attacks { get; set; }
         public int Coins { get; set; }
         /// <summary>
         /// Time in milliseconds elapsed since
         /// Jan-1, 1970
         /// </summary>
         public int TimeStamp { get; set; }
-        // TODO: define more fields for pratical usages.
+        // TODO: define more fields for practical usages.
         public RenderDatum()
         {
             ants = new List<Ant>();
-            Camps = new List<Building>();
-            Towers = new List<Building>();
-
+            camps = new List<Building>();
+            towers = new List<Building>();
+            attacks = new List<Bullet>(); 
         }
     }
     /// <summary>

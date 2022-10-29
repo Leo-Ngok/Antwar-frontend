@@ -26,12 +26,38 @@ namespace Models
             }
             get { return tower.pos; }
         }
-        public void Setup(Building tower, Tilemap tilemap)
+        public override void Setup(Base tower, Tilemap tilemap)
         {
             this.tilemap = tilemap;
-            this.tower = tower;
+            this.tower = (Building) tower;
             this.Position = tower.pos;
-            this.tower.id = tower.id;
+            switch (this. tower.Type)
+            {
+                case Building.Behavior.Demolish:
+                    Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    Deploy();
+                    break;
+            }
+        }
+
+        public override void Set(Base tower)
+        {
+            this.tower = (Building) tower;
+            switch (this.tower.Type)
+            {
+                case Building.Behavior.Demolish:
+                    Demolish();
+                    break;
+                case Building.Behavior.Nil:
+                    break;
+                case Building.Behavior.Deploy:
+                    Deploy();
+                    break;
+            }
         }
         /// <summary>
         /// Attack an ant 
@@ -69,6 +95,7 @@ namespace Models
         {
             // TODO: (Suggestion:) Add component animator in the prefab, and play the animation here
 
+            Debug.Log("Tower ID " + tower.id + " built.");
         }
 
         /// <summary>
@@ -86,7 +113,10 @@ namespace Models
         /// </summary>
         public void Demolish()
         {
-            if(gameObject != null) Destroy(gameObject);
+            if (gameObject != null) { 
+                Destroy(gameObject);
+                Debug.Log("Tower ID " + tower.id + " destroyed.");
+            }
             // TODO: Implement.
         }
         public void Update()

@@ -1,4 +1,5 @@
 using Helper;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,12 +27,18 @@ namespace Models
             get { return _base.pos; }
         }
 
-        public void Setup(Base _base, Tilemap tilemap)
+        public virtual void Setup(Base _base, Tilemap tilemap)
         {
             this._base = _base;
             this.tilemap = tilemap;
             this.Position = _base.pos;
         }
+        public virtual void Set(Base _base)
+        {
+            this._base = _base;
+            this.Position = _base.pos;
+        }
+
     }
 }
 
