@@ -1,0 +1,1356 @@
+fileFormatVersion: 2
+guid: 3c8281252b25f435d93d3b054a4d30dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2618880495474797663
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_0"
+  - first:
+      213: -641733100331279439
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_1"
+  - first:
+      213: -3957683530650494040
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_2"
+  - first:
+      213: 7912340794978816584
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_3"
+  - first:
+      213: 8421581786744458392
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_4"
+  - first:
+      213: -4732903492882199505
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_5"
+  - first:
+      213: 8185880259086031526
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_6"
+  - first:
+      213: 7674106222132623028
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_7"
+  - first:
+      213: 3704495099846615321
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_8"
+  - first:
+      213: -7496762519757410840
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_9"
+  - first:
+      213: -8035043344770835826
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_10"
+  - first:
+      213: -4928110361775540371
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_11"
+  - first:
+      213: 7480998454858151560
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_12"
+  - first:
+      213: -779390786269607228
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_13"
+  - first:
+      213: 2870726431344462528
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_14"
+  - first:
+      213: -2914634880703562725
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_15"
+  - first:
+      213: 2090937378137497104
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_16"
+  - first:
+      213: -2356931861784034538
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_17"
+  - first:
+      213: 553979808471999839
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_18"
+  - first:
+      213: -475940482088957823
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_19"
+  - first:
+      213: 3521245810321599907
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_20"
+  - first:
+      213: -5205008832459727566
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_21"
+  - first:
+      213: -2205517973452959745
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_22"
+  - first:
+      213: -4948904859096119649
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_23"
+  - first:
+      213: -5164852602358569436
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_24"
+  - first:
+      213: -7892813269839637267
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_25"
+  - first:
+      213: -7214020120148312784
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_26"
+  - first:
+      213: 6455007291631008149
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_27"
+  - first:
+      213: 9023668698177036763
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_28"
+  - first:
+      213: 7806113239627917673
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_29"
+  - first:
+      213: -5318151122045182855
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_30"
+  - first:
+      213: 4285946713835528319
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_31"
+  - first:
+      213: 1872685016193916577
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_32"
+  - first:
+      213: -7062894516753512311
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_33"
+  - first:
+      213: -5028340106263423858
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_34"
+  - first:
+      213: -395537293518259409
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_35"
+  - first:
+      213: 5018854932773518327
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_36"
+  - first:
+      213: 211692762869282323
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_37"
+  - first:
+      213: -5759135731700196394
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_38"
+  - first:
+      213: 5613214136657137127
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_39"
+  - first:
+      213: -1139780640184835404
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_40"
+  - first:
+      213: -3945843308365397920
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_41"
+  - first:
+      213: 6549180527057193067
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_42"
+  - first:
+      213: -336238271242698281
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_43"
+  - first:
+      213: 4958077579721001045
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_44"
+  - first:
+      213: 4086552076339020237
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_45"
+  - first:
+      213: 1018998310428380236
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_46"
+  - first:
+      213: 830528015560452214
+    second: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+      1_47"
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: -1
+    aniso: -1
+    mipBias: -100
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_0"
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 593
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5c69f96fe1285420800000000000000
+      internalID: 2618880495474797663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_1"
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 593
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bbd422352b1817f0800000000000000
+      internalID: -641733100331279439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_2"
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 593
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8abd92e2ccb7319c0800000000000000
+      internalID: -3957683530650494040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_3"
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 593
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8425b8a18084ecd60800000000000000
+      internalID: 7912340794978816584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_4"
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 469
+        width: 123
+        height: 554
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89c8dcdf3087fd470800000000000000
+      internalID: 8421581786744458392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_5"
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 920
+        width: 101
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2c0d866959515eb0800000000000000
+      internalID: -4732903492882199505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_6"
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 920
+        width: 128
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa94b899b61a9170800000000000000
+      internalID: 8185880259086031526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_7"
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 942
+        width: 88
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b674da23f6ef7a60800000000000000
+      internalID: 7674106222132623028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_8"
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 952
+        width: 118
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91168828aa2096330800000000000000
+      internalID: 3704495099846615321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_9"
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 952
+        width: 115
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eda564353626f790800000000000000
+      internalID: -7496762519757410840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_10"
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 952
+        width: 114
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8a511046aacd7090800000000000000
+      internalID: -8035043344770835826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_11"
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 816
+        width: 126
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6772787cb5db9bb0800000000000000
+      internalID: -4928110361775540371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_12"
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 816
+        width: 94
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 886f01b6578d1d760800000000000000
+      internalID: 7480998454858151560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_13"
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 820
+        width: 128
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca0033953c0f25f0800000000000000
+      internalID: -779390786269607228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_14"
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 870
+        width: 120
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ca8c93ca7ed6d720800000000000000
+      internalID: 2870726431344462528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_15"
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 880
+        width: 109
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1c73b5b4032d87d0800000000000000
+      internalID: -2914634880703562725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_16"
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 880
+        width: 108
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ed8779770840d10800000000000000
+      internalID: 2090937378137497104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_17"
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 519
+        width: 106
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613009295fe7a4fd0800000000000000
+      internalID: -2356931861784034538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_18"
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 529
+        width: 97
+        height: 290
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5566b063b120b700800000000000000
+      internalID: 553979808471999839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_19"
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 528
+        width: 83
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1880cd637ae1569f0800000000000000
+      internalID: -475940482088957823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_20"
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 808
+        width: 108
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad2d0b786afdd030800000000000000
+      internalID: 3521245810321599907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_21"
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 808
+        width: 105
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23d97705b0814c7b0800000000000000
+      internalID: -5205008832459727566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_22"
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 162
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fffc896a61d6461e0800000000000000
+      internalID: -2205517973452959745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_23"
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 162
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f960f564045f15bb0800000000000000
+      internalID: -4948904859096119649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_24"
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 162
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4266a273ce1c258b0800000000000000
+      internalID: -5164852602358569436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_25"
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 162
+        width: 64
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de418b42628177290800000000000000
+      internalID: -7892813269839637267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_26"
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 552
+        width: 96
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03df9081ce6a2eb90800000000000000
+      internalID: -7214020120148312784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_27"
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 552
+        width: 78
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 599f8308eeac49950800000000000000
+      internalID: 6455007291631008149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_28"
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 171
+        width: 119
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd167ad1fd28a3d70800000000000000
+      internalID: 9023668698177036763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_29"
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 171
+        width: 107
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969ee7402a2e45c60800000000000000
+      internalID: 7806113239627917673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_30"
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 226
+        width: 98
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97cd6a43bb12236b0800000000000000
+      internalID: -5318151122045182855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_31"
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 236
+        width: 84
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f706b6c04ddba7b30800000000000000
+      internalID: 4285946713835528319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_32"
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 296
+        width: 89
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ae5f6ea91d1df910800000000000000
+      internalID: 1872685016193916577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_33"
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 296
+        width: 82
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9884ada9bde8bfd90800000000000000
+      internalID: -7062894516753512311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_34"
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 10
+        width: 96
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e84915c805fb73ab0800000000000000
+      internalID: -5028340106263423858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_35"
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 40
+        width: 92
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2bbc6c5de4c28af0800000000000000
+      internalID: -395537293518259409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_36"
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 58
+        width: 128
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fbbe2768fd86a540800000000000000
+      internalID: 5018854932773518327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_37"
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 66
+        width: 128
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 316385c327510f200800000000000000
+      internalID: 211692762869282323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_38"
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 66
+        width: 126
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db10c2b0907310b0800000000000000
+      internalID: -5759135731700196394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_39"
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 151
+        width: 115
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ed46a7648426ed40800000000000000
+      internalID: 5613214136657137127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_40"
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 40
+        width: 83
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b26aebeb8fae20f0800000000000000
+      internalID: -1139780640184835404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_41"
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 79
+        width: 122
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0604781ca6c8d39c0800000000000000
+      internalID: -3945843308365397920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_42"
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 7
+        width: 84
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6846258dfc53ea50800000000000000
+      internalID: 6549180527057193067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_43"
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 3
+        width: 115
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d100b2e211755bf0800000000000000
+      internalID: -336238271242698281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_44"
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 10
+        width: 114
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 558491c2a41aec440800000000000000
+      internalID: 4958077579721001045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_45"
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 2
+        width: 83
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc18252467956b830800000000000000
+      internalID: 4086552076339020237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_46"
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 19
+        width: 112
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c8ecf7095342e00800000000000000
+      internalID: 1018998310428380236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "img \u5B50\u5F39\u6FC0\u5149(img_bullet_laser)_\u7231\u7ED9\u7F51_aigei_com
+        1_47"
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 7
+        width: 122
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678ad7f64d0a68b00800000000000000
+      internalID: 830528015560452214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

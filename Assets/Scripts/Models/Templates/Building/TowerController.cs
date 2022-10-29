@@ -1,13 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 namespace Models
 {
     public class TowerController : BaseController
     {
-        private Building tower;
-                       
+        public Building tower;
+        float zAngle;
+        public GameObject[] bullet;
+        Vector3 mouseWorldPosition, targetPosition;
+        float distance = 10f;
+        public int grade = 0;
         /// <summary>
         /// Attack an ant 
         /// </summary>
@@ -18,6 +23,23 @@ namespace Models
             // TODO: Read coordinate of ant and then display animation indicating
             // the ant is being attacked.
             // TODO: Call Ant::Hurt(antHitpoint);
+            Vector3 target = ant.antPrefeb.transform.position;
+            Instantiate(bullet[grade], (transform.position + target) / 2, transform.rotation);
+            bullet[grade].transform.up = -target + bullet[0].transform.position;
+            float dis = (transform.position - target).sqrMagnitude / 10;
+            bullet[grade].GetComponent<SpriteRenderer>().size = new Vector2(bullet[0].GetComponent<SpriteRenderer>().size.x, dis);
+            ant.Hurt(antHitpoint);
+        }
+        public void AttackPoint(Vector3 target)
+        {
+
+            Instantiate(bullet[0], (transform.position + target) / 2, transform.rotation);
+            bullet[0].transform.up = -target + bullet[0].transform.position;
+            Debug.Log(bullet[0].GetComponent<SpriteRenderer>().size.x);
+            Debug.Log(bullet[0].GetComponent<SpriteRenderer>().size.y);
+            float dis = (transform.position - target).sqrMagnitude / 10;
+            Debug.Log(dis);
+            bullet[0].GetComponent<SpriteRenderer>().size = new Vector2(bullet[0].GetComponent<SpriteRenderer>().size.x, dis);
         }
 
         /// <summary>
@@ -26,6 +48,7 @@ namespace Models
         public void Deploy()
         {
             // TODO: (Suggestion:) Add component animator in the prefab, and play the animation here
+
         }
 
         /// <summary>
@@ -35,6 +58,7 @@ namespace Models
         public void Upgrade(int targetLevel)
         {
             // TODO: Implement.
+            this.grade++;
         }
 
         /// <summary>
@@ -44,6 +68,28 @@ namespace Models
         {
             // TODO: Implement.
         }
+        public void Update()
+        {
+            //mousePosition = Input.mousePosition;
+
+            //Convert the mousePosition according to World position
+            //targetPosition = Camera.main.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, 0));
+
+            //zAngle += 10f*Time.deltaTime;
+            //transform.rotation = Quaternion.Euler(0, 0, zAngle );
+            //Debug.Log(this.transform.position);
+            //this.transform.LookAt(targetPosition);
+            //mouseWorldPosition = Input.mousePosition;
+            //mouseWorldPosition.z = Mathf.Abs(Camera.main.transform.position.z);
+            //mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseWorldPosition);
+            //transform.up = -mouseWorldPosition + transform.position;
+            //if (Input.GetMouseButtonDown(1))
+            //{
+            //    Debug.Log("push");
+            //    AttackPoint(mouseWorldPosition);
+            //}
+        }
+
     }
 }
 
