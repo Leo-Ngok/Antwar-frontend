@@ -13,7 +13,6 @@ namespace Models
         float zAngle;
         public GameObject[] bullet;
         Vector3 mouseWorldPosition, targetPosition;
-        float distance = 10f;
         public int grade = 0;
 
         public override Point Position
@@ -21,6 +20,7 @@ namespace Models
             set
             {
                 tower.pos = value;
+                TileController.StoreBuilding(value, TileController.BuildingType.tower);
                 gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
                 //gameObject.transform.position = new Vector3(1,1,1);
             }
@@ -115,6 +115,7 @@ namespace Models
         {
             if (gameObject != null) { 
                 Destroy(gameObject);
+                TileController.StoreBuilding(Position, TileController.BuildingType.empty);
                 Debug.Log("Tower ID " + tower.id + " destroyed.");
             }
             // TODO: Implement.

@@ -24,6 +24,7 @@ namespace Models
         {
             set
             {
+                TileController.StoreBuilding(value, TileController.BuildingType.barrack);
                 barrack.pos = value;
                 gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
                 //gameObject.transform.position = new Vector3(1,1,1);
@@ -93,6 +94,7 @@ namespace Models
             {
                 anim.SetBool("delete", true);
                 Destroy(gameObject);
+                TileController.StoreBuilding(Position, TileController.BuildingType.empty);
                 Debug.Log("Barrack ID " + barrack.id + " destroyed.");
             }
         }

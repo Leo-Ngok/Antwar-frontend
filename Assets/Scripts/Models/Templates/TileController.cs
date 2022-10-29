@@ -19,18 +19,19 @@ namespace Models
         public static BuildingType[,] BuildingTypeStore = new BuildingType[40, 40];
         public static void StoreBuilding(Point point, BuildingType type)
         {
-            int x = point.x + 20; int y = point.y + 20;
-            BuildingTypeStore[x, y] = type;
+            //int x = point.x + 20; int y = point.y + 20;
+            Debug.Log("X = "+ point.x + ",Y=" +point.y);
+            BuildingTypeStore[point.x, point.y] = type;
         }
         public static void DeleteBuilding(Point point)
         {
-            int x = point.x + 20; int y = point.y + 20;
-            BuildingTypeStore[x, y] = 0;
+            //int x = point.x + 20; int y = point.y + 20;
+            BuildingTypeStore[point.x, point.y] = 0;
         }
-        public static BuildingType GetBuildingTypeByTpos(Vector3Int tpos)
+        public static BuildingType GetBuildingTypeByTpos(Point tpos)
         {
-            int x = tpos.x + 20; int y = tpos.y + 20;
-            return BuildingTypeStore[x, y];
+            //int x = tpos.x + 20; int y = tpos.y + 20;
+            return BuildingTypeStore[tpos.x, tpos.y];
         }
         
         void Start()
@@ -45,11 +46,11 @@ namespace Models
             if (mouse == null)
                 return;
 
-            if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
+            /*if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
             {
                 Vector3Int tpos = Utilities.ClickGetCellPos(tilemap);
                 Debug.Log(tpos);
-            }
+            }*/
         }
     }
 }

@@ -113,6 +113,7 @@ namespace SocketConn
             // TODO: Serialize as JSON string.
             string jsonString = JsonConvert.SerializeObject(info);
             // TODO: Call Write
+            Debug.Log("attempt to send action");
             await Write(jsonString);
         }
 
@@ -157,7 +158,7 @@ namespace SocketConn
                         HistoryInfo info = Utilities.Deserialize<HistoryInfo>(str);
                         recordHandler.LoadArray(info.content);
                     }
-                    else if (str.Contains("watch"))
+                    else if (str.Contains("watch")|| str.Contains("action"))
                     {
                         WatchInfo info = Utilities.Deserialize<WatchInfo>(str);
                         recordHandler.Load(info.content);

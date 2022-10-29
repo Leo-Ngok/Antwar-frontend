@@ -4423,6 +4423,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Grid
       objectReference: {fileID: 0}
+    - target: {fileID: 3791230079598136683, guid: c2b0024662593cd42a91463c1e51f9a0, type: 3}
+      propertyPath: Canvas
+      value: 
+      objectReference: {fileID: 502656500}
+    - target: {fileID: 3791230079598136683, guid: c2b0024662593cd42a91463c1e51f9a0, type: 3}
+      propertyPath: gameController
+      value: 
+      objectReference: {fileID: 970941106}
+    - target: {fileID: 3791230079598136683, guid: c2b0024662593cd42a91463c1e51f9a0, type: 3}
+      propertyPath: clientController
+      value: 
+      objectReference: {fileID: 970941105}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2b0024662593cd42a91463c1e51f9a0, type: 3}
 --- !u!1 &558173612
@@ -4588,7 +4600,6 @@ GameObject:
   - component: {fileID: 970941104}
   - component: {fileID: 970941103}
   - component: {fileID: 970941107}
-  - component: {fileID: 970941108}
   m_Layer: 0
   m_Name: Scripts
   m_TagString: Untagged
@@ -4682,27 +4693,6 @@ MonoBehaviour:
   openFileButton: {fileID: 1385389646}
   nextFrameButton: {fileID: 575993994}
   totalFrames: 0
---- !u!114 &970941108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 970941101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5f4dcacd11208b428fd47bffc003678, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BuildTowerButton: {fileID: 4233082262201424160, guid: a5f3d2b2815e6c34195220539bbd715f, type: 3}
-  BuildBarrackButton: {fileID: 657070786098760757, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
-  UpgradeTowerButton: {fileID: 7386332717880999320, guid: 0e8bd38e6971118429bc9d174002d76a, type: 3}
-  UpgradeBarrackButton: {fileID: 6052522823794956736, guid: cd15480c33985fe4890c47400eed991b, type: 3}
-  DemolishTowerButton: {fileID: 7121996707977142732, guid: d33d4d961c0af394593b4d70734df6ef, type: 3}
-  DemolishBarrackButton: {fileID: 4714566309586508975, guid: 32375712f6a94d44cbda693575facc7e, type: 3}
-  CancelButton: {fileID: 6208705630215072462, guid: e3a6314bb55c1ef4ab4d3d362283545e, type: 3}
-  Canvas: {fileID: 502656500}
-  tilemap: {fileID: 61621129}
 --- !u!1 &1205617156
 GameObject:
   m_ObjectHideFlags: 0

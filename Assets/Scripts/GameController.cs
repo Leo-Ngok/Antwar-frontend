@@ -23,7 +23,8 @@ public class GameController : MonoBehaviour
     public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
-    public AntController antController;
+    //public AntController antController;
+    public int PlayerID { get; set; }
     // Start is called before the first frame update
     void Start()
     {

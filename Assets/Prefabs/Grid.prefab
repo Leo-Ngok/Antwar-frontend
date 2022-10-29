@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1714643408020127235}
   - component: {fileID: 1714643408020127234}
   - component: {fileID: 1714643408020127232}
+  - component: {fileID: 3791230079598136683}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: Untagged
@@ -7391,6 +7392,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: affd820cb13d6774396c4493d7f131bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3791230079598136683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714643408020127239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5f4dcacd11208b428fd47bffc003678, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BuildTowerButton: {fileID: 4233082262201424160, guid: a5f3d2b2815e6c34195220539bbd715f, type: 3}
+  BuildBarrackButton: {fileID: 657070786098760757, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
+  UpgradeTowerButton: {fileID: 7386332717880999320, guid: 0e8bd38e6971118429bc9d174002d76a, type: 3}
+  UpgradeBarrackButton: {fileID: 6052522823794956736, guid: cd15480c33985fe4890c47400eed991b, type: 3}
+  DemolishTowerButton: {fileID: 7121996707977142732, guid: d33d4d961c0af394593b4d70734df6ef, type: 3}
+  DemolishBarrackButton: {fileID: 4714566309586508975, guid: 32375712f6a94d44cbda693575facc7e, type: 3}
+  CancelButton: {fileID: 6208705630215072462, guid: e3a6314bb55c1ef4ab4d3d362283545e, type: 3}
+  Canvas: {fileID: 0}
+  inputActionProperty:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Input Action Property
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 54a8dd1e-69e2-4e46-9f86-f3795afcb630
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  gameController: {fileID: 0}
+  clientController: {fileID: 0}
 --- !u!1 &1714643408548872453
 GameObject:
   m_ObjectHideFlags: 0

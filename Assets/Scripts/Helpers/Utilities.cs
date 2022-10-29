@@ -104,10 +104,14 @@ namespace Helper
         public static Point ToAbsCoordinate(Vector3 vectorPos, Tilemap tilemap)
         {
             // TODO: Implement
-            return default;
+            Vector3Int point = tilemap.WorldToCell(vectorPos);
+            Point abstractPos = new Point();
+            abstractPos.x = (abstractPos.y % 2 == 1) ? 14 - point.x : 15 - point.x;
+            abstractPos.y = point.y + 15;
+            return abstractPos;
         }
 
-        public static Vector3Int ClickGetCellPos(Tilemap tilemap)
+        public static Point ClickGetCellPos(Tilemap tilemap)
         {
             var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             var tpos = tilemap.WorldToCell(worldPoint);
@@ -115,11 +119,11 @@ namespace Helper
             var tile = tilemap.GetTile(tpos);
             if (tile)
             {
-                return tpos;
+                return ToAbsCoordinate(worldPoint, tilemap);
             }
             else
             {
-                return new Vector3Int(100, 100, 0);
+                return null;
             }
         }
     }
