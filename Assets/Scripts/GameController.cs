@@ -32,8 +32,6 @@ public class GameController : MonoBehaviour
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
         //ConstructTiles();
-        GameObject ant = Instantiate(antTemplate);
-        antController = ant.GetComponent<AntController>();
     }
     
     // Update is called once per frame
@@ -55,20 +53,23 @@ public class GameController : MonoBehaviour
         List<Building> datumCamps = datum.Camps;
         List<Building> datumTowers = datum.Towers;
         int datumCoins = datum.Coins;
-        Debug.Log(datumAnts.Count);
+        Debug.Log(datumTowers.Count);
         // TODO: Deploy/Move(call position property setter) an ant
-        
-        for(int i = 0;i < datumAnts.Count; i++)
+
+        for (int i = 0; i < datumAnts.Count; i++)
         {
             AntController antController;
             if (datumAnts[i].id < ants.Count)
             {
-                antController = ants[datumAnts[i].id].GetComponent<AntController>();
+                if(ants[datumAnts[i].id] != null)
+                {
+                    antController = ants[datumAnts[i].id].GetComponent<AntController>();
 
-                Vector3 pos = Utilities.FromAbsCoordinate(datumAnts[i].pos, tile);
-                antController.Move(pos);
+                    //Vector3 pos = Utilities.FromAbsCoordinate(datumAnts[i].pos, tile);
+                    //antController.Move(pos);
 
-                //antController.Position = datumAnts[i].pos;
+                    antController.Position = datumAnts[i].pos;
+                }
             }
             else
             {
@@ -79,24 +80,26 @@ public class GameController : MonoBehaviour
                 ants.Add(ant);
             }
         }
-
         // Deploy/Upgrade/Demolish a tower  
         for(int i = 0;i < datumTowers.Count;i++)
         {
             TowerController towerController;
             if (datumTowers[i].id < defenseTowers.Count)
             {
-                towerController = defenseTowers[datumTowers[i].id].GetComponent<TowerController>();
-                switch (datumTowers[i].Type)
+                if (defenseTowers[datumTowers[i].id] != null)
                 {
-                    case Building.Behavior.Demolish:
-                        towerController.Demolish();
-                        break;
-                    case Building.Behavior.Nil:
-                        break;
-                    case Building.Behavior.Deploy:
-                        towerController.Deploy();
-                        break;
+                    towerController = defenseTowers[datumTowers[i].id].GetComponent<TowerController>();
+                    switch (datumTowers[i].Type)
+                    {
+                        case Building.Behavior.Demolish:
+                            towerController.Demolish();
+                            break;
+                        case Building.Behavior.Nil:
+                            break;
+                        case Building.Behavior.Deploy:
+                            towerController.Deploy();
+                            break;
+                    }
                 }
                 //towerController.tower.attack = datumTowers[i].attack;
             }
@@ -104,6 +107,7 @@ public class GameController : MonoBehaviour
             {
                 GameObject tower = Instantiate(towerTemplate);
                 towerController = tower.GetComponent<TowerController>();
+                towerController.Setup(datumTowers[i], tile);
                 switch (datumTowers[i].Type)
                 {
                     case Building.Behavior.Demolish:
@@ -115,9 +119,8 @@ public class GameController : MonoBehaviour
                         towerController.Deploy();
                         break;
                 }
-                //TODO:
-                //towerController.tower.attack = datumTowers[i].attack;
                 defenseTowers.Add(tower);
+                //towerController.tower.attack = datumTowers[i].attack;
             }
         }
 
@@ -127,23 +130,27 @@ public class GameController : MonoBehaviour
             BarrackController barrackController;
             if (datumCamps[i].id < barracks.Count)
             {
-                barrackController = barracks[datumCamps[i].id].GetComponent<BarrackController>();
-                switch (datumCamps[i].Type)
+                if (barracks[datumCamps[i].id] != null)
                 {
-                    case Building.Behavior.Demolish:
-                        barrackController.Demolish();
-                        break;
-                    case Building.Behavior.Nil:
-                        break;
-                    case Building.Behavior.Deploy:
-                        barrackController.Deploy();
-                        break;
+                    barrackController = barracks[datumCamps[i].id].GetComponent<BarrackController>();
+                    switch (datumCamps[i].Type)
+                    {
+                        case Building.Behavior.Demolish:
+                            barrackController.Demolish();
+                            break;
+                        case Building.Behavior.Nil:
+                            break;
+                        case Building.Behavior.Deploy:
+                            barrackController.Deploy();
+                            break;
+                    }
                 }
             }
             else
             {
                 GameObject barrack = Instantiate(barrackTemplate);
                 barrackController = barrack.GetComponent<BarrackController>();
+                barrackController.Setup(datumCamps[i], tile);
                 switch (datumCamps[i].Type)
                 {
                     case Building.Behavior.Demolish:
@@ -164,18 +171,34 @@ public class GameController : MonoBehaviour
         for (int i = 0;i < defenseTowers.Count;i++)
         {
             GameObject tower = defenseTowers[i];
-            TowerController towerController = tower.GetComponent<TowerController>();
-            AntController antController = ants[towerController.tower.attack].GetComponent<AntController>();
+            TowerController towerController;
+            if (tower != null) towerController = tower.GetComponent<TowerController>();
+            //AntController antController = ants[towerController.tower.attack].GetComponent<AntController>();
 
-            towerController.Attack(antController,50);
+            //towerController.Attack(antController,50);
         }
 
-        // TODO: Update number of coins and show it on screen.
+        // Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
-        
+
     }
     public void DebugBtnClick()
     {
         //antController.demo();
     }
+
+    public void DebugGenerateTower()
+    {
+        GameObject tower = Instantiate(towerTemplate);
+        TowerController towerController = tower.GetComponent<TowerController>();
+        Point point = new Point(); point.x = -2; point.y = -15;
+        towerController.tower.pos = point;
+        towerController.tower.Type = Building.Behavior.Deploy;
+        towerController.tower.attack = 1;
+        towerController.tower.attackPower = 1;
+        towerController.tower.player = 1;
+        towerController.tower.id = 1;
+        towerController.tower.hp = 100;
+    }
+
 }

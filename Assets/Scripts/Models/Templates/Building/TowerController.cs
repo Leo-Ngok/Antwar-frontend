@@ -2,20 +2,37 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.Tilemaps;
+using Helper;
 
 namespace Models
 {
     public class TowerController : BaseController
     {
         public Building tower;
-<<<<<<< HEAD
-=======
         float zAngle;
         public GameObject[] bullet;
         Vector3 mouseWorldPosition, targetPosition;
         float distance = 10f;
         public int grade = 0;
->>>>>>> origin/models
+
+        public override Point Position
+        {
+            set
+            {
+                tower.pos = value;
+                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
+                //gameObject.transform.position = new Vector3(1,1,1);
+            }
+            get { return tower.pos; }
+        }
+        public void Setup(Building tower, Tilemap tilemap)
+        {
+            this.tilemap = tilemap;
+            this.tower = tower;
+            this.Position = tower.pos;
+            this.tower.id = tower.id;
+        }
         /// <summary>
         /// Attack an ant 
         /// </summary>
@@ -26,7 +43,7 @@ namespace Models
             // TODO: Read coordinate of ant and then display animation indicating
             // the ant is being attacked.
             // TODO: Call Ant::Hurt(antHitpoint);
-            Vector3 target = ant.antPrefeb.transform.position;
+            Vector3 target = ant.gameObject.transform.position;
             Instantiate(bullet[grade], (transform.position + target) / 2, transform.rotation);
             bullet[grade].transform.up = -target + bullet[0].transform.position;
             float dis = (transform.position - target).sqrMagnitude / 10;
@@ -69,6 +86,7 @@ namespace Models
         /// </summary>
         public void Demolish()
         {
+            if(gameObject != null) Destroy(gameObject);
             // TODO: Implement.
         }
         public void Update()

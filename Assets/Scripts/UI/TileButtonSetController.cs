@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using static Models.TileController;
+using SocketConn;
 
 public class TileButtonSetController : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class TileButtonSetController : MonoBehaviour
     Transform FatherTransform;
     GameController gameController;
     List<GameObject> ButtonSet;
+    ClientController clientController;
     void Start()
     {
         gameController = GetComponent<GameController>();
@@ -32,6 +34,7 @@ public class TileButtonSetController : MonoBehaviour
         point = new Point();
         ButtonSet = new List<GameObject>();
         state = false;
+        clientController = GetComponent<ClientController>();
     }
 
     // Update is called once per frame
@@ -100,6 +103,13 @@ public class TileButtonSetController : MonoBehaviour
         // TODO: Let gameController to build a tower
         //gameController.BuildTower(tpos);
         TileController.StoreBuilding(point, BuildingType.tower);
+        //sending Action via clientController
+        ActionRequest request = new ActionRequest();
+        request.Request = ActionRequest.RequestType.Deploy;
+        request.Building = ActionRequest.BuildingType.Defense;
+        clientController.SendAction(request);
+
+        //debug:
         Debug.Log("BuildTower!");
         Cancel();
     }

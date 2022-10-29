@@ -2,17 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Helper;
+using UnityEngine.Tilemaps;
 
 namespace Models
 {
     public class BarrackController : BaseController
     {
         public Building barrack;
-        public Animator anim;
+        private Animator anim;
         public int i = 0;
         /// <summary>
         /// Display animation
         /// </summary>
+        /// 
+        void Start()
+        {
+        }
+
+
         public override Point Position
         {
             set
@@ -23,8 +30,10 @@ namespace Models
             }
             get { return barrack.pos; }
         }
-        public void Setup(Building barrack)
+
+        public void Setup(Building barrack,Tilemap tilemap)
         {
+            this.tilemap = tilemap;
             this.barrack = barrack;
             this.Position = barrack.pos;
             this.barrack.id = barrack.id;
