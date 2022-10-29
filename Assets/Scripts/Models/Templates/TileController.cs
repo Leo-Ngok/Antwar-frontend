@@ -1,6 +1,7 @@
 using Helper;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -10,9 +11,28 @@ namespace Models
 {
     public class TileController : BaseController
     {
-        //TODO
-        //Use "tile" class and eventSystem to realize the thing that
-        //if one click a tile, and press space, the program will report the color of the clicked tile.
+        // 0 is empty, 1 is tower, 2 is barrack
+        public enum BuildingType
+        {
+            empty, tower, barrack
+        }
+        public static BuildingType[,] BuildingTypeStore = new BuildingType[40, 40];
+        public static void StoreBuilding(Point point, BuildingType type)
+        {
+            int x = point.x + 20; int y = point.y + 20;
+            BuildingTypeStore[x, y] = type;
+        }
+        public static void DeleteBuilding(Point point)
+        {
+            int x = point.x + 20; int y = point.y + 20;
+            BuildingTypeStore[x, y] = 0;
+        }
+        public static BuildingType GetBuildingTypeByTpos(Vector3Int tpos)
+        {
+            int x = tpos.x + 20; int y = tpos.y + 20;
+            return BuildingTypeStore[x, y];
+        }
+        
         void Start()
         {
             tilemap = GetComponent<Tilemap>();
@@ -27,17 +47,8 @@ namespace Models
 
             if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
             {
-                var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                Debug.Log("Concrete position: "+worldPoint);
-                var tpos = tilemap.WorldToCell(worldPoint);
-                tpos.z = 0;
-                Debug.Log("Abstract position: " + tpos);
-                var tile = tilemap.GetTile(tpos);
-                if (tile)
-                {
-                    //Debug.Log("tile!");
-                    //Debug.Log(tilemap.GetColor(tpos));
-                }
+                Vector3Int tpos = Utilities.ClickGetCellPos(tilemap);
+                Debug.Log(tpos);
             }
         }
     }

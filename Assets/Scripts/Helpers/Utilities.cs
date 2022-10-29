@@ -3,6 +3,7 @@ using UnityEngine;
 using Newtonsoft.Json;
 using System;
 using UnityEngine.Tilemaps;
+using UnityEngine.InputSystem;
 
 namespace Helper
 {
@@ -73,7 +74,7 @@ namespace Helper
         public static string Encode(string buffer)
         {
             // TODO: implement!
-            if (buffer == null ||buffer == "")
+            if (buffer == null || buffer == "")
             {
                 return "";
             }
@@ -90,7 +91,7 @@ namespace Helper
         public static Vector3 FromAbsCoordinate(Point point, Tilemap tilemap)
         {
             // TODO: implement!
-            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x: 15 - point.x, point.y - 15, 0);
+            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x : 15 - point.x, point.y - 15, 0);
 
             return tilemap.CellToWorld(abstractPos);
         }
@@ -104,6 +105,24 @@ namespace Helper
         {
             // TODO: Implement
             return default;
+        }
+
+        public static Vector3Int ClickGetCellPos(Tilemap tilemap)
+        {
+            var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            Debug.Log("Concrete position: " + worldPoint);
+            var tpos = tilemap.WorldToCell(worldPoint);
+            tpos.z = 0;
+            Debug.Log("Abstract position: " + tpos);
+            var tile = tilemap.GetTile(tpos);
+            if (tile)
+            {
+                return tpos;
+            }
+            else
+            {
+                return new Vector3Int(100, 100, 0);
+            }
         }
     }
 }
