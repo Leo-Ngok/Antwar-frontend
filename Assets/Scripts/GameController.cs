@@ -4,6 +4,7 @@ using Models;
 using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
@@ -40,6 +41,29 @@ public class GameController : MonoBehaviour
         
     }
 
+    private void LoadObject(List<GameObject> given, IEnumerable<Models.Base> dataset, GameObject objTemplate)
+    {
+        foreach(var dataObject in dataset)
+        {
+            BaseController controller;
+            if(dataObject.id< given.Count)
+            {
+                if (given[dataObject.id] != null)
+                {
+                    controller = given[dataObject.id].GetComponent<BaseController>();
+                    controller.Set(dataObject);
+                }
+            } 
+            else
+            {
+                GameObject obj = Instantiate(objTemplate);
+                controller = obj.GetComponent<BaseController>();
+                controller.Setup(dataObject, tile);
+                given.Add(obj);
+            }
+        }
+    }
+
     /// <summary>
     /// Interface for RecordHandler to load a frame.
     /// WARNING: Do not call directly in background thread,
@@ -50,132 +74,30 @@ public class GameController : MonoBehaviour
     {
         // TODO: read all fields required in datum
         List<Ant> datumAnts = datum.ants;
-        List<Building> datumCamps = datum.Camps;
-        List<Building> datumTowers = datum.Towers;
+        List<Building> datumCamps = datum.camps;
+        List<Building> datumTowers = datum.towers;
         int datumCoins = datum.Coins;
-        Debug.Log(datumTowers.Count);
+
         // TODO: Deploy/Move(call position property setter) an ant
-
-        for (int i = 0; i < datumAnts.Count; i++)
-        {
-            AntController antController;
-            if (datumAnts[i].id < ants.Count)
-            {
-                if(ants[datumAnts[i].id] != null)
-                {
-                    antController = ants[datumAnts[i].id].GetComponent<AntController>();
-
-                    //Vector3 pos = Utilities.FromAbsCoordinate(datumAnts[i].pos, tile);
-                    //antController.Move(pos);
-
-                    antController.Position = datumAnts[i].pos;
-                }
-            }
-            else
-            {
-                GameObject ant = Instantiate(antTemplate);
-                antController = ant.GetComponent<AntController>();
-                antController.Setup(datumAnts[i], tile);
-                //TODO:Hitpoint,Player
-                ants.Add(ant);
-            }
-        }
+        LoadObject(ants, datumAnts, antTemplate);
         // Deploy/Upgrade/Demolish a tower  
-        for(int i = 0;i < datumTowers.Count;i++)
-        {
-            TowerController towerController;
-            if (datumTowers[i].id < defenseTowers.Count)
-            {
-                if (defenseTowers[datumTowers[i].id] != null)
-                {
-                    towerController = defenseTowers[datumTowers[i].id].GetComponent<TowerController>();
-                    switch (datumTowers[i].Type)
-                    {
-                        case Building.Behavior.Demolish:
-                            towerController.Demolish();
-                            break;
-                        case Building.Behavior.Nil:
-                            break;
-                        case Building.Behavior.Deploy:
-                            towerController.Deploy();
-                            break;
-                    }
-                }
-                //towerController.tower.attack = datumTowers[i].attack;
-            }
-            else
-            {
-                GameObject tower = Instantiate(towerTemplate);
-                towerController = tower.GetComponent<TowerController>();
-                towerController.Setup(datumTowers[i], tile);
-                switch (datumTowers[i].Type)
-                {
-                    case Building.Behavior.Demolish:
-                        towerController.Demolish();
-                        break;
-                    case Building.Behavior.Nil:
-                        break;
-                    case Building.Behavior.Deploy:
-                        towerController.Deploy();
-                        break;
-                }
-                defenseTowers.Add(tower);
-                //towerController.tower.attack = datumTowers[i].attack;
-            }
-        }
-
+        LoadObject(defenseTowers, datumTowers, towerTemplate);
         // Deploy/Upgrade/Demolish a barrack  
-        for (int i = 0; i < datumCamps.Count; i++)
-        {
-            BarrackController barrackController;
-            if (datumCamps[i].id < barracks.Count)
-            {
-                if (barracks[datumCamps[i].id] != null)
-                {
-                    barrackController = barracks[datumCamps[i].id].GetComponent<BarrackController>();
-                    switch (datumCamps[i].Type)
-                    {
-                        case Building.Behavior.Demolish:
-                            barrackController.Demolish();
-                            break;
-                        case Building.Behavior.Nil:
-                            break;
-                        case Building.Behavior.Deploy:
-                            barrackController.Deploy();
-                            break;
-                    }
-                }
-            }
-            else
-            {
-                GameObject barrack = Instantiate(barrackTemplate);
-                barrackController = barrack.GetComponent<BarrackController>();
-                barrackController.Setup(datumCamps[i], tile);
-                switch (datumCamps[i].Type)
-                {
-                    case Building.Behavior.Demolish:
-                        barrackController.Demolish();
-                        break;
-                    case Building.Behavior.Nil:
-                        break;
-                    case Building.Behavior.Deploy:
-                        barrackController.Deploy();
-                        break;
-                }
-                //TODO:
-                barracks.Add(barrack);
-            }
-        }
+        LoadObject(barracks, datumCamps, barrackTemplate);
 
         //Defense tower attacking an ant 
-        for (int i = 0;i < defenseTowers.Count;i++)
+        
+        foreach(var bullet in datum.attacks)
         {
-            GameObject tower = defenseTowers[i];
+            GameObject tower = defenseTowers[bullet.id];
             TowerController towerController;
-            if (tower != null) towerController = tower.GetComponent<TowerController>();
-            //AntController antController = ants[towerController.tower.attack].GetComponent<AntController>();
-
-            //towerController.Attack(antController,50);
+            AntController antController;
+            if (tower != null)
+            {
+                towerController = tower.GetComponent<TowerController>();
+                antController = ants[bullet.attack].GetComponent<AntController>();
+                towerController.Attack(antController, bullet.damage);
+            }
         }
 
         // Update number of coins and show it on screen.

@@ -9,16 +9,20 @@ namespace Models
     public class AntController : BaseController
     {
         public Ant ant;
-        float moveTo = 10000000000001;
         bool moving = false;
-        double startTime;
-        const double DELTA = 0.05;
+        Vector3 fromPos, toPos, velocity;
+        float dt = 0.0f;
+        const float totalTime = 0.5f, epsilon = 1e-7f;
         public override Point Position
         {
             set
             {
                 ant.pos = value;
-                gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
+                fromPos = gameObject.transform.position;
+                toPos = Utilities.FromAbsCoordinate(value, tilemap);
+                velocity = (1 / totalTime) * (toPos - fromPos);
+                moving = true;
+                dt = 0.0f;
                 //gameObject.transform.position = new Vector3(1,1,1);
             }
             get { return ant.pos; }
@@ -31,63 +35,61 @@ namespace Models
         public void Hurt(int damage)
         {
             ant.hp -= damage;
-            Debug.Log(ant.hp);
-            if (ant.hp <= 0)
+            Debug.Log("Ant ID "+ ant.id +" has remaining hitpoint "+ ant.hp);
+            if (Dead())
             {
-                Die();
+                Kill();
             }
         }
 
         /// <summary>
         /// The ant is killed by defense tower.
         /// </summary>
-        void Die()
+        void Kill()
         {
             // TODO: Call Destroy to hide the ant.
-            if(gameObject.activeInHierarchy)
-            Destroy(this.gameObject);
+            if(gameObject != null)
+            {
+                Destroy(gameObject);
+                Debug.Log("Ant ID " + ant.id + " killed.");
+            }
+        }
+        public bool Dead()
+        {
+            return ant.hp <= 0 || ant.status != Ant.State.alive;
         }
 
-        public void Setup(Ant ant, Tilemap tilemap)
+
+        public override void Setup(Base ant, Tilemap tilemap)
         {
-            this.ant = ant;
+            this.ant = (Ant)ant;
             this.tilemap = tilemap;
-            this.Position = ant.pos;
+            gameObject.transform.position = Utilities.FromAbsCoordinate(this.ant.pos, tilemap);
         }
-        public void Move(Vector3 position)
+
+        public override void Set(Base ant)
         {
-            if (position.x != transform.position.x) moveTo = (position.y - transform.position.y) / (position.x - transform.position.x);
-            else moveTo = position.y > transform.position.y ? 10000000000000 : -10000000000000;
+            this.ant = (Ant)ant;
+            Position = this.ant.pos;
+            if(Dead())
+            {
+                Kill();
+            }
         }
         private void Update()
         {
-            if (moveTo < 10000000000001 && !moving)
-            {
-                moving = true;
-                startTime = Time.time;
-            }
             if (moving)
             {
-                Vector3 delta = new Vector3(
-                    1.0f / Mathf.Sqrt(moveTo * moveTo + 1.0f) * ant.speed / 200f,
-                    moveTo / Mathf.Sqrt(moveTo * moveTo + 1.0f) * ant.speed / 200f,
-                    0f  
-                );
-                print(delta);
-                print(moveTo);
-                transform.position -= delta;
+                dt += Time.deltaTime;
+                gameObject.transform.position += Time.deltaTime * velocity; 
             }
-            if (Time.time - startTime >= 1)
+            if (dt >= totalTime)
             {
                 moving = false;
-                moveTo = 10000000000001;
             }
         }
-        public void demo()
-        {
-            Vector3 mo = new Vector3(-3, 4, 0);
-            Move(mo);
-        }
+
+        
     }
 }
 

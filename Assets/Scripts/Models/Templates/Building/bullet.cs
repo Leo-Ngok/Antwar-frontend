@@ -15,7 +15,7 @@ public class bullet : MonoBehaviour
     void Update()
     {
         count++;
-        if (count == 10)
+        if (count == 100 )//10)
             Destroy(this.gameObject);
     }
 }

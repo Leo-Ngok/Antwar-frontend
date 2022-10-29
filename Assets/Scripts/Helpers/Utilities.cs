@@ -110,10 +110,8 @@ namespace Helper
         public static Vector3Int ClickGetCellPos(Tilemap tilemap)
         {
             var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            Debug.Log("Concrete position: " + worldPoint);
             var tpos = tilemap.WorldToCell(worldPoint);
             tpos.z = 0;
-            Debug.Log("Abstract position: " + tpos);
             var tile = tilemap.GetTile(tpos);
             if (tile)
             {
