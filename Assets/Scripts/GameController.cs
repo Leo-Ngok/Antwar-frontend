@@ -64,11 +64,12 @@ public class GameController : MonoBehaviour
             if (datumAnts[i].id < ants.Count)
             {
                 antController = ants[datumAnts[i].id].GetComponent<AntController>();
-                antController.Position = datumAnts[i].pos;
 
-                //Vector3 pos = Utilities.FromAbsCoordinate(datumAnts[i].pos, tile);
-                //antController.Move(pos);
-            } 
+                Vector3 pos = Utilities.FromAbsCoordinate(datumAnts[i].pos, tile);
+                antController.Move(pos);
+
+                //antController.Position = datumAnts[i].pos;
+            }
             else
             {
                 GameObject ant = Instantiate(antTemplate);
@@ -175,6 +176,6 @@ public class GameController : MonoBehaviour
     }
     public void DebugBtnClick()
     {
-        antController.Hurt(10);
+        //antController.demo();
     }
 }

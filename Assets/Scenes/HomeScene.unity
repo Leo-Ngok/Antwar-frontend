@@ -160,7 +160,7 @@ RectTransform:
   m_Children:
   - {fileID: 1233449890}
   m_Father: {fileID: 482619784}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -4612,7 +4612,7 @@ MonoBehaviour:
   towerTemplate: {fileID: 7235379581778465359, guid: c03623a3612e8a3498561deeae38240d, type: 3}
   antTemplate: {fileID: 5631538560476558812, guid: c4ddc655d5cb871419e345ea8bad48b0, type: 3}
   text: {fileID: 0}
-  tile: {fileID: 0}
+  tile: {fileID: 61621129}
   antController: {fileID: 0}
 --- !u!114 &970941107
 MonoBehaviour:
