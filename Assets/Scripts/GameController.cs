@@ -22,16 +22,18 @@ public class GameController : MonoBehaviour
     public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
+    public AntController antController;
     // Start is called before the first frame update
     void Start()
     {
-        //text = GameObject.Find("Canvas").transform.GetChild(0).gameObject.GetComponent<Text>();
         clientController = GetComponent<ClientController>();
         frontendController = GetComponent<FrontendController>();
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
         //ConstructTiles();
+        GameObject ant = Instantiate(antTemplate);
+        antController = ant.GetComponent<AntController>();
     }
     
     // Update is called once per frame
@@ -123,27 +125,12 @@ public class GameController : MonoBehaviour
 
             towerController.Attack(antController,50);
         }
-
-
         // TODO: Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
         
     }
-
-    /// <summary>
-    /// Handle click event (for a tile).
-    /// </summary>
-    /// <param name="controller">instance of the tile controller</param>
-    public void OnTileClick(BaseController controller)
+    public void DebugBtnClick()
     {
-        if (!(controller is TileController)) return;
-        // TODO: Consider for other key combinations to implement more actions
-        if (Input.GetKey(KeyCode.Space) && controller is TileController)
-        {
-            Point pos = controller.Position;
-            Debug.Log("Tile at (" + pos.x + ", " + pos.y + ") clicked, the user has also pressed space key.");
-        }
-        // TODO: Call ClientController::SendAction to send user action to Judger.
-        
+        antController.Hurt(10);
     }
 }
