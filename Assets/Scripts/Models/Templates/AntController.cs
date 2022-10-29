@@ -71,7 +71,7 @@ namespace Models
                 Vector3 delta = new Vector3(
                     1.0f / Mathf.Sqrt(moveTo * moveTo + 1.0f) * ant.speed / 200f,
                     moveTo / Mathf.Sqrt(moveTo * moveTo + 1.0f) * ant.speed / 200f,
-                    0f
+                    0f  
                 );
                 print(delta);
                 print(moveTo);
