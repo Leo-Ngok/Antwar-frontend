@@ -260,7 +260,7 @@ namespace Frontend
         {
             string json = JsonConvert.SerializeObject(jsonObject);
             Debug.Log(json);
-            // Receive(json);
+            Receive(json);
         }
 
         /// <summary>
