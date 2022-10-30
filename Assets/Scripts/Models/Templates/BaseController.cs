@@ -38,7 +38,17 @@ namespace Models
             this._base = _base;
             this.Position = _base.pos;
         }
-
+        public virtual int ID
+        {
+            get
+            {
+                return _base.id;
+            }
+            private set
+            {
+               
+            }
+        }
     }
 }
 

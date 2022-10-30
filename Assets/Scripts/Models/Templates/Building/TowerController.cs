@@ -20,7 +20,7 @@ namespace Models
             set
             {
                 tower.pos = value;
-                TileController.StoreBuilding(value, TileController.BuildingType.tower);
+                TileController.StoreBuilding(value, this);
                 gameObject.transform.position = Utilities.FromAbsCoordinate(value, tilemap);
                 //gameObject.transform.position = new Vector3(1,1,1);
             }
@@ -115,33 +115,19 @@ namespace Models
         {
             if (gameObject != null) { 
                 Destroy(gameObject);
-                TileController.StoreBuilding(Position, TileController.BuildingType.empty);
+                TileController.StoreBuilding(Position, null);
                 Debug.Log("Tower ID " + tower.id + " destroyed.");
             }
             // TODO: Implement.
         }
         public void Update()
         {
-            //mousePosition = Input.mousePosition;
-
-            //Convert the mousePosition according to World position
-            //targetPosition = Camera.main.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, 0));
-
-            //zAngle += 10f*Time.deltaTime;
-            //transform.rotation = Quaternion.Euler(0, 0, zAngle );
-            //Debug.Log(this.transform.position);
-            //this.transform.LookAt(targetPosition);
-            //mouseWorldPosition = Input.mousePosition;
-            //mouseWorldPosition.z = Mathf.Abs(Camera.main.transform.position.z);
-            //mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseWorldPosition);
-            //transform.up = -mouseWorldPosition + transform.position;
-            //if (Input.GetMouseButtonDown(1))
-            //{
-            //    Debug.Log("push");
-            //    AttackPoint(mouseWorldPosition);
-            //}
+            
         }
-
+        public override int ID
+        {
+            get { return tower.id; }
+        }
     }
 }
 

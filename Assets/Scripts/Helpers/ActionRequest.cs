@@ -17,14 +17,14 @@ namespace Helper
         }
         public enum BuildingType
         {
-            Barrack, Defense
+             None, Defense, Barrack
         }
         
         /// <summary>
         /// Identifier of the building.
         /// Null for deploy action.
         /// </summary>
-        public int? ID { get; set; }
+        public int? id { get; set; }
         /// <summary>
         /// A player can deploy, upgrade or demolish a building.
         /// </summary>
@@ -36,12 +36,18 @@ namespace Helper
         /// </summary>
         // TODO: (Optional) Uncomment the line below if you need enum string to be put in JSON string.
         // [JsonConverter(typeof(StringEnumConverter))]
-        public BuildingType Building { get; set; }
+        public BuildingType type { get; set; }
         /// <summary>
         /// Whether the player wants to deploy an ant.
         /// When enabled, property Building is not applicable.
         /// </summary>
         public bool DeployAnt { get; set; }
+        /// <summary>
+        /// Position of attempt to deploy a building.
+        /// </summary>
+        public Point pos { get; set; }
+
+        public int args { get; set; }
     }
 }
 

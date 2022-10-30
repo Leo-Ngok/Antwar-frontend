@@ -80,7 +80,6 @@ namespace RecordIO
             }
             if(!playAll)
             {
-                DumpSize();
                 RenderFrameAt(0);
             } else
             {

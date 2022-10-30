@@ -9,6 +9,11 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
+public enum GameStatus
+{
+    Nil, Play, Replay, Spectate
+}
+
 public class GameController : MonoBehaviour
 {
     //public GameObject tileTemplate;
@@ -16,7 +21,7 @@ public class GameController : MonoBehaviour
     public GameObject towerTemplate;
     public GameObject antTemplate;
     public Text text;
-
+    public GameStatus GameStatus { get; set; }
     ClientController clientController;
     FrontendController frontendController;
     List<GameObject> ants;
@@ -42,6 +47,12 @@ public class GameController : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// Display GameObjects by given data.
+    /// </summary>
+    /// <param name="given">objects shown in last frame</param>
+    /// <param name="dataset">Gameplay data from Judger/replay data</param>
+    /// <param name="objTemplate">Prefab to be made</param>
     private void LoadObject(List<GameObject> given, IEnumerable<Models.Base> dataset, GameObject objTemplate)
     {
         foreach(var dataObject in dataset)
@@ -105,23 +116,4 @@ public class GameController : MonoBehaviour
         text.text = datumCoins.ToString();
 
     }
-    public void DebugBtnClick()
-    {
-        //antController.demo();
-    }
-
-    public void DebugGenerateTower()
-    {
-        GameObject tower = Instantiate(towerTemplate);
-        TowerController towerController = tower.GetComponent<TowerController>();
-        Point point = new Point(); point.x = -2; point.y = -15;
-        towerController.tower.pos = point;
-        towerController.tower.Type = Building.Behavior.Deploy;
-        towerController.tower.attack = 1;
-        towerController.tower.attackPower = 1;
-        towerController.tower.player = 1;
-        towerController.tower.id = 1;
-        towerController.tower.hp = 100;
-    }
-
 }

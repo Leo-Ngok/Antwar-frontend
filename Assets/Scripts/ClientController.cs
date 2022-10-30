@@ -9,6 +9,7 @@ using UnityEngine;
 using Helper;
 using RecordIO;
 using Newtonsoft.Json;
+using Assets.Scripts.Helpers;
 
 namespace SocketConn
 {
@@ -40,14 +41,18 @@ namespace SocketConn
     {
         ClientWebSocket ws;
         RecordHandler recordHandler;
+        GameController gameController;
+        Frontend.FrontendController frontendController;
         string tokenB64;
+        Thread thread;
         // Start is called before the first frame update
         void Start()
         {
             recordHandler = GetComponent<RecordHandler>();
+            gameController = GetComponent<GameController>();
+            frontendController = GetComponent<Frontend.FrontendController>();
             ws = new ClientWebSocket();
-            Thread thread = new Thread(new ThreadStart(Read));
-            thread.Start();
+            thread = new Thread(new ThreadStart(Read));
         }
 
 
@@ -65,13 +70,15 @@ namespace SocketConn
             {
                 byte[] token = Encoding.Default.GetBytes(uri);
                 tokenB64 = Encoding.Default.GetString(token);
-                await ws.ConnectAsync(new Uri("wss://" + uri), CancellationToken.None);
+                await ws.ConnectAsync(new Uri("ws://" + uri), CancellationToken.None);
             }
             catch(Exception ex)
             {
+                frontendController.DumpErrorMessage(ex.Message);
                 return false;
             }
-            
+
+            thread.Start();
             return true;
         }
 
@@ -103,7 +110,12 @@ namespace SocketConn
         public async void SendAction (ActionRequest actionRequest)
         {
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
-            string content = JsonConvert.SerializeObject(actionRequest);
+
+            string content = JsonConvert.SerializeObject(new JudgerData()
+            {
+                player = gameController.PlayerID,
+                op = new List<ActionRequest>() { actionRequest }
+            }) ;
             Info info = new Info()
             {
                 request = "action", 
@@ -153,6 +165,8 @@ namespace SocketConn
                     ms.Seek(0, SeekOrigin.Begin);
 
                     string str = Encoding.UTF8.GetString(ms.ToArray());
+                    Debug.Log("Message received"+str);
+                    return;
                     if (str.Contains("history"))
                     {
                         HistoryInfo info = Utilities.Deserialize<HistoryInfo>(str);

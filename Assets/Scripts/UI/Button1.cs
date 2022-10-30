@@ -1,16 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using UnityEditor;
+//using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Button1 : MonoBehaviour
 {
     public Frontend.FrontendController frontendController;
-    public Text pathHint;
+    public InputField pathHint;
     public GameObject openFileButton;
     public GameObject nextFrameButton;
+    public GameObject playButton;
+    public GameObject spectateButton;
+
     private int currFrame;
     public int totalFrames;
     public int CurrFrame { 
@@ -22,11 +25,11 @@ public class Button1 : MonoBehaviour
         } }
     public void Play()
     {
-        frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"d3NzOi8vYXJlcy5qdWRnZS5zYWlibG8ubmV0L2h1bWFuLzgvQWdsb3ZlLzE=\"}");
+        frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"MTI3LjAuMC4xOjg3NjU=\"}");
     }
     public void Spectate()
     {
-        frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"d3NzOi8vYXJlcy5qdWRnZS5zYWlibG8ubmV0L2h1bWFuLzgvQWdsb3ZlLzE=\"}");
+        frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"MTI3LjAuMC4xOjg3NjU=\"}");
     }
     public void Next()
     {
@@ -38,14 +41,23 @@ public class Button1 : MonoBehaviour
     }
     public void Open_file()
     {
-        string dir = EditorUtility.OpenFilePanel("Choose game log", "", "json");
+        string dir = pathHint.text;
         if (dir.Length > 0)
         {
             var json = File.ReadAllText(dir);
-            pathHint.text = "File path:\n" + dir;
             frontendController.HandleMessage(json);
-            openFileButton.SetActive(false);
             nextFrameButton.SetActive(true);
         }
+    }
+    public void SaveGameRecord()
+    {
+        frontendController.HandleMessage("{\"message\": \"save_result\"}");
+    }
+
+    public void DisableButtonGroup()
+    {
+        openFileButton.SetActive(false);
+        playButton.SetActive(false);
+        spectateButton.SetActive(false);
     }
 }
