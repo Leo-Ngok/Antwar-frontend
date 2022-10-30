@@ -1,6 +1,7 @@
 using Helper;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -10,35 +11,33 @@ namespace Models
 {
     public class TileController : BaseController
     {
-        //TODO
-        //Use "tile" class and eventSystem to realize the thing that
-        //if one click a tile, and press space, the program will report the color of the clicked tile.
+        // 0 is empty, 1 is tower, 2 is barrack
+        public enum BuildingType
+        {
+            empty, tower, barrack
+        }
+        public static BaseController[,] BuildingTypeStore = new BaseController[40, 40];
+        public static void StoreBuilding(Point point, BaseController type)
+        {
+            BuildingTypeStore[point.x, point.y] = type;
+        }
+
+        public static void DeleteBuilding(Point point)
+        {
+            BuildingTypeStore[point.x, point.y] = null;
+        }
+
+        public static BaseController GetBuildingTypeByTpos(Point tpos)
+        {
+            return BuildingTypeStore[tpos.x, tpos.y];
+        }
+        
         void Start()
         {
             tilemap = GetComponent<Tilemap>();
         }
         void Update()
         {
-            //If click a tile and press space, print the position of the clicked tile
-            //For explicit documentation, check "tilemap" and "tile" in Unity docs.
-            var mouse = Mouse.current;
-            if (mouse == null)
-                return;
-
-            if (mouse.leftButton.wasPressedThisFrame && Keyboard.current.spaceKey.isPressed)
-            {
-                var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                Debug.Log("Concrete position: "+worldPoint);
-                var tpos = tilemap.WorldToCell(worldPoint);
-                tpos.z = 0;
-                Debug.Log("Abstract position: " + tpos);
-                var tile = tilemap.GetTile(tpos);
-                if (tile)
-                {
-                    //Debug.Log("tile!");
-                    //Debug.Log(tilemap.GetColor(tpos));
-                }
-            }
         }
     }
 }

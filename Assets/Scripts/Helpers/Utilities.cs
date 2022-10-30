@@ -3,6 +3,8 @@ using UnityEngine;
 using Newtonsoft.Json;
 using System;
 using UnityEngine.Tilemaps;
+using UnityEngine.InputSystem;
+using Assets.Scripts.Helpers;
 
 namespace Helper
 {
@@ -73,7 +75,7 @@ namespace Helper
         public static string Encode(string buffer)
         {
             // TODO: implement!
-            if (buffer == null ||buffer == "")
+            if (buffer == null || buffer == "")
             {
                 return "";
             }
@@ -90,7 +92,7 @@ namespace Helper
         public static Vector3 FromAbsCoordinate(Point point, Tilemap tilemap)
         {
             // TODO: implement!
-            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x: 15 - point.x, point.y - 15, 0);
+            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x : 15 - point.x, point.y - 15, 0);
 
             return tilemap.CellToWorld(abstractPos);
         }
@@ -103,7 +105,27 @@ namespace Helper
         public static Point ToAbsCoordinate(Vector3 vectorPos, Tilemap tilemap)
         {
             // TODO: Implement
-            return default;
+            Vector3Int point = tilemap.WorldToCell(vectorPos);
+            Point abstractPos = new Point();
+            abstractPos.x = (abstractPos.y % 2 == 1) ? 14 - point.x : 15 - point.x;
+            abstractPos.y = point.y + 15;
+            return abstractPos;
+        }
+
+        public static Point ClickGetCellPos(Tilemap tilemap)
+        {
+            var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            var tpos = tilemap.WorldToCell(worldPoint);
+            tpos.z = 0;
+            var tile = tilemap.GetTile(tpos);
+            if (tile)
+            {
+                return ToAbsCoordinate(worldPoint, tilemap);
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 }

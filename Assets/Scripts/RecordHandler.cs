@@ -2,6 +2,7 @@ using Frontend;
 using Helper;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -73,10 +74,12 @@ namespace RecordIO
         public void LoadArray(List<RenderDatum> renderData, bool playAll = false)
         {
             data.Clear();
-            data = renderData;
+            foreach (RenderDatum renderDatum in renderData)
+            {
+                AddFrame(renderDatum);
+            }
             if(!playAll)
             {
-                DumpSize();
                 RenderFrameAt(0);
             } else
             {
@@ -89,8 +92,64 @@ namespace RecordIO
         /// <param name="datum"></param>
         public void Load(RenderDatum datum)
         {
-            data.Add(datum);
+            AddFrame(datum);
             RenderLatestFrame();
+        }
+
+        private void AddFrame(RenderDatum renderDatum)
+        {
+            if(data.Count > 0)
+            {
+                var last_frame = data[data.Count - 1];
+                foreach (var ant in last_frame.ants)
+                {
+                    if(ant.hp > 0 && renderDatum.ants
+                        .Where(o=>o.id == ant.id)
+                        .ToList()
+                        .Count == 0)
+                    {
+                        renderDatum.ants.Add(ant);
+                    }
+                }
+                foreach (var tower in last_frame.towers)
+                {
+                    if(tower.Type != Models.Building.Behavior.Demolish &&
+                        renderDatum.towers
+                        .Where(o=>o.id == tower.id)
+                        .ToList()
+                        .Count == 0)
+                    {
+                        tower.Type = Models.Building.Behavior.Nil;
+                        renderDatum.towers.Add(tower);
+                    }
+                }
+                foreach (var barrack in last_frame.camps)
+                {
+                    if (barrack.Type != Models.Building.Behavior.Demolish &&
+                        renderDatum.towers
+                        .Where(o => o.id == barrack.id)
+                        .ToList()
+                        .Count == 0)
+                    {
+                        barrack.Type = Models.Building.Behavior.Nil;
+                        renderDatum.towers.Add(barrack);
+                    }
+                }
+            }
+            renderDatum.ants = renderDatum.ants
+                .OrderBy(ant => ant.id)
+                .ToList();
+            renderDatum.ants.ForEach(ant=> ant.id = (ant.id % 2 == 0)? ant.id / 2 : ant.id);
+            renderDatum.camps = renderDatum.camps
+                .OrderBy(camp => camp.id)
+                .ToList();
+            renderDatum.towers = renderDatum.towers
+                .OrderBy(tower => tower.id)
+                .ToList();
+            renderDatum.attacks = renderDatum.attacks
+                .OrderBy(bullet => bullet.id)
+                .ToList();
+            data.Add(renderDatum);
         }
 
         /// <summary>

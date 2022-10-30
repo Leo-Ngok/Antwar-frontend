@@ -4,9 +4,15 @@ using Models;
 using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
+
+public enum GameStatus
+{
+    Nil, Play, Replay, Spectate
+}
 
 public class GameController : MonoBehaviour
 {
@@ -15,13 +21,15 @@ public class GameController : MonoBehaviour
     public GameObject towerTemplate;
     public GameObject antTemplate;
     public Text text;
-
+    public GameStatus GameStatus { get; set; }
     ClientController clientController;
     FrontendController frontendController;
     List<GameObject> ants;
     public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
+    //public AntController antController;
+    public int PlayerID { get; set; }
     // Start is called before the first frame update
     void Start()
     {
@@ -40,6 +48,35 @@ public class GameController : MonoBehaviour
     }
 
     /// <summary>
+    /// Display GameObjects by given data.
+    /// </summary>
+    /// <param name="given">objects shown in last frame</param>
+    /// <param name="dataset">Gameplay data from Judger/replay data</param>
+    /// <param name="objTemplate">Prefab to be made</param>
+    private void LoadObject(List<GameObject> given, IEnumerable<Models.Base> dataset, GameObject objTemplate)
+    {
+        foreach(var dataObject in dataset)
+        {
+            BaseController controller;
+            if(dataObject.id< given.Count)
+            {
+                if (given[dataObject.id] != null)
+                {
+                    controller = given[dataObject.id].GetComponent<BaseController>();
+                    controller.Set(dataObject);
+                }
+            } 
+            else
+            {
+                GameObject obj = Instantiate(objTemplate);
+                controller = obj.GetComponent<BaseController>();
+                controller.Setup(dataObject, tile);
+                given.Add(obj);
+            }
+        }
+    }
+
+    /// <summary>
     /// Interface for RecordHandler to load a frame.
     /// WARNING: Do not call directly in background thread,
     /// instead call in main thread.
@@ -49,98 +86,34 @@ public class GameController : MonoBehaviour
     {
         // TODO: read all fields required in datum
         List<Ant> datumAnts = datum.ants;
-        List<Building> datumCamps = datum.Camps;
-        List<Building> datumTowers = datum.Towers;
+        List<Building> datumCamps = datum.camps;
+        List<Building> datumTowers = datum.towers;
         int datumCoins = datum.Coins;
-        Debug.Log(datumAnts.Count);
+
         // TODO: Deploy/Move(call position property setter) an ant
+        LoadObject(ants, datumAnts, antTemplate);
+        // Deploy/Upgrade/Demolish a tower  
+        LoadObject(defenseTowers, datumTowers, towerTemplate);
+        // Deploy/Upgrade/Demolish a barrack  
+        LoadObject(barracks, datumCamps, barrackTemplate);
+
+        //Defense tower attacking an ant 
         
-        for(int i = 0;i < datumAnts.Count; i++)
+        foreach(var bullet in datum.attacks)
         {
+            GameObject tower = defenseTowers[bullet.id];
+            TowerController towerController;
             AntController antController;
-            if (datumAnts[i].id < ants.Count)
+            if (tower != null)
             {
-                antController = ants[datumAnts[i].id].GetComponent<AntController>();
-
-                antController.Position = datumAnts[i].pos;
-            } 
-            else
-            {
-                GameObject ant = Instantiate(antTemplate);
-                antController = ant.GetComponent<AntController>();
-                antController.Setup(datumAnts[i], tile);
-                //TODO:Hitpoint,Player
-                ants.Add(ant);
+                towerController = tower.GetComponent<TowerController>();
+                antController = ants[bullet.attack].GetComponent<AntController>();
+                towerController.Attack(antController, bullet.damage);
             }
-            
-        }
-        return;
-        // TODO: Deploy/Upgrade/Demolish a building
-                
-        for(int i = 0;i < defenseTowers.Count;i++)
-        {
-            TowerController towerController = defenseTowers[i].GetComponent<TowerController>();
-            switch(datumTowers[i].Type)
-            { 
-                case Building.Behavior.Demolish:
-                    towerController.Demolish();
-                    break;
-                case Building.Behavior.Nil:
-                    break;
-                case Building.Behavior.Deploy:
-                    towerController.Deploy();
-                    break;
-             }
-            towerController.tower.attack = datumTowers[i].attack;
-        }
-        for(int i = defenseTowers.Count;i < datumTowers.Count;i++)
-        {
-            GameObject tower = Instantiate(towerTemplate);
-            TowerController towerController = tower.GetComponent<TowerController>();
-            switch(datumTowers[i].Type)
-            { 
-                case Building.Behavior.Demolish:
-                    towerController.Demolish();
-                    break;
-                case Building.Behavior.Nil:
-                    break;
-                case Building.Behavior.Deploy:
-                    towerController.Deploy();
-                    break;
-             }
-            //TODO:
-            towerController.tower.attack = datumTowers[i].attack;
-            defenseTowers.Add(tower);
         }
 
-        // TODO: Defense tower attacking an ant 
-        for(int i = 0;i < defenseTowers.Count;i++)
-        {
-            GameObject tower = defenseTowers[i];
-            TowerController towerController = tower.GetComponent<TowerController>();
-            AntController antController = ants[towerController.tower.attack].GetComponent<AntController>();
-
-            towerController.Attack(antController,50);
-        }
-        // TODO: Update number of coins and show it on screen.
+        // Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
-        
-    }
 
-    /// <summary>
-    /// Handle click event (for a tile).
-    /// </summary>
-    /// <param name="controller">instance of the tile controller</param>
-    public void OnTileClick(BaseController controller)
-    {
-        if (!(controller is TileController)) return;
-        // TODO: Consider for other key combinations to implement more actions
-        if (Input.GetKey(KeyCode.Space) && controller is TileController)
-        {
-            Point pos = controller.Position;
-            Debug.Log("Tile at (" + pos.x + ", " + pos.y + ") clicked, the user has also pressed space key.");
-        }
-        // TODO: Call ClientController::SendAction to send user action to Judger.
-        
     }
 }

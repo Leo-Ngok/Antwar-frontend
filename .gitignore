@@ -60,6 +60,8 @@ sysinfo.txt
 *.aab
 *.unitypackage
 *.app
+output
+webgl_output
 
 # Crashlytics generated file
 crashlytics-build.properties
