@@ -19,12 +19,12 @@ namespace Helper
         {
              None, Defense, Barrack
         }
-        
+
         /// <summary>
         /// Identifier of the building.
         /// Null for deploy action.
         /// </summary>
-        public int? id { get; set; }
+        public int? id { get; set; } = -1;
         /// <summary>
         /// A player can deploy, upgrade or demolish a building.
         /// </summary>

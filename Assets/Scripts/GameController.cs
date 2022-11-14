@@ -22,7 +22,7 @@ public class GameController : MonoBehaviour
     public GameObject antTemplate;
     public Text text;
     public GameStatus GameStatus { get; set; }
-    ClientController clientController;
+    RemoteController remoteController;
     FrontendController frontendController;
     List<GameObject> ants;
     public Tilemap tile;
@@ -33,7 +33,11 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        clientController = GetComponent<ClientController>();
+#if UNITY_EDITOR
+        remoteController = GetComponent<BackendHandler>();
+#else
+        remoteController = GetComponent<ClientController>();
+#endif
         frontendController = GetComponent<FrontendController>();
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
