@@ -14,12 +14,18 @@ public class TileButtonSetController : MonoBehaviour
     // Start is called before the first frame update
     public Button BuildTowerButton;
     public Button BuildBarrackButton;
-    public Button UpgradeTowerButton;
+    public Button UpgradeTowerButton1;
+    public Button UpgradeTowerButton2;
+    public Button UpgradeTowerButton3;
+    public Button FinishTowerButton0;
+    public Button FinishTowerButton1;
     public Button UpgradeBarrackButton;
     public Button DemolishTowerButton;
+    public Button DowngradeTowerButton;
     public Button DemolishBarrackButton;
     public Button CancelButton;
     public GameObject Canvas;
+    public UIController uiController;
     Tilemap tilemap;
     public InputActionProperty inputActionProperty;
     bool _state;
@@ -66,27 +72,83 @@ public class TileButtonSetController : MonoBehaviour
                         Button button3 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
                         button3.onClick.AddListener(() => Cancel());
                         ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject);
-                                
+                        uiController.SetEmptyInfo();
                     }
                     else if(baseController.GetType() == typeof(TowerController))
                     {
-                        Button button1 = Instantiate(DemolishTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
-                        button1.onClick.AddListener(() => DemolishTower());
-                        Button button2 = Instantiate(UpgradeTowerButton, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
-                        button2.onClick.AddListener(() => UpgradeTower());
-                        Button button3 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
-                        button3.onClick.AddListener(() => Cancel());
-                        ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject);
+                        TowerController towerController = (TowerController)baseController;
+                        if (towerController.grade == 0)
+                        {
+                            Button button1 = Instantiate(DemolishTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button1.onClick.AddListener(() => DemolishTower());
+                            Button button2 = Instantiate(UpgradeTowerButton1, worldPosition + new Vector3(-0.333f * offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button2.onClick.AddListener(() => UpgradeTower(1));
+                            Button button3 = Instantiate(UpgradeTowerButton2, worldPosition + new Vector3(0.333f * offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button3.onClick.AddListener(() => UpgradeTower(2));
+                            Button button4 = Instantiate(UpgradeTowerButton3, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button4.onClick.AddListener(() => UpgradeTower(3));
+                            Button button5 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                            button5.onClick.AddListener(() => Cancel());
+                            ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject); ButtonSet.Add(button4.gameObject); ButtonSet.Add(button5.gameObject);
+                            uiController.SetTowerInfo(towerController);
+                        }
+                        else if (towerController.grade == 1)
+                        {
+                            Button button1 = Instantiate(DowngradeTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button1.onClick.AddListener(() => DowngradeTower());
+                            Button button2 = Instantiate(FinishTowerButton0, worldPosition + new Vector3(0, offset, 0), Quaternion.identity, FatherTransform);
+                            button2.onClick.AddListener(() => UpgradeTower(10));
+                            Button button3 = Instantiate(FinishTowerButton1, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button3.onClick.AddListener(() => UpgradeTower(11));
+                            Button button4 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                            button4.onClick.AddListener(() => Cancel());
+                            ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject); ButtonSet.Add(button4.gameObject);
+                            uiController.SetTowerInfo(towerController);
+                        }
+                        else if (towerController.grade == 2)
+                        {
+                            Button button1 = Instantiate(DowngradeTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button1.onClick.AddListener(() => DowngradeTower());
+                            Button button2 = Instantiate(FinishTowerButton0, worldPosition + new Vector3(0, offset, 0), Quaternion.identity, FatherTransform);
+                            button2.onClick.AddListener(() => UpgradeTower(20));
+                            Button button3 = Instantiate(FinishTowerButton1, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button3.onClick.AddListener(() => UpgradeTower(21));
+                            Button button4 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                            button4.onClick.AddListener(() => Cancel());
+                            ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject); ButtonSet.Add(button4.gameObject);
+                            uiController.SetTowerInfo(towerController);
+                        }
+                        else if (towerController.grade == 3)
+                        {
+                            Button button1 = Instantiate(DowngradeTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button1.onClick.AddListener(() => DowngradeTower());
+                            Button button2 = Instantiate(FinishTowerButton0, worldPosition + new Vector3(0, offset, 0), Quaternion.identity, FatherTransform);
+                            button2.onClick.AddListener(() => UpgradeTower(30));
+                            Button button3 = Instantiate(FinishTowerButton1, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
+                            button3.onClick.AddListener(() => UpgradeTower(31));
+                            Button button4 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                            button4.onClick.AddListener(() => Cancel());
+                            ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject); ButtonSet.Add(button4.gameObject);
+                            uiController.SetTowerInfo(towerController);
+                        }
+                        else
+                        {
+                            Button button1 = Instantiate(DowngradeTowerButton, worldPosition + new Vector3(0, offset, 0), Quaternion.identity, FatherTransform);
+                            button1.onClick.AddListener(() => DowngradeTower());
+                            Button button2 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                            button2.onClick.AddListener(() => Cancel());
+                            ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject);
+                            uiController.SetTowerInfo(towerController);
+                        }
                     }
                     else if(baseController.GetType() == typeof(BarrackController))
                     {
-                        Button button1 = Instantiate(DemolishBarrackButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
+                        Button button1 = Instantiate(DemolishBarrackButton, worldPosition + new Vector3(0, offset, 0), Quaternion.identity, FatherTransform);
                         button1.onClick.AddListener(() => DemolishBarrack());
-                        Button button2 = Instantiate(UpgradeBarrackButton, worldPosition + new Vector3(offset, offset, 0), Quaternion.identity, FatherTransform);
-                        button2.onClick.AddListener(() => UpgradeBarrack());
-                        Button button3 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
-                        button3.onClick.AddListener(() => Cancel());
-                        ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject);
+                        Button button2 = Instantiate(CancelButton, worldPosition + new Vector3(0, -offset, 0), Quaternion.identity, FatherTransform);
+                        button2.onClick.AddListener(() => Cancel());
+                        ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject);
+                        uiController.SetBarrackInfo();
                     }
                     state = true;
                 }
@@ -134,7 +196,7 @@ public class TileButtonSetController : MonoBehaviour
         remoteController.SendAction(request);
         Cancel();
     }
-    public void UpgradeTower()
+    public void UpgradeTower(int targetGrade)
     {
         // TODO
         ActionRequest request = new ActionRequest();
@@ -166,6 +228,10 @@ public class TileButtonSetController : MonoBehaviour
         remoteController.SendAction(request);
         Cancel();
     }
+    public void DowngradeTower()
+    {
+        // TODO
+    }
     public void DemolishBarrack()
     {
         // TODO
@@ -184,6 +250,7 @@ public class TileButtonSetController : MonoBehaviour
             Destroy(button);
         }
         ButtonSet.Clear();
+        uiController.Silence();
         state = false;
     }
 }

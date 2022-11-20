@@ -69,7 +69,7 @@ namespace SocketConn
             {
                 string ct = "{\"player\":" + curr_player + ",\"op\":[{\"type\":2,\"pos\": {\"x\":"+ actionRequest.pos.x +", \"y\":"+actionRequest.pos.y+"}}]}";
                 curr_player = 1 - curr_player;
-                await Write(ct);
+                Write(ct);
                 return;
             }
 #endif
@@ -84,7 +84,7 @@ namespace SocketConn
             }) ;
 #if UNITY_EDITOR
             curr_player = 1 - curr_player;
-            await Write(content);
+            Write(content);
 #else
             Info info = new Info()
             {
