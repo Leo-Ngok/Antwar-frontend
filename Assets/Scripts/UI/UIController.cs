@@ -39,10 +39,9 @@ public class UIController : MonoBehaviour
     {
         Silence();
         EmptyInfo.SetActive(true);
-        // TODO, need SetupTowerCost() and SetupBarrackCost()
-        //int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
-        //SetupTower.text = "建塔：" + cost1;
-        //SetupBarrack.text = "建兵营：" + cost2;
+        int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
+        SetupTower.text = "建塔：" + cost1;
+        SetupBarrack.text = "建兵营：" + cost2;
     }
 
     // Barrack's right UI
@@ -50,9 +49,8 @@ public class UIController : MonoBehaviour
     {
         Silence();
         BarrackInfo.SetActive(true);
-        // TODO, need BarrackDemolishCost()
-        //int cost = gameController.BarrackDemolishCost();
-        //BarrackDemolish.text = "拆除兵营：" + cost;
+        int cost = gameController.BarrackDemolishCost();
+        BarrackDemolish.text = "拆除兵营：" + cost;
     }
 
     // Tower's right UI
@@ -63,8 +61,7 @@ public class UIController : MonoBehaviour
         int grade = towerController.grade;
         if (grade == 0)
         {
-            int cost = 0;
-            // int cost = gameController.TowerDemolishCost();
+            int cost = gameController.TowerDemolishCost();
             TowerCharacs.text = "基础塔\n攻击：2\n射击间隔：1\n射程：4";
             TowerUpOrDown.text = "升级：40  拆除：" + cost.ToString();
         }

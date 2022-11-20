@@ -32,6 +32,7 @@ public class TileButtonSetController : MonoBehaviour
     bool state { get { return _state; }
         set { this._state = value; if (state == false) dt = 0; } }
     Point point;
+    TowerController towerController;
     BaseController baseController;
     Transform FatherTransform;
     public GameController gameController;
@@ -58,7 +59,7 @@ public class TileButtonSetController : MonoBehaviour
                 Point absPos = Utilities.ClickGetAbsCoordinate(tilemap);
 
 
-                // If it's not (100, 100, 0), to get the building type
+                // If it's not null, to get the building type
                 if (absPos != null)
                 {
                     Vector3 worldPosition = tilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); //tilemap.GetCellCenterWorld(tpos);
@@ -89,7 +90,7 @@ public class TileButtonSetController : MonoBehaviour
                     }
                     else if(baseController.GetType() == typeof(TowerController))
                     {
-                        TowerController towerController = (TowerController)baseController;
+                        towerController = (TowerController)baseController;
                         if (towerController.grade == 0)
                         {
                             Button button1 = Instantiate(DemolishTowerButton, worldPosition + new Vector3(-offset, offset, 0), Quaternion.identity, FatherTransform);
@@ -190,33 +191,17 @@ public class TileButtonSetController : MonoBehaviour
     public void BuildTower()
     {
         //sending Action via clientController
-        ActionRequest request = new ActionRequest();
-        request.Request = ActionRequest.RequestType.Deploy;
-        request.type = ActionRequest.BuildingType.Defense;
-        request.pos = point;
-        request.args = 1;
-        remoteController.SendAction(request);
-
+        gameController.BuildTower(point);
         Cancel();
     }
     public void BuildBarrack()
     {
-        // TODO
-        ActionRequest request = new ActionRequest();
-        request.Request = ActionRequest.RequestType.Deploy;
-        request.type = ActionRequest.BuildingType.Barrack;
-        request.pos = point;
-        remoteController.SendAction(request);
+        gameController.BuildBarrack(point);
         Cancel();
     }
     public void UpgradeTower(int targetGrade)
     {
-        // TODO
-        ActionRequest request = new ActionRequest();
-        request.Request = ActionRequest.RequestType.Upgrade;
-        request.type = ActionRequest.BuildingType.Defense;
-        request.id = baseController.ID;
-        remoteController.SendAction(request);
+        gameController.UpgradeTower(targetGrade, towerController);
         Cancel();
     }
     public void UpgradeBarrack()
@@ -233,27 +218,16 @@ public class TileButtonSetController : MonoBehaviour
     public void DemolishTower()
     {
         // TODO
-        TileController.DeleteBuilding(point);
-        ActionRequest request = new ActionRequest();
-        request.Request = ActionRequest.RequestType.Demolish;
-        request.type = ActionRequest.BuildingType.Defense;
-        request.id = baseController.ID;
-        remoteController.SendAction(request);
         Cancel();
     }
     public void DowngradeTower()
     {
         // TODO
+        Cancel();
     }
     public void DemolishBarrack()
     {
         // TODO
-        ActionRequest request = new ActionRequest();
-        request.Request = ActionRequest.RequestType.Demolish;
-        request.type = ActionRequest.BuildingType.Barrack;
-        request.id = baseController.ID;
-        remoteController.SendAction(request);
-        DeleteBuilding(point);
         Cancel();
     }
     public void Cancel()
