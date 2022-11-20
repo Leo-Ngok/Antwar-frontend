@@ -30,7 +30,7 @@ public class TileButtonSetController : MonoBehaviour
     Transform FatherTransform;
     public GameController gameController;
     List<GameObject> ButtonSet;
-    public ClientController clientController;
+    public RemoteController remoteController;
     float dt = 0;
     void Start()
     {
@@ -120,10 +120,8 @@ public class TileButtonSetController : MonoBehaviour
         request.type = ActionRequest.BuildingType.Defense;
         request.pos = point;
         request.args = 1;
-        clientController.SendAction(request);
+        remoteController.SendAction(request);
 
-        //debug:
-        Debug.Log("BuildTower!");
         Cancel();
     }
     public void BuildBarrack()
@@ -133,7 +131,7 @@ public class TileButtonSetController : MonoBehaviour
         request.Request = ActionRequest.RequestType.Deploy;
         request.type = ActionRequest.BuildingType.Barrack;
         request.pos = point;
-        clientController.SendAction(request);
+        remoteController.SendAction(request);
         Cancel();
     }
     public void UpgradeTower()
@@ -143,7 +141,7 @@ public class TileButtonSetController : MonoBehaviour
         request.Request = ActionRequest.RequestType.Upgrade;
         request.type = ActionRequest.BuildingType.Defense;
         request.id = baseController.ID;
-        clientController.SendAction(request);
+        remoteController.SendAction(request);
         Cancel();
     }
     public void UpgradeBarrack()
@@ -153,7 +151,7 @@ public class TileButtonSetController : MonoBehaviour
         request.Request = ActionRequest.RequestType.Upgrade;
         request.type = ActionRequest.BuildingType.Barrack;
         request.id = baseController.ID;
-        clientController.SendAction(request);
+        remoteController.SendAction(request);
         Debug.Log("UpgradeBarrack!");
         Cancel();
     }
@@ -165,7 +163,7 @@ public class TileButtonSetController : MonoBehaviour
         request.Request = ActionRequest.RequestType.Demolish;
         request.type = ActionRequest.BuildingType.Defense;
         request.id = baseController.ID;
-        clientController.SendAction(request);
+        remoteController.SendAction(request);
         Cancel();
     }
     public void DemolishBarrack()
@@ -175,8 +173,8 @@ public class TileButtonSetController : MonoBehaviour
         request.Request = ActionRequest.RequestType.Demolish;
         request.type = ActionRequest.BuildingType.Barrack;
         request.id = baseController.ID;
-        clientController.SendAction(request);
-        TileController.DeleteBuilding(point);
+        remoteController.SendAction(request);
+        DeleteBuilding(point);
         Cancel();
     }
     public void Cancel()
@@ -186,7 +184,6 @@ public class TileButtonSetController : MonoBehaviour
             Destroy(button);
         }
         ButtonSet.Clear();
-        Debug.Log("Clear!");
         state = false;
     }
 }

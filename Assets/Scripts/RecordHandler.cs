@@ -19,6 +19,8 @@ namespace RecordIO
         private FrontendController frontendController;
         private Thread playFrames;
         private bool paused;
+        private bool framePending = false;
+        RenderDatum pending_datum;
         // Start is called before the first frame update
         void Start()
         {
@@ -177,8 +179,7 @@ namespace RecordIO
         {
             if(!AssertValidIndex(index)) return;
             CurrFrame = index;
-            gameController.LoadFrame(data[CurrFrame]);
-            frontendController.DumpCurrFrame(index);
+            framePending = true;
         }
 
         /// <summary>
@@ -245,6 +246,19 @@ namespace RecordIO
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void Update()
+        {
+            if(framePending)
+            {
+                framePending = false;
+                gameController.LoadFrame(data[CurrFrame]);
+                frontendController.DumpCurrFrame(CurrFrame);
+            }
         }
     }
 }

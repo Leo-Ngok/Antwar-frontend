@@ -13,48 +13,22 @@ using Assets.Scripts.Helpers;
 
 namespace SocketConn
 {
-    class Info
-    {
-        public string request { get; set; }
-        public string token { get; set; }
-        public string content { get; set; }
-    }
 
-    class HistoryInfo
-    {
-        public string request { get; set; }
-        public List<RenderDatum> content { get; set; }
-    }
-
-    class WatchInfo
-    {
-        public string request { get; set; }
-        public RenderDatum content { get; set; }
-    }
     
     // TODO: check for ws implementation in 
     // https://stackoverflow.com/questions/30523478/connecting-to-websocket-using-c-sharp-i-can-connect-using-javascript-but-c-sha
     /// <summary>
     /// Handle Network IO between the player and the Judger
     /// </summary>
-    public class ClientController : MonoBehaviour
+    public class ClientController : RemoteController
     {
         ClientWebSocket ws;
-        RecordHandler recordHandler;
-        GameController gameController;
-        Frontend.FrontendController frontendController;
-        string tokenB64;
-        Thread thread;
         // Start is called before the first frame update
-        void Start()
+        protected override void Start()
         {
-            recordHandler = GetComponent<RecordHandler>();
-            gameController = GetComponent<GameController>();
-            frontendController = GetComponent<Frontend.FrontendController>();
             ws = new ClientWebSocket();
-            thread = new Thread(new ThreadStart(Read));
+            base.Start();
         }
-
 
         /// <summary>
         /// Connect to the Judger by token message sent from HTML Frontend in a non-blocking manner.
@@ -63,7 +37,7 @@ namespace SocketConn
         /// <returns>
         /// true, if succeed, otherwise return false.
         /// </returns>
-        public async Task<bool> Connect(string uri)
+        public override async Task<bool> Connect(string uri)
         {
             // TODO: Connect the player to the room 
             try
@@ -86,7 +60,7 @@ namespace SocketConn
         /// Confirm that a connection to server is established.
         /// </summary>
         /// <param name="token">B64 token of the URI</param>
-        public async void ReplyConnectionSuceed(string token)
+        public override async void ReplyConnectionSucceed(string token)
         {
             // TODO: encapsulate the payload token in a JSON object that to be sent to Judger.
             Info info = new Info()
@@ -104,36 +78,10 @@ namespace SocketConn
         }
 
         /// <summary>
-        /// Organize an action in 
-        /// </summary>
-        /// <param name="actionRequest"></param>
-        public async void SendAction (ActionRequest actionRequest)
-        {
-            // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
-
-            string content = JsonConvert.SerializeObject(new JudgerData()
-            {
-                player = gameController.PlayerID,
-                op = new List<ActionRequest>() { actionRequest }
-            }) ;
-            Info info = new Info()
-            {
-                request = "action", 
-                content = content,
-                token = tokenB64
-            };
-            // TODO: Serialize as JSON string.
-            string jsonString = JsonConvert.SerializeObject(info);
-            // TODO: Call Write
-            Debug.Log("attempt to send action");
-            await Write(jsonString);
-        }
-
-        /// <summary>
         /// Send the JSON string to the remote Judger.
         /// </summary>
         /// <param name="buffer">Serialzied JSON string.</param>
-        private async Task Write(string buffer)
+        protected override async Task Write(string buffer)
         {
             // TODO: Encode the JSON string in UTF-8 byte array and send it to remote Judger (implement yourself)
             var bytes = Encoding.UTF8.GetBytes(buffer);
@@ -145,11 +93,11 @@ namespace SocketConn
         /// Read JSON string from the remote Judger (and pass it to Record handler).
         /// </summary>
         /// <returns></returns>
-        private async void Read()
+        protected override async void Read()
         {
             // TODO: Implement decoder (in UTF-8) for received byte stream
             // TODO: receive messages from Judger and Deserialize: use functions in Utilities where necessary
-            ArraySegment<Byte> buffer = new ArraySegment<Byte>(new Byte[8192]);
+            ArraySegment<byte> buffer = new ArraySegment<byte>(new byte[8192]);
             while (ws.State == WebSocketState.Open)
             {
                 WebSocketReceiveResult result;
@@ -166,21 +114,10 @@ namespace SocketConn
 
                     string str = Encoding.UTF8.GetString(ms.ToArray());
                     Debug.Log("Message received"+str);
-                    return;
-                    if (str.Contains("history"))
-                    {
-                        HistoryInfo info = Utilities.Deserialize<HistoryInfo>(str);
-                        recordHandler.LoadArray(info.content);
-                    }
-                    else if (str.Contains("watch")|| str.Contains("action"))
-                    {
-                        WatchInfo info = Utilities.Deserialize<WatchInfo>(str);
-                        recordHandler.Load(info.content);
-                    }
-
+                    // HandleMsg(str);  
                     if (result.MessageType == WebSocketMessageType.Close)
                     {
-                        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, string.Empty, CancellationToken.None); 
+                        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure,     string.Empty, CancellationToken.None);
                     }
                 }
             }

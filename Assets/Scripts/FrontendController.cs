@@ -26,7 +26,7 @@ namespace Frontend
 
     public class FrontendController : MonoBehaviour
     {
-        ClientController clientController;
+        RemoteController remoteController;
         RecordHandler recordHandler;
         GameController gameController;
         public Text frameHint;
@@ -38,7 +38,11 @@ namespace Frontend
         // Start is called before the first frame update
         void Start()
         {
-            clientController = GetComponent<ClientController>();
+#if UNITY_EDITOR
+            remoteController = GetComponent<BackendHandler>();
+#else
+            remoteController = GetComponent<ClientController>();
+#endif
             recordHandler = GetComponent<RecordHandler>();
             remote_control = GetComponent<Button1>();
             gameController = GetComponent<GameController>();
@@ -103,10 +107,10 @@ namespace Frontend
         private async void EstablishConnection(string token, MsgType msgType)
         {
             string uri = Utilities.Decode(token);
-            bool res = await clientController.Connect(uri);
+            bool res = await remoteController.Connect(uri);
             if (res)
             {
-                clientController.ReplyConnectionSuceed(token);
+                remoteController.ReplyConnectionSucceed(token);
             }
             switch (msgType)
             {

@@ -1,7 +1,10 @@
+using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-//using UnityEditor;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +16,7 @@ public class Button1 : MonoBehaviour
     public GameObject nextFrameButton;
     public GameObject playButton;
     public GameObject spectateButton;
-
+    public GameObject saveRecordBtn;
     private int currFrame;
     public int totalFrames;
     public int CurrFrame { 
@@ -25,7 +28,14 @@ public class Button1 : MonoBehaviour
         } }
     public void Play()
     {
-        frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"MTI3LjAuMC4xOjg3NjU=\"}");
+        //   frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"MTI3LjAuMC4xOjg3NjU=\"}");
+#if UNITY_EDITOR
+        BackendHandler backendHandler = GetComponent<BackendHandler>();
+        string path = EditorUtility.OpenFilePanel("Open file...", "", "exe");
+        if (path == string.Empty) return;
+        backendHandler.Connect(path);
+        //frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \" +  Utilities.Encode(path) + \"}");
+#endif
     }
     public void Spectate()
     {
@@ -59,5 +69,15 @@ public class Button1 : MonoBehaviour
         openFileButton.SetActive(false);
         playButton.SetActive(false);
         spectateButton.SetActive(false);
+    }
+    private void Start()
+    {
+#if UNITY_EDITOR
+        openFileButton.SetActive(true);
+        nextFrameButton.SetActive(true);
+        playButton.SetActive(true);
+        spectateButton.SetActive(true);
+        saveRecordBtn.SetActive(true);
+#endif
     }
 }
