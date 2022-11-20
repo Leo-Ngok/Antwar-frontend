@@ -6,7 +6,7 @@
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "buildOutputDirList",
-                "value": "{\"m_Value\":\"D:/github/Ant_Player/webgl_output/202210310427;D:/github/Ant_Player/webgl_output/202210310410;D:/github/Ant_Player/webgl_output/202210310348;D:/github/Ant_Player/webgl_output/202210310315;D:/github/Ant_Player/webgl_output/202210310128;D:/github/Ant_Player/webgl_output/202210310121;D:/github/Ant_Player/webgl_output/202210310104;;;\"}"
+                "value": "{\"m_Value\":\"D:/github/Ant_Player/bin;D:/github/Ant_Player/webgl_output/202210310427;D:/github/Ant_Player/webgl_output/202210310410;D:/github/Ant_Player/webgl_output/202210310348;D:/github/Ant_Player/webgl_output/202210310315;D:/github/Ant_Player/webgl_output/202210310128;D:/github/Ant_Player/webgl_output/202210310121;D:/github/Ant_Player/webgl_output/202210310104;;\"}"
             }
         ]
     }

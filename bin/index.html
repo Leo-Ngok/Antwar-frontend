@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | Ant_Player</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-mobile-warning">
+        WebGL builds are not supported on mobile devices.
+      </div>
+      <div id="unity-footer">
+        <!--div id="unity-webgl-logo"></div-->
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">Ant_Player</div>
+      </div>
+      <div id="GamePlay buttons">
+        <button id="play-button">Play</button>
+        <button id="replay-button">Replay</button>
+        <button id="spectate-button">Spectate</button>
+        <button id="save-button">Save</button>
+        <button id="next-frame-button"> >> </button>
+      </div>
+    </div>
+    <script>
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/bin.loader.js";
+      var config = {
+        dataUrl: buildUrl + "/bin.data",
+        frameworkUrl: buildUrl + "/bin.framework.js",
+        codeUrl: buildUrl + "/bin.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Ant_Player",
+        productVersion: "1.0",
+      };
+
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+      var mobileWarning = document.querySelector("#unity-mobile-warning");
+      // add button controls here
+      var replayBtn = document.querySelector('#replay-button');
+      var nextFrameBtn = document.querySelector('#next-frame-button');
+      var saveBtn = document.querySelector('#save-button');
+
+      var playBtn = document.querySelector('#play-button');
+      var spectateBtn = document.querySelector('#spectate-button');
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        container.className = "unity-mobile";
+        config.devicePixelRatio = 1;
+        mobileWarning.style.display = "block";
+        setTimeout(() => {
+          mobileWarning.style.display = "none";
+        }, 5000);
+      } else {
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+      loadingBar.style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+          replayBtn.onclick = () => {
+            var input = document.createElement('input');
+            input.type = 'file';
+
+            input.onchange = e => { 
+
+              // getting a hold of the file reference
+              var file = e.target.files[0]; 
+
+              // setting up the reader
+              var reader = new FileReader();
+              reader.readAsText(file,'UTF-8');
+
+              // here we tell the reader what to do when it's done reading...
+              reader.onload = readerEvent => {
+                  var content = readerEvent.target.result; // this is the content!
+                  unityInstance.SendMessage('Scripts', 'HandleMessage', content);
+                  //console.log( content );
+              }
+
+            }
+
+            input.click();
+          }
+
+          nextFrameBtn.onclick = () => {
+            payload = JSON.stringify({
+              message: 'load_next_frame'
+            });
+            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
+          };
+
+          saveBtn.onclick = () => {
+            payload = JSON.stringify({
+              message: 'save_result'
+            });
+            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
+          };
+
+          playBtn.onclick = () => {
+            payload = JSON.stringify({
+              message: 'init_player_player',
+              token : 'MTI3LjAuMC4xOjg3NjU='
+            });
+            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
+          };
+
+          spectateBtn.onclick = () => {
+            payload = JSON.stringify({
+              message: 'init_spectator_player',
+              // TODO: modify token here.
+              token : 'MTI3LjAuMC4xOjg3NjU='
+            });
+            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
+          };
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+      window.handlePlayerCalls = function (buffer) {
+        packet = JSON.parse(buffer);
+        switch (packet.message) {
+          case 'error_marker':
+            window.alert(packet.err_msg);
+            break;
+          case 'init_successfully':
+          case 'resized':
+            break;
+          case 'initialize_result':
+            if(packet.init_result === true) {
+              playBtn.style.visibility = 'hidden';
+              replayBtn.style.visibility = 'hidden';
+              spectateBtn.style.visibility = 'hidden';
+              if(!(packet.game_status === 'Replay')) {
+                nextFrameBtn.style.visibility = 'hidden';
+              }
+            } else {
+              window.alert("Initialization failed");
+            }
+            break;
+          case 'game_record':
+            {
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(
+                new Blob([packet.game_record],
+                {type: 'application/json'}));
+              a.setAttribute('download','');
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            }
+            break;
+          default:
+            break;
+        }
+      }
+    </script>
+  </body>
+</html>

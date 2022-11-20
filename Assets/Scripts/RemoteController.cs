@@ -64,7 +64,15 @@ namespace SocketConn
         public virtual async void SendAction(ActionRequest actionRequest)
         {
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
-
+#if UNITY_EDITOR
+            if(actionRequest.type == ActionRequest.BuildingType.Barrack)
+            {
+                string ct = "{\"player\":" + curr_player + ",\"op\":[{\"type\":2,\"pos\": {\"x\":"+ actionRequest.pos.x +", \"y\":"+actionRequest.pos.y+"}}]}";
+                curr_player = 1 - curr_player;
+                await Write(ct);
+                return;
+            }
+#endif
             string content = JsonConvert.SerializeObject(new JudgerData()
             {
 #if UNITY_EDITOR
