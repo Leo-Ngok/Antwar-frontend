@@ -24,11 +24,12 @@ public class GameController : MonoBehaviour
     public GameStatus GameStatus { get; set; }
     ClientController clientController;
     FrontendController frontendController;
-    RenderDatum renderDatum;
+    BaseController baseController;
     List<GameObject> ants;
     public Tilemap tile;
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
+    List<ActionRequest> actionRequests;
     //public AntController antController;
     public int PlayerID { get; set; }
     // Start is called before the first frame update
@@ -36,7 +37,6 @@ public class GameController : MonoBehaviour
     {
         clientController = GetComponent<ClientController>();
         frontendController = GetComponent<FrontendController>();
-        renderDatum = GetComponent<RenderDatum>();
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
@@ -121,21 +121,21 @@ public class GameController : MonoBehaviour
     public int SetupTowerCost()
     {
         int initcost = 10;
-        for(int i=0;i< renderDatum.towers.Count(); i++)
+        for(int i=0;i< defenseTowers.Count(); i++)
         {
-            if (renderDatum.towers[i].id == PlayerID) initcost = (int)(1.5*initcost);
+            if (defenseTowers[i].GetComponent<Building>().player == PlayerID) initcost = (int)(1.5*initcost);
         }
         return initcost;
     }
     public int SetupBarrackCost()
     {
-        if (renderDatum.camps.Count() == 0) return 0;
+        if (barracks.Count() == 0) return 0;
         else
         {
             int initcost = 50;
-            for (int i = 0; i < renderDatum.camps.Count(); i++)
+            for (int i = 0; i < barracks.Count(); i++)
             {
-                if (renderDatum.camps[i].id == PlayerID) initcost = (int)(1.5 * initcost);
+                if (barracks[i].GetComponent<Building>().player == PlayerID) initcost = (int)(1.5 * initcost);
             }
             return initcost;
         }
@@ -143,5 +143,39 @@ public class GameController : MonoBehaviour
     public int BarrackDemolishCost()
     {
         return (int)SetupBarrackCost() / 2;
+    }
+    public int TowerDemolishCost()
+    {
+        return (int)SetupTowerCost() / 2;
+    }
+    public void BuildTower(Point point)
+    {
+        ActionRequest request = new ActionRequest();
+        request.Request = ActionRequest.RequestType.Deploy;
+        request.type = ActionRequest.BuildingType.Defense;
+        request.pos = point;
+        request.args = 1;
+        actionRequests.Add(request);
+    }
+    public void BuildBarrack(Point point)
+    {
+        ActionRequest request = new ActionRequest();
+        request.Request = ActionRequest.RequestType.Deploy;
+        request.type = ActionRequest.BuildingType.Barrack;
+        request.pos = point;
+        actionRequests.Add(request);
+    }
+    public void UpgradeTower(int targetlevel,TowerController towerController)
+    {
+        towerController.Upgrade(targetlevel);
+        ActionRequest request = new ActionRequest();
+        request.Request = ActionRequest.RequestType.Upgrade;
+        request.type = ActionRequest.BuildingType.Defense;
+        request.id = baseController.ID;
+        actionRequests.Add(request);
+    }
+    public void EndRound()
+    {
+        //TODO:end of round;
     }
 }
