@@ -56,10 +56,23 @@ public class TileButtonSetController : MonoBehaviour
             if (!state)
             {
                 Point absPos = Utilities.ClickGetAbsCoordinate(tilemap);
+
+
                 // If it's not (100, 100, 0), to get the building type
                 if (absPos != null)
                 {
                     Vector3 worldPosition = tilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); //tilemap.GetCellCenterWorld(tpos);
+
+
+                    //highlighting selected tile
+                    var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                    var tpos = tilemap.WorldToCell(worldPoint);
+                    tpos.z = 0;
+                    var tile = tilemap.GetTile(tpos);
+                    tilemap.SetTileFlags(tpos, TileFlags.None);
+                    tilemap.SetColor(tpos, Color.red);
+                    Coroutine c = StartCoroutine(ResetTileColor(tilemap,tpos));
+
                     point = absPos;
                     baseController =  GetBuildingTypeByTpos(absPos);
                     float offset = 1.5f;
@@ -252,5 +265,11 @@ public class TileButtonSetController : MonoBehaviour
         ButtonSet.Clear();
         uiController.Silence();
         state = false;
+    }
+
+    public static IEnumerator ResetTileColor(Tilemap tilemap,Vector3Int tpos)
+    {
+        yield return new WaitForSeconds(0.5f);
+        tilemap.SetColor(tpos, Color.white);
     }
 }

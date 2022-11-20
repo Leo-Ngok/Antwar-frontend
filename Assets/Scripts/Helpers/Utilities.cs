@@ -138,6 +138,7 @@ namespace Helper
             var tile = tilemap.GetTile(tpos);
             if (tile)
             {
+
                 Debug.Log("Click on " + tpos);
                 return TposToAbsCoordinate(tpos);
             }

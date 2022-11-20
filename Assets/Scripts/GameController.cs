@@ -41,7 +41,7 @@ public class GameController : MonoBehaviour
         remoteController = GetComponent<ClientController>();
 #endif
         frontendController = GetComponent<FrontendController>();
-        ants = new List<GameObject>();
+        ants = new List<GameObject>();  
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
         //ConstructTiles();
