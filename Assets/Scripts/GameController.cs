@@ -24,6 +24,7 @@ public class GameController : MonoBehaviour
     public GameStatus GameStatus { get; set; }
     ClientController clientController;
     FrontendController frontendController;
+    RenderDatum renderDatum;
     List<GameObject> ants;
     public Tilemap tile;
     List<GameObject> barracks;
@@ -35,6 +36,7 @@ public class GameController : MonoBehaviour
     {
         clientController = GetComponent<ClientController>();
         frontendController = GetComponent<FrontendController>();
+        renderDatum = GetComponent<RenderDatum>();
         ants = new List<GameObject>();
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
@@ -115,5 +117,31 @@ public class GameController : MonoBehaviour
         // Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
 
+    }
+    public int SetupTowerCost()
+    {
+        int initcost = 10;
+        for(int i=0;i< renderDatum.towers.Count(); i++)
+        {
+            if (renderDatum.towers[i].id == PlayerID) initcost = (int)(1.5*initcost);
+        }
+        return initcost;
+    }
+    public int SetupBarrackCost()
+    {
+        if (renderDatum.camps.Count() == 0) return 0;
+        else
+        {
+            int initcost = 50;
+            for (int i = 0; i < renderDatum.camps.Count(); i++)
+            {
+                if (renderDatum.camps[i].id == PlayerID) initcost = (int)(1.5 * initcost);
+            }
+            return initcost;
+        }
+    }
+    public int BarrackDemolishCost()
+    {
+        return (int)SetupBarrackCost() / 2;
     }
 }
