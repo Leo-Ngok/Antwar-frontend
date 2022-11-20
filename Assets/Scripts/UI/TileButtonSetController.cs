@@ -49,13 +49,13 @@ public class TileButtonSetController : MonoBehaviour
         {
             if (!state)
             {
-                Point tpos = Utilities.ClickGetCellPos(tilemap);
+                Point absPos = Utilities.ClickGetAbsCoordinate(tilemap);
                 // If it's not (100, 100, 0), to get the building type
-                if (tpos != null)
+                if (absPos != null)
                 {
-                    Vector3 worldPosition = Utilities.FromAbsCoordinate(tpos, tilemap); //tilemap.GetCellCenterWorld(tpos);
-                    point.x = tpos.x; point.y = tpos.y;
-                    baseController =  GetBuildingTypeByTpos(tpos);
+                    Vector3 worldPosition = tilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); //tilemap.GetCellCenterWorld(tpos);
+                    point = absPos;
+                    baseController =  GetBuildingTypeByTpos(absPos);
                     float offset = 1.5f;
                     if(baseController == null)
                     {

@@ -5,6 +5,7 @@ using System;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using Assets.Scripts.Helpers;
+using UnityEngine.InputSystem.Interactions;
 
 namespace Helper
 {
@@ -92,9 +93,9 @@ namespace Helper
         public static Vector3 FromAbsCoordinate(Point point, Tilemap tilemap)
         {
             // TODO: implement!
-            Vector3Int abstractPos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x : 15 - point.x, point.y - 15, 0);
+            Vector3Int tpos = new Vector3Int((point.y % 2 == 0) ? 14 - point.x : 15 - point.x, point.y - 15, 0);
 
-            return tilemap.CellToWorld(abstractPos);
+            return tilemap.CellToWorld(tpos);
         }
 
         /// <summary>
@@ -104,7 +105,7 @@ namespace Helper
         /// <returns></returns>
         public static Point ToAbsCoordinate(Vector3 vectorPos, Tilemap tilemap)
         {
-            // TODO: Implement
+            // TODO: Implement ???
             Vector3Int point = tilemap.WorldToCell(vectorPos);
             Point abstractPos = new Point();
             abstractPos.x = (abstractPos.y % 2 == 1) ? 14 - point.x : 15 - point.x;
@@ -112,7 +113,24 @@ namespace Helper
             return abstractPos;
         }
 
-        public static Point ClickGetCellPos(Tilemap tilemap)
+        // From cell position to abstract coordinate
+        public static Point TposToAbsCoordinate(Vector3Int tpos)
+        {
+            Point absPos = new Point();
+            absPos.x = ((tpos.y % 2 + 2) % 2 == 1) ? 14 - tpos.x : 15 - tpos.x;
+            absPos.y = tpos.y + 15;
+            return absPos;
+        }
+
+        // From abstract coordinate to cell position
+        public static Vector3Int AbsCoordinateToTpos(Point absPos)
+        {
+            Vector3Int tpos = new Vector3Int((absPos.y % 2 == 0) ? 14 - absPos.x : 15 - absPos.x, absPos.y - 15, 0);
+            Debug.Log("Turn abs " + absPos + " into tpos " + tpos);
+            return tpos;
+        }
+
+        public static Point ClickGetAbsCoordinate(Tilemap tilemap)
         {
             var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             var tpos = tilemap.WorldToCell(worldPoint);
@@ -120,7 +138,8 @@ namespace Helper
             var tile = tilemap.GetTile(tpos);
             if (tile)
             {
-                return ToAbsCoordinate(worldPoint, tilemap);
+                Debug.Log("Click on " + tpos);
+                return TposToAbsCoordinate(tpos);
             }
             else
             {
