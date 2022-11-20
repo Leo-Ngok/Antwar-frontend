@@ -105,7 +105,7 @@ namespace Models
         public void Upgrade(int targetLevel)
         {
             // TODO: Implement.
-            this.grade++;
+            this.grade = targetLevel;
         }
 
         /// <summary>
