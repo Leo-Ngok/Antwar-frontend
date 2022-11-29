@@ -69,10 +69,10 @@ public class TileButtonSetController : MonoBehaviour
                     var worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
                     var tpos = tilemap.WorldToCell(worldPoint);
                     tpos.z = 0;
-                    var tile = tilemap.GetTile(tpos);
+                    var color = tilemap.GetColor(tpos);
                     tilemap.SetTileFlags(tpos, TileFlags.None);
                     tilemap.SetColor(tpos, Color.red);
-                    Coroutine c = StartCoroutine(ResetTileColor(tilemap,tpos));
+                    Coroutine c = StartCoroutine(ResetTileColor(tilemap,tpos, color));
 
                     point = absPos;
                     baseController =  GetBuildingTypeByTpos(absPos);
@@ -241,9 +241,9 @@ public class TileButtonSetController : MonoBehaviour
         state = false;
     }
 
-    public static IEnumerator ResetTileColor(Tilemap tilemap,Vector3Int tpos)
+    public static IEnumerator ResetTileColor(Tilemap tilemap,Vector3Int tpos, Color color)
     {
         yield return new WaitForSeconds(0.5f);
-        tilemap.SetColor(tpos, Color.white);
+        tilemap.SetColor(tpos, color);
     }
 }
