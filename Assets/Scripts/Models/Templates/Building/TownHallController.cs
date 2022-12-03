@@ -1,13 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using Models;
 
 namespace Models
 {
     public class TownHallController : BaseController
     {
         private Building townHall;
-
+        public Slider hpslider;
+        public void Start()
+        {
+            hpslider.value = 1.0f;
+        }
         // <summary>
         /// Mimic the town hall being hurt by an ant.
         /// </summary>
@@ -15,6 +21,7 @@ namespace Models
         public void Hurt(int hp)
         {
             townHall.hp = hp;
+            hpslider.value = (float)townHall.hp / 100;
             if (townHall.hp <= 0)
             {
                 Demolish();
