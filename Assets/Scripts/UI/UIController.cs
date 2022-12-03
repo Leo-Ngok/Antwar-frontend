@@ -197,17 +197,17 @@ public class UIController : MonoBehaviour
     }
     public void DemolishBarrack(Point point)
     {
-        // TODO
+        gameController.DemolishBarrack(point);
         Silence();
     }
     public void DemolishTower(TowerController towerController)
     {
-        // TODO
+        gameController.DemolishTower(towerController);
         Silence();
     }
     public void DowngradeTower(TowerController towerController)
     {
-        // TODO
+        gameController.DowngradeTower(towerController);
         Silence();
     }
     public void UpgradeTower(int targetGrade, TowerController towerController)
