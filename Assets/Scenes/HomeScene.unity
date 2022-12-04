@@ -5135,6 +5135,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205617156}
   m_CullTransparentMesh: 1
+--- !u!1 &1331640026 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1714643408548872453, guid: c2b0024662593cd42a91463c1e51f9a0, type: 3}
+  m_PrefabInstance: {fileID: 516919253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1374686786
 GameObject:
   m_ObjectHideFlags: 0
@@ -5602,6 +5607,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ChangeSpeed: 0.5
+  map: {fileID: 1331640026}
 --- !u!1 &2145018511
 GameObject:
   m_ObjectHideFlags: 0
