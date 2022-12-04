@@ -28,19 +28,19 @@ public class TileButtonSetController : MonoBehaviour
     public UIController uiController;
     Tilemap tilemap;
     public InputActionProperty inputActionProperty;
-    bool _state;
-    bool state
-    {
-        get { return _state; }
-        set { this._state = value; if (state == false) dt = 0; }
-    }
+    //bool _state;
+    //bool state
+    //{
+    //    get { return _state; }
+    //    set { this._state = value; if (state == false) dt = 0; }
+    //}
     Point point;
     TowerController towerController;
     BaseController baseController;
     //Transform FatherTransform;
     public GameController gameController;
     public RemoteController remoteController;
-    float dt = 0;
+    //float dt = 0;
     void Start()
     {
         inputActionProperty.action.performed += MouseClick;
@@ -48,7 +48,7 @@ public class TileButtonSetController : MonoBehaviour
         //FatherTransform = Canvas.GetComponent<Transform>();
         point = new Point();
         //ButtonSet = new List<GameObject>();
-        state = false;
+        //state = false;
         tilemap = GetComponent<Tilemap>();
         //clientController = GetComponent<ClientController>();
     }
@@ -56,8 +56,8 @@ public class TileButtonSetController : MonoBehaviour
     {
         if (callbackContext.ReadValueAsButton())
         {
-            if (!state)
-            {
+            //if (!state)
+            //{
                 Point absPos = Utilities.ClickGetAbsCoordinate(tilemap);
 
 
@@ -167,13 +167,13 @@ public class TileButtonSetController : MonoBehaviour
                         //ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject);
                         uiController.SetBarrackInfo(point);
                     }
-                    state = true;
-                }
+                    //state = true;
+                //}
             }
-            else
-            {
-                dt = Time.deltaTime;
-            }
+            //else
+            //{
+            //    dt = Time.deltaTime;
+            //}
         }
 
     }
@@ -181,15 +181,15 @@ public class TileButtonSetController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (dt > 0)
-        {
-            dt += Time.deltaTime;
-            if (dt > 100 * Time.deltaTime)
-            {
-                dt = 0;
-                Cancel();
-            }
-        }
+        //if (dt > 0)
+        //{
+        //    dt += Time.deltaTime;
+        //    if (dt > 100 * Time.deltaTime)
+        //    {
+        //        dt = 0;
+        //        Cancel();
+        //    }
+        //}
 
     }
     //public void UpgradeBarrack()
@@ -206,7 +206,7 @@ public class TileButtonSetController : MonoBehaviour
     public void Cancel()
     {
         uiController.Silence();
-        state = false;
+        //state = false;
     }
 
     public static IEnumerator ResetTileColor(Tilemap tilemap, Vector3Int tpos, Color color)
