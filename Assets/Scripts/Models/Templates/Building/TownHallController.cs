@@ -10,8 +10,10 @@ namespace Models
     {
         private Building townHall;
         public Slider hpslider;
+        public int test;
         public void Start()
         {
+            // townHall = new Building();
             hpslider.value = 1.0f;
         }
         // <summary>
@@ -36,6 +38,13 @@ namespace Models
             // TODO: Call Destroy to hide the townhall.
             // You may implement game-ending criterion here
         }
+
+        // for test
+        //public void Update()
+        //{
+        //    test = (test + 10) % 100;
+        //    Hurt(test);
+        //}
     }
 }
 
