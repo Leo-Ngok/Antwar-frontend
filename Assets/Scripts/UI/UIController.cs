@@ -80,7 +80,7 @@ public class UIController : MonoBehaviour
         Silence();
         EmptyInfo.SetActive(true);
         int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
-        SetupTower.text = "建塔：" + cost1;
+        SetupTower.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔：" + cost1;
         SetupBarrack.text = "建兵营：" + cost2;
         BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
         BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
