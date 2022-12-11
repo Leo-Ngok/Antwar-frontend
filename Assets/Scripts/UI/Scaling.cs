@@ -35,12 +35,12 @@ public class Scaling : MonoBehaviour
             isMouseDown = false;
             lastMousePosition = Vector3.zero;
         }
-        if (isMouseDown)
+        if (isMouseDown&& Input.GetMouseButtonDown(0))
         {
             if (lastMousePosition != Vector3.zero)
             {
                 Vector3 offset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - lastMousePosition;
-                Vector3 delta = new Vector3(offset.x / 10, offset.y / 10, offset.z / 10);
+                Vector3 delta = new Vector3(offset.x / 10000, offset.y / 10000, offset.z / 10000);
                 map.transform.position += offset;
             }
             lastMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
