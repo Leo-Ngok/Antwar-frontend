@@ -8,6 +8,9 @@ public class Scaling : MonoBehaviour
     private Vector3 maximum = new Vector3(5f,5f,5f);
     private Vector3 minmum = new Vector3(1f,1f,1f);
     public GameObject map;
+
+    private bool isMouseDown = false;
+    private Vector3 lastMousePosition = Vector3.zero;
     void Update()
     {
         if (Input.GetAxis("Mouse ScrollWheel") != 0)
@@ -21,6 +24,26 @@ public class Scaling : MonoBehaviour
             if(map.transform.localScale.magnitude> maximum.magnitude) map.transform.localScale = maximum;
             if (map.transform.localScale.magnitude < minmum.magnitude) map.transform.localScale = minmum;
             print(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            isMouseDown = true;
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            isMouseDown = false;
+            lastMousePosition = Vector3.zero;
+        }
+        if (isMouseDown)
+        {
+            if (lastMousePosition != Vector3.zero)
+            {
+                Vector3 offset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - lastMousePosition;
+                Vector3 delta = new Vector3(offset.x / 10, offset.y / 10, offset.z / 10);
+                map.transform.position += offset;
+            }
+            lastMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         }
     }
 }
