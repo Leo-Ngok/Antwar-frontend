@@ -41,7 +41,7 @@ public class Scaling : MonoBehaviour
             if (lastMousePosition != Vector3.zero)
             {
                 Vector3 offset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - lastMousePosition;
-                Vector3 delta = new Vector3(offset.x/5, offset.y/5, offset.z/5);
+                Vector3 delta = new Vector3(offset.x/2, offset.y/2, offset.z/2);
                 print(delta);
                 map.transform.position += delta;
             }
