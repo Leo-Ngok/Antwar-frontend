@@ -264,7 +264,9 @@ namespace Frontend
         {
             string json = JsonConvert.SerializeObject(jsonObject);
             Debug.Log(json);
+#if !UNITY_EDITOR
             Receive(json);
+#endif
         }
 
         /// <summary>

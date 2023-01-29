@@ -51,7 +51,12 @@ public class Button1 : MonoBehaviour
     }
     public void Open_file()
     {
+#if UNITY_EDITOR
+        BackendHandler backendHandler = GetComponent<BackendHandler>();
+        string dir = EditorUtility.OpenFilePanel("Open record...", "", "json");
+#else
         string dir = pathHint.text;
+#endif
         if (dir.Length > 0)
         {
             var json = File.ReadAllText(dir);
