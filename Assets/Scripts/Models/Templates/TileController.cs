@@ -18,7 +18,14 @@ namespace Models
         {
             empty, tower, barrack, townHall
         }
+        
         public static BaseController[,] BuildingTypeStore = new BaseController[40, 40];
+
+        /// <summary>
+        /// params: [ playerID, x, y, direction ]
+        /// </summary>
+        public static float[,,,] Pheromones = new float[2, 40, 40, 6];
+        
         public static void StoreBuilding(Point point, BaseController type)
         {
             BuildingTypeStore[point.x, point.y] = type;

@@ -27,7 +27,9 @@ public class TileButtonSetController : MonoBehaviour
     public GameObject Canvas;
     public UIController uiController;
     public Tilemap tilemap;
+    public Tilemap pheromonesTilemap;
     public InputActionProperty inputActionProperty;
+    public Transform directionSetTransform;
     //bool _state;
     //bool state
     //{
@@ -176,10 +178,21 @@ public class TileButtonSetController : MonoBehaviour
                 //state = true;
                 //}
             }
-            //else
-            //{
-            //    dt = Time.deltaTime;
-            //}
+            else
+            {
+                absPos = Utilities.ClickGetAbsCoordinate(pheromonesTilemap);
+                // if click on the pheromonesTilemap
+                if (absPos != null)
+                {
+                    Debug.Log("Click on the pheromonesTilemap!");
+                    if (!directionSetTransform.gameObject.activeSelf)
+                    {
+                        directionSetTransform.gameObject.SetActive(true);
+                    }
+                    directionSetTransform.position = pheromonesTilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); // move directions set to the clicked position
+                    // TODO: color the directions
+                }
+            }
         }
 
     }

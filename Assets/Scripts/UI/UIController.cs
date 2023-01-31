@@ -25,6 +25,8 @@ public class UIController : MonoBehaviour
     public Button BuildBarrackButton, BuildTowerButton, UpgradeTowerButton1, UpgradeTowerButton2, UpgradeTowerButton3, DemolishBarrackButton, DemolishTowerButton, FinishTowerButton0, FinishTowerButton1, OneLevelDowngradeTowerButton, TwoLevelDowngradeTowerButton, ConfirmButton, BackButton;
     public Tilemap tilemap, phTilemap;
     Transform tilemapTransform, phTilemapTransform;
+    public GameObject directionSet;
+    bool isPHView = false;
 
     public string GetBriefByGrade(int grade)
     {
@@ -47,6 +49,7 @@ public class UIController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        directionSet.SetActive(false);
         tilemapTransform = tilemap.transform;
         phTilemapTransform = phTilemap.transform;
         Silence();
@@ -307,8 +310,17 @@ public class UIController : MonoBehaviour
 
     public void ChangePHView()
     {
+        isPHView = !isPHView;
         tilemapTransform.position = new Vector3(0, 200, 0) * tilemapTransform.lossyScale.x - tilemapTransform.position;
         phTilemapTransform.position = new Vector3(0, 200, 0) * tilemapTransform.lossyScale.x - phTilemapTransform.position;
+        if (!isPHView)
+        {
+            directionSet.SetActive(false);
+        }
+        else
+        {
+            // TODO: color tilemap and the directions set
+        }
         Silence();
     }
 
