@@ -31,6 +31,8 @@ public class GameController : MonoBehaviour
     List<GameObject> defenseTowers;
     List<ActionRequest> actionRequests;
     public int PlayerID { get; set; }
+    public Point TownHall0absPos = new Point(3, 15);
+    public Point TownHall1absPos = new Point(27, 15);
     // Start is called before the first frame update
     void Start()
     {

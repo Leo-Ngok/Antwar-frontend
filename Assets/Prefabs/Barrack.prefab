@@ -99,7 +99,6 @@ MonoBehaviour:
   barrack:
     attack: 0
     attackPower: 0
-  anim: {fileID: 0}
   i: 0
 --- !u!95 &-6561474114165306859
 Animator:

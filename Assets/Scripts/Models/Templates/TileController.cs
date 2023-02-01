@@ -11,12 +11,21 @@ namespace Models
 {
     public class TileController : BaseController
     {
-        // 0 is empty, 1 is tower, 2 is barrack
+        public GameController gameController;
+        public TownHallController townHallController0, townHallController1;
+        // 0 is empty, 1 is tower, 2 is barrack, 3 is townHall
         public enum BuildingType
         {
-            empty, tower, barrack
+            empty, tower, barrack, townHall
         }
+        
         public static BaseController[,] BuildingTypeStore = new BaseController[40, 40];
+
+        /// <summary>
+        /// params: [ playerID, x, y, direction ]
+        /// </summary>
+        public static float[,,,] Pheromones = new float[2, 40, 40, 6];
+        
         public static void StoreBuilding(Point point, BaseController type)
         {
             BuildingTypeStore[point.x, point.y] = type;
@@ -35,6 +44,8 @@ namespace Models
         void Start()
         {
             tilemap = GetComponent<Tilemap>();
+            StoreBuilding(gameController.TownHall0absPos, townHallController0);
+            StoreBuilding(gameController.TownHall1absPos, townHallController1);
         }
         void Update()
         {
