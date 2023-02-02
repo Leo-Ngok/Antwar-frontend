@@ -102,9 +102,8 @@ public class UIController : MonoBehaviour
 
     int GetCoins()
     {
-        // TODO, get coins from gameController
-        // return gameController.coins;
-        return 25;
+        return 200;
+        //return gameController.coins;
     }
     
     // 1 is private, 0 is public, -1 is opposite
@@ -149,8 +148,8 @@ public class UIController : MonoBehaviour
         SetupBarrack.text = "建兵营：" + cost2;
         BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
         BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
-        if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
-        if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
+        //if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
+        //if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
     }
 
     // Barrack's right UI

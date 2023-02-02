@@ -33,6 +33,8 @@ public class GameController : MonoBehaviour
     public int PlayerID { get; set; }
     public Point TownHall0absPos = new Point(3, 15);
     public Point TownHall1absPos = new Point(27, 15);
+
+    public int coins;
     // Start is called before the first frame update
     void Start()
     {
@@ -121,6 +123,7 @@ public class GameController : MonoBehaviour
 
         // Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
+        coins = datumCoins;
     }
 
 
@@ -271,4 +274,10 @@ public class GameController : MonoBehaviour
         //TODO:end of round;
         //TODO:request send to logic
     }
+
+    public int getCoin()
+    {
+        return coins;
+    }
+
 }
