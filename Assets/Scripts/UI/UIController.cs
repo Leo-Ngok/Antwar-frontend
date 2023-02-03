@@ -26,7 +26,8 @@ public class UIController : MonoBehaviour
     public Tilemap tilemap, phTilemap;
     Transform tilemapTransform, phTilemapTransform;
     public GameObject directionSet;
-    bool isPHView = false;
+    bool isPHView1 = false;
+    bool isPHView2 = false;
 
     public string GetBriefByGrade(int grade)
     {
@@ -307,18 +308,52 @@ public class UIController : MonoBehaviour
         gameController.EndRound();
     }
 
-    public void ChangePHView()
+    public void ChangePHView1()
     {
-        isPHView = !isPHView;
-        tilemapTransform.position = new Vector3(0, 200, 0) * tilemapTransform.lossyScale.x - tilemapTransform.position;
-        phTilemapTransform.position = new Vector3(0, 200, 0) * tilemapTransform.lossyScale.x - phTilemapTransform.position;
-        if (!isPHView)
+        if (!isPHView1 && !isPHView2)
         {
+            isPHView1 = !isPHView1;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            // TODO: color tilemap and the directions set
+        }
+        else if (isPHView1)
+        {
+            isPHView1 = !isPHView1;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
             directionSet.SetActive(false);
         }
         else
         {
-            // TODO: color tilemap and the directions set
+            isPHView1 = !isPHView1;
+            isPHView2 = !isPHView2;
+            // TODO: color it into PHView1
+        }
+        Silence();
+    }
+
+    public void ChangePHView2()
+    {
+        if (!isPHView1 && !isPHView2)
+        {
+            isPHView2 = !isPHView2;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            // TODO: color tilemap and the direction set
+        }
+        else if (isPHView2)
+        {
+            isPHView2 = !isPHView2;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            directionSet.SetActive(false);
+        }
+        else
+        {
+            isPHView1 = !isPHView1;
+            isPHView2 = !isPHView2;
+            // TODO: color it into PHView2
         }
         Silence();
     }
