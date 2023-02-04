@@ -143,15 +143,34 @@ public class UIController : MonoBehaviour
     {
         Silence();
         EmptyInfo.SetActive(true);
+        TowerController tc; 
         int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
         SetupTower.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔：" + cost1;
         SetupBarrack.text = "建兵营：" + cost2;
-        BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
-        BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
+        BuildTowerButton.onClick.AddListener(() => { SetEmptyConfirmInfo(0,point,cost1); });
+        BuildBarrackButton.onClick.AddListener(() => { SetEmptyConfirmInfo(1,point,cost2); });
+        //BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
+        //BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
         //if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
         //if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
     }
-
+    public void SetEmptyConfirmInfo(int val,Point point,int cost)
+    {
+        Silence();
+        UpdateConfirmInfo.SetActive(true);
+        if (val == 0)
+        {
+            From.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔：" + cost;
+            ConfirmButton.onClick.AddListener(() => { BuildTower(point); });
+            BackButton.onClick.AddListener(() => { SetEmptyInfo(point); });
+        }
+        else
+        {
+            From.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ")建兵营：" + cost;
+            ConfirmButton.onClick.AddListener(() => { BuildBarrack(point); });
+            BackButton.onClick.AddListener(() => { SetEmptyInfo(point); });
+        }
+    }
     // Barrack's right UI
     public void SetBarrackInfo(Point point)
     {
@@ -264,6 +283,10 @@ public class UIController : MonoBehaviour
     {
         Silence();
         UpdateConfirmInfo.SetActive(true);
+        if (targetGrade == -1)
+        {
+            return;
+        }
         From.text = "从：" + GetBriefByGrade(towerController.grade);
         To.text = "升级到：" + GetBriefByGrade(targetGrade);
         ConfirmButton.onClick.AddListener(() => { UpgradeTower(targetGrade, towerController); });
