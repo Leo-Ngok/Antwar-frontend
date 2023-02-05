@@ -194,7 +194,7 @@ public class UIController : MonoBehaviour
             UpgradeTowerButton1.onClick.AddListener(() => { SetUpdateConfirmInfo(1, towerController); });
             UpgradeTowerButton2.onClick.AddListener(() => { SetUpdateConfirmInfo(2, towerController); });
             UpgradeTowerButton3.onClick.AddListener(() => { SetUpdateConfirmInfo(3, towerController); });
-            DemolishTowerButton.onClick.AddListener(() => { DemolishTower(towerController); });
+            DemolishTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(0, towerController); });
             if (GetCoins() < 40)
             {
                 UpgradeTowerButton1.interactable = false;
@@ -208,7 +208,7 @@ public class UIController : MonoBehaviour
             OneLevelTowerInfo.SetActive(true);
             FinishTowerButton0.onClick.AddListener(() => { SetUpdateConfirmInfo(10, towerController); });
             FinishTowerButton1.onClick.AddListener(() => { SetUpdateConfirmInfo(11, towerController); });
-            OneLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            OneLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-1,towerController); });
             if (GetCoins() < 150)
             {
                 FinishTowerButton0.interactable = false;
@@ -221,7 +221,7 @@ public class UIController : MonoBehaviour
             OneLevelTowerInfo.SetActive(true);
             FinishTowerButton0.onClick.AddListener(() => { SetUpdateConfirmInfo(20, towerController); });
             FinishTowerButton1.onClick.AddListener(() => { SetUpdateConfirmInfo(21, towerController); });
-            OneLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            OneLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-1, towerController); });
             if (GetCoins() < 150)
             {
                 FinishTowerButton0.interactable = false;
@@ -234,7 +234,7 @@ public class UIController : MonoBehaviour
             OneLevelTowerInfo.SetActive(true);
             FinishTowerButton0.onClick.AddListener(() => { SetUpdateConfirmInfo(30, towerController); });
             FinishTowerButton1.onClick.AddListener(() => { SetUpdateConfirmInfo(31, towerController); });
-            OneLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            OneLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-1, towerController); });
             if (GetCoins() < 150)
             {
                 FinishTowerButton0.interactable = false;
@@ -245,37 +245,37 @@ public class UIController : MonoBehaviour
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：2\n射击间隔：0.33\n射程：5";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2, towerController); });
         }
         else if (grade == 11)
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：2\n射击间隔：0.25\n射程：4";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2, towerController); });
         }
         else if (grade == 20)
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：25\n射击间隔：4\n射程：4";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2,towerController); });
         }
         else if (grade == 21)
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：2\n射击间隔：3\n射程：4";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2, towerController); });
         }
         else if (grade == 30)
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：10\n射击间隔：2\n射程：8";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2, towerController); });
         }
         else
         {
             TwoLevelTowerCharacs.text = "2级塔\n攻击：1\n射击间隔：0.5\n射程：9";
             TwoLevelTowerInfo.SetActive(true);
-            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            TwoLevelDowngradeTowerButton.onClick.AddListener(() => { SetUpdateConfirmInfo(-2, towerController); });
         }
     }
 
@@ -283,8 +283,28 @@ public class UIController : MonoBehaviour
     {
         Silence();
         UpdateConfirmInfo.SetActive(true);
-        if (targetGrade == -1)
+        if(targetGrade == 0)
         {
+            From.text = "拆除防御塔";
+            To.text = "";
+            ConfirmButton.onClick.AddListener(() => { DemolishTower(towerController); });
+            BackButton.onClick.AddListener(() => { SetTowerInfo(towerController); });
+            return;
+        }
+        if (targetGrade < 0)
+        {
+            if(targetGrade == -1)
+            {
+                From.text = "降级防御塔至0级";
+                To.text = "";
+            }
+            else
+            {
+                From.text = "降级防御塔至1级";
+                To.text = "";
+            }
+            ConfirmButton.onClick.AddListener(() => { DowngradeTower(towerController); });
+            BackButton.onClick.AddListener(() => { SetTowerInfo(towerController); });
             return;
         }
         From.text = "从：" + GetBriefByGrade(towerController.grade);

@@ -23,7 +23,7 @@ public class Scaling : MonoBehaviour
             }
             if(map.transform.localScale.magnitude> maximum.magnitude) map.transform.localScale = maximum;
             if (map.transform.localScale.magnitude < minmum.magnitude) map.transform.localScale = minmum;
-            print(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);
+            print(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);    
         }
 
         if (Input.GetMouseButtonDown(0))
