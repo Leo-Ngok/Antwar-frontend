@@ -61,7 +61,7 @@ public class TileButtonSetController : MonoBehaviour
             //if (!state)
             //{
             Point absPos = Utilities.ClickGetAbsCoordinate(tilemap);
-
+            //uiController.Silence();
 
             // If it's not null, to get the building type
             if (absPos != null)
@@ -92,6 +92,7 @@ public class TileButtonSetController : MonoBehaviour
                     //button3.onClick.AddListener(() => Cancel());
                     //ButtonSet.Add(button1.gameObject); ButtonSet.Add(button2.gameObject); ButtonSet.Add(button3.gameObject);
                     uiController.SetEmptyInfo(point);
+
                 }
                 else if (baseController.GetType() == typeof(TowerController))
                 {

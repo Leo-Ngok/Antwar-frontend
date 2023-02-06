@@ -13,6 +13,7 @@ using UnityEditor;
 
 public class UIController : MonoBehaviour
 {
+    public GameObject Info;
     public GameObject EmptyInfo;
     public GameObject BarrackInfo;
     public GameObject BasicTowerInfo;
@@ -22,7 +23,7 @@ public class UIController : MonoBehaviour
     public GameObject TownHallInfo;
     public GameController gameController;
     public Text SetupTower, SetupBarrack, BasicTowerUpOrDown, BarrackDemolish, OneLevelTowerCharacs, TwoLevelTowerCharacs, From, To, TownHallDescription, TownHallHP;
-    public Button BuildBarrackButton, BuildTowerButton, UpgradeTowerButton1, UpgradeTowerButton2, UpgradeTowerButton3, DemolishBarrackButton, DemolishTowerButton, FinishTowerButton0, FinishTowerButton1, OneLevelDowngradeTowerButton, TwoLevelDowngradeTowerButton, ConfirmButton, BackButton;
+    public Button BuildBarrackButton, BuildTowerButton, UpgradeTowerButton1, UpgradeTowerButton2, UpgradeTowerButton3, DemolishBarrackButton, DemolishTowerButton, FinishTowerButton0, FinishTowerButton1, OneLevelDowngradeTowerButton, TwoLevelDowngradeTowerButton, ConfirmButton, BackButton, ExitButton;
     public Tilemap tilemap, phTilemap;
     Transform tilemapTransform, phTilemapTransform;
     public GameObject directionSet;
@@ -52,6 +53,7 @@ public class UIController : MonoBehaviour
         directionSet.SetActive(false);
         tilemapTransform = tilemap.transform;
         phTilemapTransform = phTilemap.transform;
+        ExitButton.onClick.AddListener(() => { Silence(); });
         Silence();
     }
 
@@ -64,6 +66,7 @@ public class UIController : MonoBehaviour
     // Turn down the right UI
     public void Silence()
     {
+        Info.SetActive(false);
         EmptyInfo.SetActive(false);
         BarrackInfo.SetActive(false);
         OneLevelTowerInfo.SetActive(false);
@@ -131,6 +134,7 @@ public class UIController : MonoBehaviour
     public void SetTownHallInfo(TownHallController townHallController, Point point)
     {
         Silence();
+        Info.SetActive(true);
         TownHallInfo.SetActive(true);
         if (point.x == gameController.TownHall0absPos.x && point.y == gameController.TownHall1absPos.y) TownHallDescription.text = "玩家 0 的大本营";
         else TownHallDescription.text = "玩家 1 的大本营";
@@ -142,6 +146,7 @@ public class UIController : MonoBehaviour
     public void SetEmptyInfo(Point point)
     {
         Silence();
+        Info.SetActive(true);
         EmptyInfo.SetActive(true);
         TowerController tc; 
         int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
@@ -157,6 +162,7 @@ public class UIController : MonoBehaviour
     public void SetEmptyConfirmInfo(int val,Point point,int cost)
     {
         Silence();
+        Info.SetActive(true);
         UpdateConfirmInfo.SetActive(true);
         if (val == 0)
         {
@@ -175,6 +181,7 @@ public class UIController : MonoBehaviour
     public void SetBarrackInfo(Point point)
     {
         Silence();
+        Info.SetActive(true);
         BarrackInfo.SetActive(true);
         int cost = gameController.BarrackDemolishCost();
         BarrackDemolish.text = "拆除兵营：" + cost;
@@ -185,6 +192,7 @@ public class UIController : MonoBehaviour
     public void SetTowerInfo(TowerController towerController)
     {
         Silence();
+        Info.SetActive(true);
         int grade = towerController.grade;
         if (grade == 0)
         {
@@ -282,6 +290,7 @@ public class UIController : MonoBehaviour
     public void SetUpdateConfirmInfo(int targetGrade, TowerController towerController)
     {
         Silence();
+        Info.SetActive(true);
         UpdateConfirmInfo.SetActive(true);
         if(targetGrade == 0)
         {
