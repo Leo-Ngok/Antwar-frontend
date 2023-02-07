@@ -35,7 +35,7 @@ namespace SocketConn
         protected Frontend.FrontendController frontendController;
         protected string tokenB64;
         protected Thread thread;
-
+        protected bool has_initialized = false;
         protected virtual void Start()
         {
             recordHandler = GetComponent<RecordHandler>();
@@ -114,9 +114,20 @@ namespace SocketConn
         protected virtual void HandleMsg(string message)
         {
 #if UNITY_EDITOR
-            var test = Utilities.Deserialize<dynamic>(message);
-            RenderDatum rd = Utilities.Deserialize<RenderDatum>(message);
-            recordHandler.Load(rd);
+            if(!has_initialized)
+            {
+                var props = Utilities.Deserialize<List<Models.Prop>>(message);
+                /*int n = props.Count;
+                for(int ii = 0; ii < n; ii++)
+                {
+                    Debug.Log(string.Format("prop[{0}] = {1}, {2}, ({3},{4})",ii, props[ii].type, props[ii].time, props[ii].pos.x, props[ii].pos.y));
+                }*/
+                has_initialized = true;
+            } else
+            {
+                RenderDatum rd = Utilities.Deserialize<RenderDatum>(message);
+                recordHandler.Load(rd);
+            }
 #else
             if (message.Contains("history"))
             {
