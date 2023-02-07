@@ -73,7 +73,8 @@ namespace SocketConn
 
         private void OnDestroy()
         {
-            proc.Kill();
+            if(proc.StartInfo.FileName != string.Empty)
+                proc.Kill();
         }
     }
 

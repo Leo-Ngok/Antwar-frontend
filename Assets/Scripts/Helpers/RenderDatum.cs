@@ -12,10 +12,15 @@ namespace Helper
     public class RenderDatum
     {
         public List<Ant> ants { get; set; }
-        public List<Building> camps { get; set; }
+        public List<Building> barracks { get; set; } // rename the field to barracks
         public List<Building> towers { get; set; }
         public List<Bullet> attacks { get; set; }
+        public List<int> camps { get; set; } // rename the field to camps
+        public List<int> coins { get; set; }
         public int Coins { get; set; }
+        //public List<List<List<List<double>>>> pheromone { get; set; }
+        //public List<dynamic> pheromone { get; set; }
+        public List<List<List<List<dynamic>>>> pheromone { get; set; }
         /// <summary>
         /// Time in milliseconds elapsed since
         /// Jan-1, 1970
@@ -25,9 +30,11 @@ namespace Helper
         public RenderDatum()
         {
             ants = new List<Ant>();
-            camps = new List<Building>();
+            barracks = new List<Building>();
             towers = new List<Building>();
-            attacks = new List<Bullet>(); 
+            attacks = new List<Bullet>();
+            pheromone = new List<List<List<List<dynamic>>>>();
+            //pheromone = new List<List<List<List<double>>>>();
         }
     }
     /// <summary>

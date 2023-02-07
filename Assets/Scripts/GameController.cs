@@ -1,6 +1,7 @@
 using Frontend;
 using Helper;
 using Models;
+using Newtonsoft.Json;
 using SocketConn;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,6 +45,8 @@ public class GameController : MonoBehaviour
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
         //ConstructTiles();
+        var test = JsonConvert.DeserializeObject < List<List<List<List<double>>>>>("[[[[1.0,2.0],[1.0,2.0]]]]");
+        Debug.Log(test);
     }
     
     // Update is called once per frame
@@ -91,7 +94,7 @@ public class GameController : MonoBehaviour
     {
         // TODO: read all fields required in datum
         List<Ant> datumAnts = datum.ants;
-        List<Building> datumCamps = datum.camps;
+        List<Building> datumBarracks = datum.barracks;
         List<Building> datumTowers = datum.towers;
         int datumCoins = datum.Coins;
 
@@ -100,7 +103,7 @@ public class GameController : MonoBehaviour
         // Deploy/Upgrade/Demolish a tower  
         LoadObject(defenseTowers, datumTowers, towerTemplate);
         // Deploy/Upgrade/Demolish a barrack  
-        LoadObject(barracks, datumCamps, barrackTemplate);
+        LoadObject(barracks, datumBarracks, barrackTemplate);
 
         //Defense tower attacking an ant 
         

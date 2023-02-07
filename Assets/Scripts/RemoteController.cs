@@ -114,6 +114,7 @@ namespace SocketConn
         protected virtual void HandleMsg(string message)
         {
 #if UNITY_EDITOR
+            var test = Utilities.Deserialize<dynamic>(message);
             RenderDatum rd = Utilities.Deserialize<RenderDatum>(message);
             recordHandler.Load(rd);
 #else

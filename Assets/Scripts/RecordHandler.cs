@@ -125,7 +125,7 @@ namespace RecordIO
                         renderDatum.towers.Add(tower);
                     }
                 }
-                foreach (var barrack in last_frame.camps)
+                foreach (var barrack in last_frame.barracks)
                 {
                     if (barrack.Type != Models.Building.Behavior.Demolish &&
                         renderDatum.towers
@@ -142,7 +142,7 @@ namespace RecordIO
                 .OrderBy(ant => ant.id)
                 .ToList();
             renderDatum.ants.ForEach(ant=> ant.id = (ant.id % 2 == 0)? ant.id / 2 : ant.id);
-            renderDatum.camps = renderDatum.camps
+            renderDatum.barracks = renderDatum.barracks
                 .OrderBy(camp => camp.id)
                 .ToList();
             renderDatum.towers = renderDatum.towers
