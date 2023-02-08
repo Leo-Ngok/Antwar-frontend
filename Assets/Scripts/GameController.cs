@@ -31,6 +31,7 @@ public class GameController : MonoBehaviour
     List<GameObject> barracks;
     List<GameObject> defenseTowers;
     List<ActionRequest> actionRequests;
+    List<Models.Prop> props;
     public int PlayerID { get; set; }
     // Start is called before the first frame update
     void Start()
@@ -272,4 +273,15 @@ public class GameController : MonoBehaviour
         //TODO:end of round;
         //TODO:request send to logic
     }
+
+    public void LoadProps(List<Models.Prop> __props)
+    {
+        if(props != null)
+        {
+            Debug.LogError("Props already loaded");
+            return;
+        }
+        props = __props;
+    }
+
 }

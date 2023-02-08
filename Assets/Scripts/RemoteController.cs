@@ -123,6 +123,7 @@ namespace SocketConn
                     Debug.Log(string.Format("prop[{0}] = {1}, {2}, ({3},{4})",ii, props[ii].type, props[ii].time, props[ii].pos.x, props[ii].pos.y));
                 }*/
                 has_initialized = true;
+                recordHandler.LoadProps(props);
             } else
             {
                 RenderDatum rd = Utilities.Deserialize<RenderDatum>(message);

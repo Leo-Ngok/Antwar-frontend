@@ -20,6 +20,8 @@ namespace RecordIO
         private Thread playFrames;
         private bool paused;
         private bool framePending = false;
+        private bool propsPending = false;
+        private List<Models.Prop> props;
         RenderDatum pending_datum;
         // Start is called before the first frame update
         void Start()
@@ -248,6 +250,17 @@ namespace RecordIO
             return true;
         }
 
+        public void LoadProps(List<Models.Prop> __props)
+        {
+            if(props != null)
+            {
+                Debug.LogError("Props list is not null, so no additions needed");
+                return;
+            }
+            props = __props;
+            propsPending = true;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -258,6 +271,11 @@ namespace RecordIO
                 framePending = false;
                 gameController.LoadFrame(data[CurrFrame]);
                 frontendController.DumpCurrFrame(CurrFrame);
+            }
+            if(propsPending)
+            {
+                gameController.LoadProps(props);
+                propsPending = false;
             }
         }
     }
