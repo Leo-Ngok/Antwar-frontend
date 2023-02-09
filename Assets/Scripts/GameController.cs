@@ -33,21 +33,16 @@ public class GameController : MonoBehaviour
     List<ActionRequest> actionRequests;
     List<Models.Prop> props;
     public int PlayerID { get; set; }
+    public Toggle debugMode;
     // Start is called before the first frame update
     void Start()
     {
-#if UNITY_EDITOR
-        remoteController = GetComponent<BackendHandler>();
-#else
-        remoteController = GetComponent<ClientController>();
-#endif
+
         frontendController = GetComponent<FrontendController>();
         ants = new List<GameObject>();  
         barracks = new List<GameObject>();
         defenseTowers = new List<GameObject>();
-        //ConstructTiles();
-        var test = JsonConvert.DeserializeObject < List<List<List<List<double>>>>>("[[[[1.0,2.0],[1.0,2.0]]]]");
-        Debug.Log(test);
+        actionRequests = new List<ActionRequest>();
     }
     
     // Update is called once per frame
@@ -166,6 +161,7 @@ public class GameController : MonoBehaviour
     /// check if build at point is vaild
     /// note:should be deprecated if request sent and received
     /// </summary>
+    [System.Obsolete]
     bool checkBuildValid(Point point)
     {
         foreach (var tower in defenseTowers)
@@ -187,20 +183,32 @@ public class GameController : MonoBehaviour
         controller.Setup(T, tile);
         given.Add(obj);
     }
+    private void setBackend()
+    {
+#if UNITY_EDITOR
+        if (debugMode.isOn)
+            remoteController = GetComponent<BackendHandler>();
+        else
+            remoteController = GetComponent<ClientController>();
+#else
+        remoteController = GetComponent<ClientController>();
+#endif
+    }
     /// <summary>
     /// send action via remoteController
     /// -1 = null
     /// </summary>
     private void sendAction(ActionRequest.RequestType requestType, ActionRequest.BuildingType type,Point point,int args,int id)
     {
+        setBackend();
         ActionRequest request = new ActionRequest();
         request.Request = requestType;
         request.type = type;
         request.pos = point;
         if(args != -1) request.args = args;
         if(id != -1) request.id = id;
-        //actionRequests.Add(request);
-        //remoteController.SendAction(request);
+        actionRequests.Add(request);
+        remoteController.SendAction(request);
     }
 
     //Barrack UI

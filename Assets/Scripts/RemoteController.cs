@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
+
 namespace SocketConn
 {
     class Info
@@ -36,6 +38,8 @@ namespace SocketConn
         protected string tokenB64;
         protected Thread thread;
         protected bool has_initialized = false;
+        public Toggle debugMode;
+        public Toggle guestMode;
         protected virtual void Start()
         {
             recordHandler = GetComponent<RecordHandler>();
@@ -63,8 +67,11 @@ namespace SocketConn
         /// <param name="actionRequest"></param>
         public virtual async void SendAction(ActionRequest actionRequest)
         {
+
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
 #if UNITY_EDITOR
+            if(!debugMode)
+                curr_player = guestMode.isOn ? 1 : 0;
             if(actionRequest.type == ActionRequest.BuildingType.Barrack)
             {
                 string ct = "{\"player\":" + curr_player + ",\"op\":[{\"type\":2,\"pos\": {\"x\":"+ actionRequest.pos.x +", \"y\":"+actionRequest.pos.y+"}}]}";
