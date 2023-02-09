@@ -15,7 +15,7 @@ public class Scaling : MonoBehaviour
     {
         if (Input.GetAxis("Mouse ScrollWheel") != 0)
         {
-            print(map.transform.localScale);
+            //print(map.transform.localScale);
             if (map.transform.localScale.magnitude <= maximum.magnitude && map.transform.localScale.magnitude >= minmum.magnitude)
             {
                 Vector3 delta = new Vector3(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed, Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed,Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);
@@ -23,7 +23,7 @@ public class Scaling : MonoBehaviour
             }
             if(map.transform.localScale.magnitude> maximum.magnitude) map.transform.localScale = maximum;
             if (map.transform.localScale.magnitude < minmum.magnitude) map.transform.localScale = minmum;
-            print(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);
+            //print(Input.GetAxis("Mouse ScrollWheel") * ChangeSpeed);
         }
 
         if (Input.GetMouseButtonDown(0))
@@ -37,12 +37,12 @@ public class Scaling : MonoBehaviour
         }
         if (isMouseDown)
         {
-            print("drag");
+            //print("drag");
             if (lastMousePosition != Vector3.zero)
             {
                 Vector3 offset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - lastMousePosition;
                 Vector3 delta = new Vector3(offset.x/2, offset.y/2, offset.z/2);
-                print(delta);
+                //print(delta);
                 map.transform.position += delta;
             }
             lastMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);

@@ -17,6 +17,7 @@ public class Button1 : MonoBehaviour
     public GameObject playButton;
     public GameObject spectateButton;
     public GameObject saveRecordBtn;
+    public Toggle debugToggle;
     private int currFrame;
     public int totalFrames;
     public int CurrFrame { 
@@ -30,11 +31,17 @@ public class Button1 : MonoBehaviour
     {
         //   frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"MTI3LjAuMC4xOjg3NjU=\"}");
 #if UNITY_EDITOR
-        BackendHandler backendHandler = GetComponent<BackendHandler>();
-        string path = EditorUtility.OpenFilePanel("Open file...", "", "exe");
-        if (path == string.Empty) return;
-        backendHandler.Connect(path);
-        //frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \" +  Utilities.Encode(path) + \"}");
+        if (debugToggle.isOn)
+        {
+            BackendHandler backendHandler = GetComponent<BackendHandler>();
+            string path = EditorUtility.OpenFilePanel("Open file...", "", "exe");
+            if (path == string.Empty) return;
+            backendHandler.Connect(path);
+        }
+        else
+        {
+            frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"" + Helper.Utilities.Encode("127.0.0.1:23000") + "\"}");
+        }
 #endif
     }
     public void Spectate()
@@ -51,18 +58,19 @@ public class Button1 : MonoBehaviour
     }
     public void Open_file()
     {
+        
 #if UNITY_EDITOR
-        BackendHandler backendHandler = GetComponent<BackendHandler>();
-        string dir = EditorUtility.OpenFilePanel("Open record...", "", "json");
+            BackendHandler backendHandler = GetComponent<BackendHandler>();
+            string dir = EditorUtility.OpenFilePanel("Open record...", "", "json");
 #else
         string dir = pathHint.text;
 #endif
-        if (dir.Length > 0)
-        {
-            var json = File.ReadAllText(dir);
-            frontendController.HandleMessage(json);
-            nextFrameButton.SetActive(true);
-        }
+            if (dir.Length > 0)
+            {
+                var json = File.ReadAllText(dir);
+                frontendController.HandleMessage(json);
+                nextFrameButton.SetActive(true);
+            }
     }
     public void SaveGameRecord()
     {

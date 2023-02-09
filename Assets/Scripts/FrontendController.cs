@@ -33,16 +33,30 @@ namespace Frontend
         public int currFrame { get; set; }
         //public InputField pathHint;
         public int FrameCount { get; set; }
+        public Toggle debugMode;
         // TODO: Remove Button1 after actual remote control implemented
         Button1 remote_control;
-        // Start is called before the first frame update
-        void Start()
+
+        private void setBackend()
         {
 #if UNITY_EDITOR
-            remoteController = GetComponent<BackendHandler>();
+            if (debugMode.isOn)
+            {
+                remoteController = GetComponent<BackendHandler>();
+            }
+            else
+            {
+                remoteController = GetComponent<ClientController>();
+            }
 #else
             remoteController = GetComponent<ClientController>();
 #endif
+        }
+
+        // Start is called before the first frame update
+        void Start()
+        {
+
             recordHandler = GetComponent<RecordHandler>();
             remote_control = GetComponent<Button1>();
             gameController = GetComponent<GameController>();
@@ -55,6 +69,7 @@ namespace Frontend
         /// <param name="buffer"> JSON string sent by frontend</param>
         public void HandleMessage(string buffer)
         {
+            setBackend();
             // TODO: Deserialize buffer as FrontendData
             FrontendData msg;
             try

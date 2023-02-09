@@ -45,6 +45,7 @@ namespace SocketConn
                 byte[] token = Encoding.Default.GetBytes(uri);
                 tokenB64 = Encoding.Default.GetString(token);
                 await ws.ConnectAsync(new Uri("ws://" + uri), CancellationToken.None);
+                //ReplyConnectionSucceed(token);
             }
             catch(Exception ex)
             {
