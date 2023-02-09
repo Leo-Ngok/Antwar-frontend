@@ -17,6 +17,7 @@ namespace Helper
         public List<Bullet> attacks { get; set; }
         public List<int> camps { get; set; } // rename the field to camps
         public List<int> coins { get; set; }
+        [System.Obsolete]
         public int Coins { get; set; }
         //public List<List<List<List<double>>>> pheromone { get; set; }
         //public List<dynamic> pheromone { get; set; }
