@@ -72,13 +72,13 @@ namespace SocketConn
 #if UNITY_EDITOR
             if(!debugMode)
                 curr_player = guestMode.isOn ? 1 : 0;
-            if(actionRequest.type == ActionRequest.BuildingType.Barrack)
+            /*if(actionRequest.type == ActionRequest.BuildingType.Barrack)
             {
                 string ct = "{\"player\":" + curr_player + ",\"op\":[{\"type\":2,\"pos\": {\"x\":"+ actionRequest.pos.x +", \"y\":"+actionRequest.pos.y+"}}]}";
                 curr_player = 1 - curr_player;
                 Write(ct);
                 return;
-            }
+            }*/
 #endif
             string content = JsonConvert.SerializeObject(new JudgerData()
             {

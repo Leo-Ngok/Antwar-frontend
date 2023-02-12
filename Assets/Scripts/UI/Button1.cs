@@ -18,6 +18,7 @@ public class Button1 : MonoBehaviour
     public GameObject spectateButton;
     public GameObject saveRecordBtn;
     public Toggle debugToggle;
+    public Toggle guestMode;
     private int currFrame;
     public int totalFrames;
     public int CurrFrame { 
@@ -40,7 +41,8 @@ public class Button1 : MonoBehaviour
         }
         else
         {
-            frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"" + Helper.Utilities.Encode("127.0.0.1:23000") + "\"}");
+            
+            frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"" + Helper.Utilities.Encode(guestMode.isOn ? "127.0.0.1:23001" : "127.0.0.1:23000") + "\"}");
         }
 #endif
     }

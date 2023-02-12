@@ -21,7 +21,7 @@ public class GameController : MonoBehaviour
     public GameObject barrackTemplate;
     public GameObject towerTemplate;
     public GameObject antTemplate;
-    public Text text;
+    //public Text text;
     public GameStatus GameStatus { get; set; }
     RemoteController remoteController;
     FrontendController frontendController;
@@ -33,14 +33,11 @@ public class GameController : MonoBehaviour
     List<ActionRequest> actionRequests;
     List<Models.Prop> props;
     public int PlayerID { get; set; }
-<<<<<<< HEAD
     public Toggle debugMode;
-=======
     public Point TownHall0absPos = new Point(3, 15);
     public Point TownHall1absPos = new Point(27, 15);
 
     public int coins;
->>>>>>> uirelease
     // Start is called before the first frame update
     void Start()
     {
@@ -124,7 +121,7 @@ public class GameController : MonoBehaviour
         }
 
         // Update number of coins and show it on screen.
-        text.text = datumCoins.ToString();
+        //text.text = datumCoins.ToString();
         coins = datumCoins;
     }
 
@@ -206,15 +203,14 @@ public class GameController : MonoBehaviour
     /// send action via remoteController
     /// -1 = null
     /// </summary>
-    private void sendAction(ActionRequest.RequestType requestType, ActionRequest.BuildingType type,Point point,int args,int id)
+    private void sendAction(ActionRequest.RequestType requestType, Point point,int args,int id)
     {
         setBackend();
         ActionRequest request = new ActionRequest();
-        request.Request = requestType;
-        request.type = type;
-        request.pos = point;
-        if(args != -1) request.args = args;
-        if(id != -1) request.id = id;
+        request.type = requestType;
+        if(point != null) request.pos = point;
+        request.args = args;
+        request.id = id;
         actionRequests.Add(request);
         remoteController.SendAction(request);
     }
@@ -222,7 +218,7 @@ public class GameController : MonoBehaviour
     //Barrack UI
     public void BuildBarrack(Point point)
     {
-        sendAction(ActionRequest.RequestType.Deploy, ActionRequest.BuildingType.Barrack, point, -1, -1);
+        sendAction(ActionRequest.RequestType.BarrackBuild, point, -1, -1);
         //TODO:check request
         createGameObject(barracks, point, barrackTemplate);
     }
@@ -231,6 +227,12 @@ public class GameController : MonoBehaviour
         int id = -1;
         BarrackController controller = new BarrackController();
         GameObject b = new GameObject();
+        // TODO: Use LINQ to simplify search 
+        barracks.Where((barrack) =>
+        {
+            BarrackController barrackController = barrack.GetComponent<BarrackController>();
+            return barrackController.Position.x == point.x && barrackController.Position.y == point.y;
+        }).ToList().First();
         foreach (var barrack in barracks)
         {
             BarrackController barrackController = barrack.GetComponent<BarrackController>();
@@ -242,7 +244,7 @@ public class GameController : MonoBehaviour
                 break;
             }
         }
-        sendAction(ActionRequest.RequestType.Demolish, ActionRequest.BuildingType.Barrack, point, -1, id);
+        sendAction(ActionRequest.RequestType.BarrackDestroy, null, -1, id);
         //TODO:check request
         controller.Demolish();
         barracks.Remove(b);
@@ -251,19 +253,19 @@ public class GameController : MonoBehaviour
     //Tower UI
     public void BuildTower(Point point)
     {
-        sendAction(ActionRequest.RequestType.Deploy, ActionRequest.BuildingType.Defense, point, 1, -1);
+        sendAction(ActionRequest.RequestType.TowerBuild, point, -1, -1);
         //TODO:check request
         createGameObject(defenseTowers, point, towerTemplate);
     }
     public void UpgradeTower(int targetlevel, TowerController towerController)
     {
-        sendAction(ActionRequest.RequestType.Upgrade, ActionRequest.BuildingType.Defense, new Point(), 1, towerController.ID);
+        sendAction(ActionRequest.RequestType.TowerUpgrade, null, /*1*/ targetlevel, towerController.ID);
         //TODO:check request
         towerController.Upgrade(targetlevel);
     }
     public void DemolishTower(TowerController towerController)
     {
-        sendAction(ActionRequest.RequestType.Demolish, ActionRequest.BuildingType.Defense, towerController.Position, -1, towerController.ID);
+        sendAction(ActionRequest.RequestType.TowerDestroy, null, -1, towerController.ID);
         //TODO:check request
         towerController.Demolish();
         foreach (var tower in defenseTowers)
@@ -278,7 +280,7 @@ public class GameController : MonoBehaviour
     }
     public void DowngradeTower(TowerController towerController)
     {
-        sendAction(ActionRequest.RequestType.Upgrade, ActionRequest.BuildingType.Defense, towerController.Position, -1, towerController.ID);
+        sendAction(ActionRequest.RequestType.TowerDestroy, null, -1, towerController.ID);
         //TODO:check request
         towerController.Upgrade(towerController.grade - 1);
     }

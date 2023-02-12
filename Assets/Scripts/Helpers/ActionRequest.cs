@@ -13,41 +13,32 @@ namespace Helper
 
         public enum RequestType
         {
-            Deploy, Upgrade, Demolish
+            TargetPointSet, // TargetPointSet - Set a target point for ants of your own
+            FirstAntSet, // FirstAntSet - Set an ant of your opponent to be the focus of your towers
+            TowerBuild, TowerUpgrade, TowerDestroy,
+            BarrackBuild, BarrackDestroy,
+            PutAnt, DeleteAnt, MaxCoin,
+            Error
         }
-        public enum BuildingType
-        {
-             None, Defense, Barrack
-        }
-
+        
         /// <summary>
         /// Identifier of the building.
         /// Null for deploy action.
         /// </summary>
-        public int? id { get; set; } = -1;
+        public int id { get; set; } = -1;
         /// <summary>
         /// A player can deploy, upgrade or demolish a building.
         /// </summary>
         // TODO: (Optional) Uncomment the line below if you need enum string to be put in JSON string.
         // [JsonConverter(typeof(StringEnumConverter))]
-        public RequestType Request { get; set; }
-        /// <summary>
-        /// Defense tower or barrack, depending on the key player pressed.
-        /// </summary>
-        // TODO: (Optional) Uncomment the line below if you need enum string to be put in JSON string.
-        // [JsonConverter(typeof(StringEnumConverter))]
-        public BuildingType type { get; set; }
-        /// <summary>
-        /// Whether the player wants to deploy an ant.
-        /// When enabled, property Building is not applicable.
-        /// </summary>
-        public bool DeployAnt { get; set; }
+        public RequestType type { get; set; } = RequestType.Error;
+
         /// <summary>
         /// Position of attempt to deploy a building.
         /// </summary>
-        public Point pos { get; set; }
+        public Point pos { get; set; } = new Point(-1, -1);
 
-        public int args { get; set; }
+        public int args { get; set; } = -1;
     }
 }
 
