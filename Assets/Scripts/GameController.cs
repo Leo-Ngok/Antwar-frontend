@@ -38,6 +38,10 @@ public class GameController : MonoBehaviour
     public Point TownHall1absPos = new Point(27, 15);
 
     public int coins;
+    // TODO: Modify the two dimensions where necessary.
+    const int DimX = 31; //40; //41;
+    const int DimY = 31; //40; //41;
+    const int Edges = 6;
     // Start is called before the first frame update
     void Start()
     {
@@ -123,6 +127,9 @@ public class GameController : MonoBehaviour
         // Update number of coins and show it on screen.
         //text.text = datumCoins.ToString();
         coins = datumCoins;
+
+        // Update pheromones
+        UpdatePheromones(datum.pheromone);
     }
 
 
@@ -308,4 +315,14 @@ public class GameController : MonoBehaviour
         return coins;
     }
 
+    private void UpdatePheromones(List<List<List<List<dynamic>>>> pheromones)
+    {
+        for(int ii = 0; ii < DimX; ++ii)
+            for(int jj = 0; jj < DimY; ++jj)
+                for(int kk = 0; kk < Edges; ++kk)
+                {
+                    TileController.Pheromones[0, ii, jj, kk] = (float) pheromones[ii][jj][0][kk];
+                    TileController.Pheromones[1, ii, jj, kk] = (float) pheromones[ii][jj][1][kk];
+                }
+    }
 }
