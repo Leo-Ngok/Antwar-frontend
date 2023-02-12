@@ -33,7 +33,14 @@ public class GameController : MonoBehaviour
     List<ActionRequest> actionRequests;
     List<Models.Prop> props;
     public int PlayerID { get; set; }
+<<<<<<< HEAD
     public Toggle debugMode;
+=======
+    public Point TownHall0absPos = new Point(3, 15);
+    public Point TownHall1absPos = new Point(27, 15);
+
+    public int coins;
+>>>>>>> uirelease
     // Start is called before the first frame update
     void Start()
     {
@@ -118,6 +125,7 @@ public class GameController : MonoBehaviour
 
         // Update number of coins and show it on screen.
         text.text = datumCoins.ToString();
+        coins = datumCoins;
     }
 
 
@@ -290,6 +298,12 @@ public class GameController : MonoBehaviour
             return;
         }
         props = __props;
+    }
+
+
+    public int getCoin()
+    {
+        return coins;
     }
 
 }

@@ -126,7 +126,7 @@ namespace Helper
         public static Vector3Int AbsCoordinateToTpos(Point absPos)
         {
             Vector3Int tpos = new Vector3Int((absPos.y % 2 == 0) ? 14 - absPos.x : 15 - absPos.x, absPos.y - 15, 0);
-            Debug.Log("Turn abs " + absPos + " into tpos " + tpos);
+            //Debug.Log("Turn abs " + absPos + " into tpos " + tpos);
             return tpos;
         }
 
@@ -138,8 +138,7 @@ namespace Helper
             var tile = tilemap.GetTile(tpos);
             if (tile)
             {
-
-                Debug.Log("Click on " + tpos);
+                Debug.Log("Click on tpos: " + tpos + " absPos: (" + TposToAbsCoordinate(tpos).x + ", " + TposToAbsCoordinate(tpos).y + ")");
                 return TposToAbsCoordinate(tpos);
             }
             else

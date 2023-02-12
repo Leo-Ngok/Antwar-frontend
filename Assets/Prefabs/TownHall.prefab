@@ -95,3 +95,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9420ca3269303445991c1b3a3959730, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hpslider: {fileID: 0}
+  test: 0

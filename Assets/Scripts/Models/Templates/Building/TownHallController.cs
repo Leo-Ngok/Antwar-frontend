@@ -11,6 +11,7 @@ namespace Models
         private Building townHall;
         public Slider hpslider;
         public int test;
+        public int HP { get { return townHall.hp; } private set { townHall.hp = HP; } }
         public void Start()
         {
             // townHall = new Building();
