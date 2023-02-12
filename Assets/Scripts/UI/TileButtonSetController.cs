@@ -30,6 +30,7 @@ public class TileButtonSetController : MonoBehaviour
     public Tilemap pheromonesTilemap;
     public InputActionProperty inputActionProperty;
     public Transform directionSetTransform;
+    public SpriteRenderer[] directionSpriteRenderers;
     //bool _state;
     //bool state
     //{
@@ -192,10 +193,19 @@ public class TileButtonSetController : MonoBehaviour
                     }
                     directionSetTransform.position = pheromonesTilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); // move directions set to the clicked position
                     // TODO: color the directions
+                    for (int e = 0; e < TileController.Edges; e++)
+                    {
+                        directionSpriteRenderers[e].color = new Color(directionSpriteRenderers[e].color.r, directionSpriteRenderers[e].color.g, directionSpriteRenderers[e].color.b, Min(TileController.Pheromones[gameController.PlayerID, absPos.x, absPos.y, e] / TileController.maxPh + 0.1f, 1));
+                    }
                 }
             }
         }
 
+    }
+
+    float Min(float a, float b)
+    {
+        return a > b ? b : a;
     }
 
     // Update is called once per frame

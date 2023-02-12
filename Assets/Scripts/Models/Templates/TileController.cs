@@ -11,6 +11,9 @@ namespace Models
 {
     public class TileController : BaseController
     {
+        public const int MAX_SIZE = 31;
+        public const int Edges = 6;
+        public const float maxPh = 100f;
         public GameController gameController;
         public TownHallController townHallController0, townHallController1;
         // 0 is empty, 1 is tower, 2 is barrack, 3 is townHall
@@ -19,12 +22,12 @@ namespace Models
             empty, tower, barrack, townHall
         }
         
-        public static BaseController[,] BuildingTypeStore = new BaseController[40, 40];
+        public static BaseController[,] BuildingTypeStore = new BaseController[MAX_SIZE, MAX_SIZE];
 
         /// <summary>
         /// params: [ playerID, x, y, direction ]
         /// </summary>
-        public static float[,,,] Pheromones = new float[2, 40, 40, 6];
+        public static float[,,,] Pheromones = new float[2, MAX_SIZE, MAX_SIZE, Edges];
         
         public static void StoreBuilding(Point point, BaseController type)
         {

@@ -29,6 +29,8 @@ public class UIController : MonoBehaviour
     public GameObject directionSet;
     bool isPHView1 = false;
     bool isPHView2 = false;
+    public PheromonesController pheromonesController;
+    public SpriteRenderer[] directionSpriteRenderers;
 
     public string GetBriefByGrade(int grade)
     {
@@ -106,8 +108,7 @@ public class UIController : MonoBehaviour
 
     int GetCoins()
     {
-        return 200;
-        //return gameController.coins;
+        return gameController.coins;
     }
     
     // 1 is private, 0 is public, -1 is opposite
@@ -140,7 +141,7 @@ public class UIController : MonoBehaviour
         if (point.x == gameController.TownHall0absPos.x && point.y == gameController.TownHall1absPos.y) TownHallDescription.text = "玩家 0 的大本营";
         else TownHallDescription.text = "玩家 1 的大本营";
         // TODO: HP of the townHall
-        TownHallHP.text = "血量: ";
+        TownHallHP.text = "血量: " + townHallController.HP.ToString();
     }
 
     // Empty position's right UI
@@ -149,7 +150,7 @@ public class UIController : MonoBehaviour
         Silence();
         Info.SetActive(true);
         EmptyInfo.SetActive(true);
-        TowerController tc; 
+        //TowerController tc; 
         int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
         SetupTower.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔：" + cost1;
         SetupBarrack.text = "建兵营：" + cost2;
@@ -157,8 +158,8 @@ public class UIController : MonoBehaviour
         BuildBarrackButton.onClick.AddListener(() => { SetEmptyConfirmInfo(1,point,cost2); });
         //BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
         //BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
-        //if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
-        //if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
+        if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
+        if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
     }
     public void SetEmptyConfirmInfo(int val,Point point,int cost)
     {
@@ -368,6 +369,12 @@ public class UIController : MonoBehaviour
             tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
             phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
             // TODO: color tilemap and the directions set
+            pheromonesController.RenderPheromones(0);
+            // color directionSprites to blue
+            foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            {
+                directionSpriteRenderer.color = new Color(0, 0, 1);
+            }
         }
         else if (isPHView1)
         {
@@ -381,6 +388,12 @@ public class UIController : MonoBehaviour
             isPHView1 = !isPHView1;
             isPHView2 = !isPHView2;
             // TODO: color it into PHView1
+            pheromonesController.RenderPheromones(0);
+            foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            {
+                directionSpriteRenderer.color = new Color(0, 0, 1);
+            }
+            directionSet.SetActive(false);
         }
         Silence();
     }
@@ -393,6 +406,11 @@ public class UIController : MonoBehaviour
             tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
             phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
             // TODO: color tilemap and the direction set
+            pheromonesController.RenderPheromones(1);
+            foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            {
+                directionSpriteRenderer.color = new Color(1, 0, 0);
+            }
         }
         else if (isPHView2)
         {
@@ -406,6 +424,12 @@ public class UIController : MonoBehaviour
             isPHView1 = !isPHView1;
             isPHView2 = !isPHView2;
             // TODO: color it into PHView2
+            pheromonesController.RenderPheromones(1);
+            foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            {
+                directionSpriteRenderer.color = new Color(1, 0, 0);
+            }
+            directionSet.SetActive(false);
         }
         Silence();
     }

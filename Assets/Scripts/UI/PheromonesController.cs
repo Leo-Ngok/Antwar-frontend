@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Helper;
+using Models;
+using UnityEngine.WSA;
 
 public class PheromonesController : MonoBehaviour
 {
     Tilemap tilemap;
-    public Tile blue0, blue1, blue2, blue3, blue4, blue5, red0, red1, red2, red3, red4, red5;
-    float maxPh = 100f;
+    public UnityEngine.Tilemaps.Tile blue0, blue1, blue2, blue3, blue4, blue5, red0, red1, red2, red3, red4, red5;
+    public const float maxPh = TileController.maxPh;
 
     // Start is called before the first frame update
     void Start()
@@ -81,6 +83,24 @@ public class PheromonesController : MonoBehaviour
             else
             {
                 tilemap.SetTile(Utilities.AbsCoordinateToTpos(absPos), red5);
+            }
+        }
+    }
+
+    public void RenderPheromones(int player)
+    {
+        for (int i = 0; i < TileController.MAX_SIZE; i++)
+        {
+            for (int j = 0; j < TileController.MAX_SIZE; j++)
+            {
+                Point absPos = new Point(i, j);
+                var tile = tilemap.GetTile(Utilities.AbsCoordinateToTpos(absPos));
+                if (!tile) continue;
+                float Ph = 0;
+                for (int e = 0; e < TileController.Edges; e++)
+                    Ph += TileController.Pheromones[player, i, j, e];
+                Ph /= TileController.Edges;
+                ChangeTileAtAbsPos(absPos, Ph, player);
             }
         }
     }
