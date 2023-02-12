@@ -22,7 +22,7 @@ namespace RecordIO
         private bool framePending = false;
         private bool propsPending = false;
         private List<Models.Prop> props;
-        RenderDatum pending_datum;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -96,6 +96,8 @@ namespace RecordIO
         /// <param name="datum"></param>
         public void Load(RenderDatum datum)
         {
+            /* Backend bugs mitigations. */
+            datum.message = datum.messgae;
             AddFrame(datum);
             RenderLatestFrame();
         }

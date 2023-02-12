@@ -96,6 +96,9 @@ public class GameController : MonoBehaviour
     /// <param name="datum">Instance of a frame.</param>    
     public void LoadFrame(RenderDatum datum)
     {
+        // Check whether gameplay is ended.
+        if (IsGameOver(datum))
+            return;
         // TODO: read all fields required in datum
         List<Ant> datumAnts = datum.ants;
         List<Building> datumBarracks = datum.barracks;
@@ -324,5 +327,16 @@ public class GameController : MonoBehaviour
                     TileController.Pheromones[0, ii, jj, kk] = (float) pheromones[ii][jj][0][kk];
                     TileController.Pheromones[1, ii, jj, kk] = (float) pheromones[ii][jj][1][kk];
                 }
+    }
+
+    private bool IsGameOver(RenderDatum datum)
+    {
+        if (datum.winner == -1)
+            return false;
+        Debug.LogWarning("Game over. Winner is " + (datum.winner == 0 ? "host" : "guest"));
+        List<string> end_cond = Utilities.Deserialize<List<string>>( datum.message ); // Rename to datum.message.
+        Debug.LogWarning("Host exit mode: " + end_cond[0]);
+        Debug.LogWarning("Guest exit mode: " + end_cond[1]);
+        return true;
     }
 }

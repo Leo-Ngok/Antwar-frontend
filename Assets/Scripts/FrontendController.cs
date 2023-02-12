@@ -81,7 +81,6 @@ namespace Frontend
                 DumpErrorMessage(ex.Message);
                 return;
             }
-            var _message = msg.message;
 
             // TODO: implement a switch case statement for msgtype
             // But DO NOT implement the actual procedures, but instead:

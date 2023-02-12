@@ -1242,9 +1242,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 311738134}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7aff0678fb57b0d459c792047c240644, type: 3}
+  m_Script: {fileID: 11500000, guid: 25ab9cbd7e265a34ba544dd02a25ae54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Info: {fileID: 311738134}
 --- !u!95 &311738139
 Animator:
   serializedVersion: 3
@@ -15424,6 +15425,7 @@ MonoBehaviour:
   spectateButton: {fileID: 1906424883}
   saveRecordBtn: {fileID: 715589989}
   debugToggle: {fileID: 1382381711}
+  guestMode: {fileID: 865335399}
   totalFrames: 0
 --- !u!114 &970941108
 MonoBehaviour:

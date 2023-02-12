@@ -80,15 +80,18 @@ namespace SocketConn
                 return;
             }*/
 #endif
+            List<ActionRequest> requests = new List<ActionRequest>();
+            requests.Add(actionRequest);
+#if UNITY_EDITOR
+            string content = Utilities.Serialize(requests);
+#else
             string content = JsonConvert.SerializeObject(new JudgerData()
             {
-#if UNITY_EDITOR
-                player = curr_player,
-#else
                 player = gameController.PlayerID,
-#endif
                 op = new List<ActionRequest>() { actionRequest }
             }) ;
+#endif
+                
 #if UNITY_EDITOR
             curr_player = 1 - curr_player;
             Write(content);
