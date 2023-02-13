@@ -29,6 +29,13 @@ namespace SocketConn
         public string request { get; set; }
         public RenderDatum content { get; set; }
     }
+
+    class JudgerData
+    {
+        public string request { get; set; }
+        public dynamic content { get; set; }
+
+    }
     public abstract class RemoteController : MonoBehaviour
     {
 
@@ -39,7 +46,6 @@ namespace SocketConn
         protected Thread thread;
         protected bool has_initialized = false;
         public Toggle debugMode;
-        public Toggle guestMode;
         protected virtual void Start()
         {
             recordHandler = GetComponent<RecordHandler>();
@@ -65,33 +71,17 @@ namespace SocketConn
         /// Organize an action in JSON format invoke Write()
         /// </summary>
         /// <param name="actionRequest"></param>
-        public virtual async void SendAction(ActionRequest actionRequest)
+        public virtual async void SendAction(List<ActionRequest> actionRequests)
         {
 
             // TODO: encapsulate the payload action in a JSON object that to be sent to Judger.
 #if UNITY_EDITOR
-            if(!debugMode)
-                curr_player = guestMode.isOn ? 1 : 0;
-            /*if(actionRequest.type == ActionRequest.BuildingType.Barrack)
-            {
-                string ct = "{\"player\":" + curr_player + ",\"op\":[{\"type\":2,\"pos\": {\"x\":"+ actionRequest.pos.x +", \"y\":"+actionRequest.pos.y+"}}]}";
-                curr_player = 1 - curr_player;
-                Write(ct);
-                return;
-            }*/
+            if (!debugMode)
 #endif
-            List<ActionRequest> requests = new List<ActionRequest>();
-            requests.Add(actionRequest);
-#if UNITY_EDITOR
-            string content = Utilities.Serialize(requests);
-#else
-            string content = JsonConvert.SerializeObject(new JudgerData()
-            {
-                player = gameController.PlayerID,
-                op = new List<ActionRequest>() { actionRequest }
-            }) ;
-#endif
-                
+                curr_player = gameController.IsGuest ? 1 : 0; 
+            InvertOpCoord(actionRequests);
+            string content = Utilities.Serialize(actionRequests);
+
 #if UNITY_EDITOR
             curr_player = 1 - curr_player;
             Write(content);
@@ -117,39 +107,56 @@ namespace SocketConn
         protected abstract Task Write(string buffer);
 
         /// <summary>
-        /// Deserialize return data from remote Logic and semd it
+        /// Deserialize return data from remote Logic and send it
         /// to other components of the app.
         /// </summary>
         /// <param name="message">JSON string to be deserialized</param>
         protected virtual void HandleMsg(string message)
         {
-#if UNITY_EDITOR
-            if(!has_initialized)
+            // Warning: the way that backend sends props in replay is yet to be justified. The implementation 
+            // will just throw an exception when "history" is encountered.
+#if !UNITY_EDITOR
+            JudgerData info = Utilities.Deserialize<JudgerData>(message);
+            switch (info.request)
+            {
+                case "history":
+                    throw new System.NotImplementedException("Discuss with backend and judger and ask them how props are sent.");
+                    //recordHandler.LoadArray(info.content, true);
+                case "action":
+                    if(!has_initialized)
+                    {
+                        has_initialized = true;
+                        recordHandler.LoadProps(Utilities.Deserialize<List<Models.Prop>>(info.content));
+                    } else
+                    {
+                        RenderDatum renderDatum = Utilities.Deserialize<RenderDatum>(info.content);
+                        InvertRenderCoord(renderDatum);
+                        recordHandler.Load(renderDatum);
+                    }
+                    break;
+                case "watch":
+                    {
+                        RenderDatum renderDatum = Utilities.Deserialize<RenderDatum>(info.content);
+                        InvertRenderCoord(renderDatum);
+                        recordHandler.Load(renderDatum);
+                    }
+                    break;
+                default:
+                    throw new System.NotImplementedException(); // not possible
+            }
+#else
+            if (!has_initialized)
             {
                 var props = Utilities.Deserialize<List<Models.Prop>>(message);
-                /*int n = props.Count;
-                for(int ii = 0; ii < n; ii++)
-                {
-                    Debug.Log(string.Format("prop[{0}] = {1}, {2}, ({3},{4})",ii, props[ii].type, props[ii].time, props[ii].pos.x, props[ii].pos.y));
-                }*/
                 has_initialized = true;
                 recordHandler.LoadProps(props);
             } else
             {
                 RenderDatum rd = Utilities.Deserialize<RenderDatum>(message);
+                InvertRenderCoord(rd);
                 recordHandler.Load(rd);
             }
-#else
-            if (message.Contains("history"))
-            {
-                HistoryInfo info = Utilities.Deserialize<HistoryInfo>(message);
-                recordHandler.LoadArray(info.content);
-            }
-            else if (message.Contains("watch") || message.Contains("action"))
-            {
-                WatchInfo info = Utilities.Deserialize<WatchInfo>(message);
-                recordHandler.Load(info.content);
-            }
+            
 #endif
         }
 
@@ -159,6 +166,33 @@ namespace SocketConn
         /// </summary>
         protected abstract void Read();
 
+        private void InvertOpCoord(List<ActionRequest> actionRequests)
+        {
+            if (debugMode || gameController.IsGuest)
+                return;
+            foreach (ActionRequest request in actionRequests)
+            {
+                if(request.pos.x > 0 || request.pos.y > 0)
+                    request.pos.Invert();
+            }
+        }
+        private void InvertRenderCoord(RenderDatum entry)
+        {
+            if (debugMode || gameController.IsGuest)
+                return;
+            foreach (var ant in entry.ants)
+            {
+                ant.pos.Invert();
+            }
+            foreach (var barrack in entry.barracks)
+            {
+                barrack.pos.Invert();
+            }
+            foreach (var tower in entry.towers)
+            {
+                tower.pos.Invert();
+            }
+        }
     }
 }
 

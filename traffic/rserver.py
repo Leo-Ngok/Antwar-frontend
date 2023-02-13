@@ -1,3 +1,4 @@
+from __future__ import annotations
 import json
 import queue
 import asyncio
@@ -5,13 +6,14 @@ import threading
 import websockets
 import judger
 import websockets.server
+import judgerWrapper
 
 DEBUG_MODE = True
 
 IP = '0.0.0.0'
 PORT = 14285
 ROOM_ID = '1'
-SEAT = '0'
+SEAT = 0
 
 #pylint: disable = R0201
 #pylint: disable = R0801
@@ -43,16 +45,14 @@ class RServer():
 
     #server_thread = threading.Thread
 
-    def __init__(self, ip=IP, port=PORT, room_id=ROOM_ID, seat=SEAT, loop=None):
+    def __init__(self, ip=IP, port=PORT, seat=SEAT, loop=None):
         '''
         初始化函数
         '''
-        self.seat = 0
         self.judger = None
         self.std_thread = None
         self.ip = ip
         self.port = port
-        self.room_id = room_id
         self.seat = seat
         self.loop = loop
         self.end_tag = False
@@ -76,7 +76,7 @@ class RServer():
         # coro = self.player.close()
         # future = asyncio.ensure_future(coro, self.loop)
         # self.server.close()
-        assert self.loop is asyncio.AbstractEventLoop and self.loop is not None
+        assert self.loop is not None
         self.loop.call_soon_threadsafe(self.loop.stop)
         self.server_thread.join()
         if self.judger is not None:
@@ -113,7 +113,7 @@ class RServer():
             rserver_convert_byte(
                 json.dumps({
                     'type': 1, 
-                    'index': int(self.seat), 
+                    'index': self.seat, 
                     'success': 1
                 })))
 
@@ -171,7 +171,7 @@ class RServer():
         #logger.info('seat %s received msg:\n%s' % (self.seat, msg))
         try:
             assert self.judger is not None
-            self.judger.receive_message(msg, int(self.seat))
+            self.judger.receive_message(msg, self.seat)
         except:
             pass
             #logger.exception('in receiving message')
@@ -218,7 +218,7 @@ class RServer():
         '''
         self.judger = judger
 
-    def set_std(self, std_thread: judger.std_thread):
+    def set_std(self, std_thread: judgerWrapper.std_thread):
         '''
         设置标准输入输出线程
         '''

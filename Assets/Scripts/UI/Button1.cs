@@ -40,11 +40,12 @@ public class Button1 : MonoBehaviour
             backendHandler.Connect(path);
         }
         else
+#endif
         {
-            
+
             frontendController.HandleMessage("{\"message\": \"init_player_player\",\"token\": \"" + Helper.Utilities.Encode(guestMode.isOn ? "127.0.0.1:23001" : "127.0.0.1:23000") + "\"}");
         }
-#endif
+
     }
     public void Spectate()
     {
@@ -87,12 +88,12 @@ public class Button1 : MonoBehaviour
     }
     private void Start()
     {
-#if UNITY_EDITOR
+//#if UNITY_EDITOR
         openFileButton.SetActive(true);
         nextFrameButton.SetActive(true);
         playButton.SetActive(true);
         spectateButton.SetActive(true);
         saveRecordBtn.SetActive(true);
-#endif
+//#endif
     }
 }

@@ -1,7 +1,5 @@
-Type `python3 judger.py test_mode` to start judger.
+Type `python3 traffic.py` to start judger.
 
-Player:
-For host mode, 
-type `1 0 127.0.0.1 23000` .
-For guest mode, 
-type `1 1 127.0.0.1 23001` .
+Start two players, one in host mode and one in guest mode.
+
+Then type in the path of the backend executable to start.

@@ -56,6 +56,14 @@ namespace Helper
 
         public int x { get; set; }
         public int y { get; set; }
+
+        const int DimX = 30;
+        const int DimY = 30;
+        public void Invert()
+        {
+            x = DimX - x - (1 - y % 2);
+            y = DimY - y;
+        }
     }
 }
 

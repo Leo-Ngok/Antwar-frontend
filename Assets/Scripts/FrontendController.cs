@@ -143,7 +143,7 @@ namespace Frontend
         /// imported from javascript `FileReader' function. 
         /// </summary>
         /// <param name="json">The JSON string (in the form of an array)</param>
-        private void LoadFrames(List<RenderDatum> gameData)
+        private void LoadFrames(List<ReplayEntry> gameData)
         {
             // TODO: convert json to suitable format and call RecordHandler::LoadArray
             recordHandler.LoadArray(gameData);

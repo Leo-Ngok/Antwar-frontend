@@ -115,7 +115,7 @@ namespace SocketConn
 
                     string str = Encoding.UTF8.GetString(ms.ToArray());
                     Debug.Log("Message received"+str);
-                    // HandleMsg(str);  
+                    HandleMsg(str);  
                     if (result.MessageType == WebSocketMessageType.Close)
                     {
                         await ws.CloseAsync(WebSocketCloseStatus.NormalClosure,     string.Empty, CancellationToken.None);

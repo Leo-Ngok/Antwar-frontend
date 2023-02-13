@@ -34,6 +34,7 @@ public class GameController : MonoBehaviour
     List<Models.Prop> props;
     public int PlayerID { get; set; }
     public Toggle debugMode;
+    public Toggle guestMode;
     public Point TownHall0absPos = new Point(3, 15);
     public Point TownHall1absPos = new Point(27, 15);
 
@@ -42,6 +43,7 @@ public class GameController : MonoBehaviour
     const int DimX = 31; //40; //41;
     const int DimY = 31; //40; //41;
     const int Edges = 6;
+    private bool isGuest = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -215,14 +217,12 @@ public class GameController : MonoBehaviour
     /// </summary>
     private void sendAction(ActionRequest.RequestType requestType, Point point,int args,int id)
     {
-        setBackend();
         ActionRequest request = new ActionRequest();
         request.type = requestType;
         if(point != null) request.pos = point;
         request.args = args;
         request.id = id;
         actionRequests.Add(request);
-        remoteController.SendAction(request);
     }
 
     //Barrack UI
@@ -296,7 +296,8 @@ public class GameController : MonoBehaviour
     }
     public void EndRound()
     {
-        ActionRequest request = new ActionRequest();
+        setBackend();
+        remoteController.SendAction(actionRequests);
 
         //TODO:end of round;
         //TODO:request send to logic
@@ -334,9 +335,21 @@ public class GameController : MonoBehaviour
         if (datum.winner == -1)
             return false;
         Debug.LogWarning("Game over. Winner is " + (datum.winner == 0 ? "host" : "guest"));
-        List<string> end_cond = Utilities.Deserialize<List<string>>( datum.message ); // Rename to datum.message.
-        Debug.LogWarning("Host exit mode: " + end_cond[0]);
-        Debug.LogWarning("Guest exit mode: " + end_cond[1]);
+        //List<string> end_cond = Utilities.Deserialize<List<string>>( datum.message ); // Rename to datum.message.
+        //Debug.LogWarning("Host exit mode: " + end_cond[0]);
+        //Debug.LogWarning("Guest exit mode: " + end_cond[1]);
+        Debug.LogWarning("Exit mode: " + datum.message);
         return true;
+    }
+
+    public bool IsGuest { 
+        private set
+        {
+            isGuest = value;
+        }
+        get {
+            // return isGuest;
+            return guestMode.isOn;
+        } 
     }
 }

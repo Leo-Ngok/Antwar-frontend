@@ -67,7 +67,7 @@ namespace RecordIO
         /// <param name="playAll"> Refer to the overloaded function.</param>
         public void LoadArray(string jsonList, bool playAll = false)
         {
-            LoadArray(Utilities.Deserialize<List<RenderDatum>>(jsonList), playAll);
+            LoadArray(Utilities.Deserialize<List<ReplayEntry>>(jsonList), playAll);
         }
 
         /// <summary>
@@ -75,12 +75,12 @@ namespace RecordIO
         /// </summary>
         /// <param name="renderData"> The list of frames </param>
         /// <param name="playAll"> Play all frames if true, otherwise render the first frame.</param>
-        public void LoadArray(List<RenderDatum> renderData, bool playAll = false)
+        public void LoadArray(List<ReplayEntry> renderData, bool playAll = false)
         {
             data.Clear();
-            foreach (RenderDatum renderDatum in renderData)
+            foreach (var renderDatum in renderData)
             {
-                AddFrame(renderDatum);
+                AddFrame(renderDatum.round_state);
             }
             if(!playAll)
             {
