@@ -24,9 +24,24 @@ public class PheromonesController : MonoBehaviour
         
     }
 
-    void ChangeAlphaAtAbsPos(Point absPos, float alpha)
+    void ChangeOriginalTileAtAbsPos(Point absPos, float Ph, int player)
     {
-        tilemap.SetColor(Utilities.AbsCoordinateToTpos(absPos), new Color(0, 1, 0, alpha));
+        float alpha = Mathf.Clamp(Ph / maxPh, 0.1f, 1f);
+        if (player == 0)
+        {
+            tilemap.SetTileFlags(Utilities.AbsCoordinateToTpos(absPos), TileFlags.None);
+            tilemap.SetColor(Utilities.AbsCoordinateToTpos(absPos), new Color(0, 0, 1, alpha));
+        }
+        else
+        {
+            tilemap.SetTileFlags(Utilities.AbsCoordinateToTpos(absPos), TileFlags.None);
+            tilemap.SetColor(Utilities.AbsCoordinateToTpos(absPos), new Color(1, 0, 0, alpha));
+        }
+        //Vector3Int tpos = Utilities.AbsCoordinateToTpos(absPos);
+        //if (tpos.x == 0 && tpos.y == 0)
+        //{
+        //    Debug.Log("Colored center tile, color: " + tilemap.GetColor(tpos));
+        //}
     }
 
     void ChangeTileAtAbsPos(Point absPos, float Ph, int player)
@@ -103,5 +118,25 @@ public class PheromonesController : MonoBehaviour
                 ChangeTileAtAbsPos(absPos, Ph, player);
             }
         }
+    }
+    
+    public void RenderOriginalPheromones(int player)
+    {
+        for (int i = 0; i < TileController.MAX_SIZE; i++)
+        {
+            for (int j = 0; j < TileController.MAX_SIZE; j++)
+            {
+                Point absPos = new Point(i, j);
+                var tile = tilemap.GetTile(Utilities.AbsCoordinateToTpos(absPos));
+                if (!tile) continue;
+                float Ph = 0;
+                for (int e = 0; e < TileController.Edges; e++)
+                    Ph += TileController.Pheromones[player, i, j, e];
+                Ph /= TileController.Edges;
+                ChangeOriginalTileAtAbsPos(absPos, Ph, player);
+            }
+        }
+        //Debug.Log("Render origin finished, center color: " + tilemap.GetColor(new Vector3Int(0, 0, 0)));
+        //tilemap.RefreshAllTiles();
     }
 }

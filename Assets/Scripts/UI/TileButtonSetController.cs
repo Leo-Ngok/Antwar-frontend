@@ -67,7 +67,7 @@ public class TileButtonSetController : MonoBehaviour
             // If it's not null, to get the building type
             if (absPos != null)
             {
-                //Debug.Log("Click on (" + absPos.x.ToString() + ", " + absPos.y.ToString() + ")");
+                //Debug.Log("Click on absPos: (" + absPos.x.ToString() + ", " + absPos.y.ToString() + ")");
                 Vector3 worldPosition = tilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); //tilemap.GetCellCenterWorld(tpos);
 
 
@@ -193,9 +193,9 @@ public class TileButtonSetController : MonoBehaviour
                     }
                     directionSetTransform.position = pheromonesTilemap.GetCellCenterWorld(Utilities.AbsCoordinateToTpos(absPos)); // move directions set to the clicked position
                     // TODO: color the directions
-                    for (int e = 0; e < TileController.Edges; e++)
+                    for (int e = 0; e < Edges; e++)
                     {
-                        directionSpriteRenderers[e].color = new Color(directionSpriteRenderers[e].color.r, directionSpriteRenderers[e].color.g, directionSpriteRenderers[e].color.b, Min(TileController.Pheromones[gameController.PlayerID, absPos.x, absPos.y, e] / TileController.maxPh + 0.1f, 1));
+                        directionSpriteRenderers[e].color = new Color(directionSpriteRenderers[e].color.r, directionSpriteRenderers[e].color.g, directionSpriteRenderers[e].color.b, Mathf.Clamp(TileController.Pheromones[gameController.PlayerID, absPos.x, absPos.y, e] / TileController.maxPh, 0.1f, 1f));
                     }
                 }
             }

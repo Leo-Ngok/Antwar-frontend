@@ -30,7 +30,7 @@ public class UIController : MonoBehaviour
     bool isPHView1 = false;
     bool isPHView2 = false;
     public PheromonesController pheromonesController;
-    public SpriteRenderer[] directionSpriteRenderers;
+    //public SpriteRenderer[] directionSpriteRenderers;
 
     public string GetBriefByGrade(int grade)
     {
@@ -108,6 +108,9 @@ public class UIController : MonoBehaviour
 
     int GetCoins()
     {
+        //#if UNITY_EDITOR
+        //        return 50;
+        //#endif
         return gameController.coins;
     }
     
@@ -116,19 +119,23 @@ public class UIController : MonoBehaviour
     {
         Vector3Int tpos = Utilities.AbsCoordinateToTpos(point);
         int x = tpos.x;
-        if (x >= -7 && x <= 6)
+        int y = tpos.y;
+        if (y % 2 != 0 && x >= 7)
         {
-            return 0;
+            return GetPlayerID() == 0 ? 1 : -1;
         }
-        else if (x >= 7)
+        else if (y % 2 == 0 && x >= 8)
         {
-            if (GetPlayerID() == 0) return 1;
-            else return -1;
+            return GetPlayerID() == 0 ? 1 : -1;
         }
-        else
+        else if (x <= -8)
         {
             if (GetPlayerID() == 0) return -1;
             else return 1;
+        }
+        else
+        {
+            return 0;
         }
     }
 
@@ -371,10 +378,10 @@ public class UIController : MonoBehaviour
             // TODO: color tilemap and the directions set
             pheromonesController.RenderPheromones(0);
             // color directionSprites to blue
-            foreach (var directionSpriteRenderer in directionSpriteRenderers)
-            {
-                directionSpriteRenderer.color = new Color(0, 0, 1);
-            }
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(0, 0, 1);
+            //}
         }
         else if (isPHView1)
         {
@@ -389,10 +396,47 @@ public class UIController : MonoBehaviour
             isPHView2 = !isPHView2;
             // TODO: color it into PHView1
             pheromonesController.RenderPheromones(0);
-            foreach (var directionSpriteRenderer in directionSpriteRenderers)
-            {
-                directionSpriteRenderer.color = new Color(0, 0, 1);
-            }
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(0, 0, 1);
+            //}
+            directionSet.SetActive(false);
+        }
+        Silence();
+    }
+
+    public void ChangeOriginalPHView1()
+    {
+        if (!isPHView1 && !isPHView2)
+        {
+            isPHView1 = !isPHView1;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            // TODO: color tilemap and the directions set
+            pheromonesController.RenderOriginalPheromones(0);
+            // color directionSprites to blue
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(0, 0, 1);
+            //}
+        }
+        else if (isPHView1)
+        {
+            isPHView1 = !isPHView1;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            directionSet.SetActive(false);
+        }
+        else
+        {
+            isPHView1 = !isPHView1;
+            isPHView2 = !isPHView2;
+            // TODO: color it into PHView1
+            pheromonesController.RenderOriginalPheromones(0);
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(0, 0, 1);
+            //}
             directionSet.SetActive(false);
         }
         Silence();
@@ -407,10 +451,10 @@ public class UIController : MonoBehaviour
             phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
             // TODO: color tilemap and the direction set
             pheromonesController.RenderPheromones(1);
-            foreach (var directionSpriteRenderer in directionSpriteRenderers)
-            {
-                directionSpriteRenderer.color = new Color(1, 0, 0);
-            }
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(1, 0, 0);
+            //}
         }
         else if (isPHView2)
         {
@@ -425,15 +469,51 @@ public class UIController : MonoBehaviour
             isPHView2 = !isPHView2;
             // TODO: color it into PHView2
             pheromonesController.RenderPheromones(1);
-            foreach (var directionSpriteRenderer in directionSpriteRenderers)
-            {
-                directionSpriteRenderer.color = new Color(1, 0, 0);
-            }
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(1, 0, 0);
+            //}
             directionSet.SetActive(false);
         }
         Silence();
     }
 
+    public void ChangeOriginalPHView2()
+    {
+        if (!isPHView1 && !isPHView2)
+        {
+            isPHView2 = !isPHView2;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            // TODO: color tilemap and the direction set
+            pheromonesController.RenderOriginalPheromones(1);
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(1, 0, 0);
+            //}
+        }
+        else if (isPHView2)
+        {
+            isPHView2 = !isPHView2;
+            tilemapTransform.position = new Vector3(tilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - tilemapTransform.position.y, tilemapTransform.position.z);
+            phTilemapTransform.position = new Vector3(phTilemapTransform.position.x, 200 * tilemapTransform.lossyScale.x - phTilemapTransform.position.y, phTilemapTransform.position.z);
+            directionSet.SetActive(false);
+        }
+        else
+        {
+            isPHView1 = !isPHView1;
+            isPHView2 = !isPHView2;
+            // TODO: color it into PHView2
+            pheromonesController.RenderOriginalPheromones(1);
+            //foreach (var directionSpriteRenderer in directionSpriteRenderers)
+            //{
+            //    directionSpriteRenderer.color = new Color(1, 0, 0);
+            //}
+            directionSet.SetActive(false);
+        }
+        Silence();
+    }
+        
 #if UNITY_EDITOR
     [MenuItem("Assets/Create/2D/Tile")]
     public static void CreateTile()
