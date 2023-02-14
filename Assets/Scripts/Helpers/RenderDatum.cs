@@ -17,16 +17,20 @@ namespace Helper
         public List<Bullet> attacks { get; set; }
         public List<int> camps { get; set; } // rename the field to camps
         public List<int> coins { get; set; }
-        [System.Obsolete]
+        [Obsolete]
         public int Coins { get; set; }
-        //public List<List<List<List<double>>>> pheromone { get; set; }
-        //public List<dynamic> pheromone { get; set; }
+
         public List<List<List<List<dynamic>>>> pheromone { get; set; }
         /// <summary>
         /// Time in milliseconds elapsed since
         /// Jan-1, 1970
         /// </summary>
         public int TimeStamp { get; set; }
+
+        public int winner { get; set; }
+        public string message { get; set; }
+        [Obsolete]
+        public string messgae { get; set; }
         // TODO: define more fields for practical usages.
         public RenderDatum()
         {
@@ -35,7 +39,6 @@ namespace Helper
             towers = new List<Building>();
             attacks = new List<Bullet>();
             pheromone = new List<List<List<List<dynamic>>>>();
-            //pheromone = new List<List<List<List<double>>>>();
         }
     }
     /// <summary>
@@ -53,6 +56,14 @@ namespace Helper
 
         public int x { get; set; }
         public int y { get; set; }
+
+        const int DimX = 30;
+        const int DimY = 30;
+        public void Invert()
+        {
+            x = DimX - x - (1 - y % 2);
+            y = DimY - y;
+        }
     }
 }
 

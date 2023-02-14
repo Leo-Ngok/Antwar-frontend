@@ -39,7 +39,7 @@ public class Scaling : MonoBehaviour
         {
             if (isMouseDown)
             {
-                print("drag");
+                // print("drag");
                 if (lastMousePosition != Vector3.zero)
                 {
                     Vector3 offset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - lastMousePosition;

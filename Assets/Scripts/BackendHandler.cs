@@ -23,7 +23,8 @@ namespace SocketConn
             stdout = proc.StandardOutput;
             stderr = proc.StandardError;
             thread.Start();
-            Write("");
+            System.Threading.Thread errThread = new System.Threading.Thread(ReadErr);
+            errThread.Start();
             return default;
         }
 
@@ -41,7 +42,7 @@ namespace SocketConn
                 {
                     UnityEngine.Debug.Log("STDOUT:" + res);
                     HandleMsg(res);
-                    stdin.WriteLine();
+                    // stdin.WriteLine();
                 }
             }
 
@@ -75,6 +76,19 @@ namespace SocketConn
         {
             if(proc.StartInfo.FileName != string.Empty)
                 proc.Kill();
+        }
+        private void ReadErr()
+        {
+            while (!proc.HasExited)
+            {
+                string res = stderr.ReadLine();
+                if (res != null && res.Contains("{"))
+                {
+                    Debug.Log("STDERR:" + res);
+                    HandleMsg(res);
+                    stdin.WriteLine();
+                }
+            }
         }
     }
 

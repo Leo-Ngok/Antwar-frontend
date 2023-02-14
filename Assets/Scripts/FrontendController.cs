@@ -81,7 +81,6 @@ namespace Frontend
                 DumpErrorMessage(ex.Message);
                 return;
             }
-            var _message = msg.message;
 
             // TODO: implement a switch case statement for msgtype
             // But DO NOT implement the actual procedures, but instead:
@@ -144,7 +143,7 @@ namespace Frontend
         /// imported from javascript `FileReader' function. 
         /// </summary>
         /// <param name="json">The JSON string (in the form of an array)</param>
-        private void LoadFrames(List<RenderDatum> gameData)
+        private void LoadFrames(List<ReplayEntry> gameData)
         {
             // TODO: convert json to suitable format and call RecordHandler::LoadArray
             recordHandler.LoadArray(gameData);

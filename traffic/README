@@ -1,0 +1,5 @@
+Type `python3 traffic.py` to start judger.
+
+Start two players, one in host mode and one in guest mode.
+
+Then type in the path of the backend executable to start.
