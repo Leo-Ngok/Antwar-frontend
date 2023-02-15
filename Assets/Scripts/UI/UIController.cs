@@ -22,7 +22,7 @@ public class UIController : MonoBehaviour
     public GameObject UpdateConfirmInfo;
     public GameObject TownHallInfo;
     public GameController gameController;
-    public Text SetupTower, SetupBarrack, BasicTowerUpOrDown, BarrackDemolish, OneLevelTowerCharacs, TwoLevelTowerCharacs, From, To, TownHallDescription, TownHallHP;
+    public Text BasicTowerCost,BasicBarrackCost,SetupTower, SetupBarrack, BasicTowerUpOrDown, BarrackDemolish, OneLevelTowerCharacs, TwoLevelTowerCharacs, From, To, TownHallDescription, TownHallHP;
     public Button BuildBarrackButton, BuildTowerButton, UpgradeTowerButton1, UpgradeTowerButton2, UpgradeTowerButton3, DemolishBarrackButton, DemolishTowerButton, FinishTowerButton0, FinishTowerButton1, OneLevelDowngradeTowerButton, TwoLevelDowngradeTowerButton, ConfirmButton, BackButton, ExitButton;
     public Tilemap tilemap, phTilemap;
     Transform tilemapTransform, phTilemapTransform;
@@ -159,8 +159,10 @@ public class UIController : MonoBehaviour
         EmptyInfo.SetActive(true);
         //TowerController tc; 
         int cost1 = gameController.SetupTowerCost(); int cost2 = gameController.SetupBarrackCost();
-        SetupTower.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔：" + cost1;
-        SetupBarrack.text = "建兵营：" + cost2;
+        BasicTowerCost.text = "COST:" + cost1;
+        BasicBarrackCost.text = "COST:" + cost2;
+        SetupTower.text = "在 (" + point.x.ToString() + "," + point.y.ToString() + ") 建塔\n花费：" + cost1;
+        SetupBarrack.text = "建兵营：\n花费：" + cost2;
         BuildTowerButton.onClick.AddListener(() => { SetEmptyConfirmInfo(0,point,cost1); });
         BuildBarrackButton.onClick.AddListener(() => { SetEmptyConfirmInfo(1,point,cost2); });
         //BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
