@@ -54,11 +54,15 @@ public class GameController : MonoBehaviour
         defenseTowers = new List<GameObject>();
         actionRequests = new List<ActionRequest>();
     }
-    
+    private bool init_complete = false;
     // Update is called once per frame
     void Update()
     {
-        
+        if(!init_complete)
+        {
+            frontendController.DumpInitComplete();
+            init_complete = true;
+        }   
     }
 
     /// <summary>
@@ -88,6 +92,25 @@ public class GameController : MonoBehaviour
                 given.Add(obj);
             }
         }
+    }
+
+    public void ClearScene()
+    {
+        foreach(var ant in ants)
+        {
+            Destroy(ant);
+        }
+        ants.Clear();
+        foreach (var barrack in barracks)
+        {
+            Destroy(barrack);
+        }
+        barracks.Clear();
+        foreach (var tower in defenseTowers)
+        {
+            Destroy(tower);
+        }
+        defenseTowers.Clear();
     }
 
     /// <summary>

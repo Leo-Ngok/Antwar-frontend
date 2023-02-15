@@ -32,6 +32,7 @@ namespace Helper
         public string payload { get; set; }
         public string token { get; set; }
         public List<ReplayEntry> replay_data { get; set; }
+        public int index { get; set; }
     }
     public class FrontendReplyData
     {
@@ -41,7 +42,8 @@ namespace Helper
             initialize_result,
             resized,
             game_record,
-            error_marker
+            error_marker,
+            loaded
         }
         [JsonConverter(typeof(StringEnumConverter))]
         public MsgType message { get; set; }

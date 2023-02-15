@@ -14,7 +14,8 @@ namespace RecordIO
         public int FrameRate { get { return 30; } }
 
         private List<RenderDatum> data;
-        private int CurrFrame { get; set; }
+        private int curr_frame = -1;
+        public int CurrFrame { get { print(curr_frame); return curr_frame; } set { print(value);  curr_frame = value; } }
         private GameController gameController;
         private FrontendController frontendController;
         private Thread playFrames;
@@ -56,8 +57,7 @@ namespace RecordIO
         {
             paused = false;
             playFrames.Abort();
-            RenderFrameAt(0);
-            CurrFrame = 0;
+            CurrFrame = -1;
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace RecordIO
             }
             if(!playAll)
             {
-                RenderFrameAt(0);
+                //RenderFrameAt(0);
             } else
             {
                 RenderFrames(0, data.Count);
@@ -244,8 +244,9 @@ namespace RecordIO
         /// <returns>true if valid.</returns>
         private bool AssertValidIndex(int index)
         {
-            if (!(0 <= index && index < data.Count))
+            if (!(-1 <= index && index < data.Count))
             {
+                print(index);
                 Debug.LogError("Please check if frame number is valid");
                 return false;
             }
@@ -271,7 +272,13 @@ namespace RecordIO
             if(framePending)
             {
                 framePending = false;
-                gameController.LoadFrame(data[CurrFrame]);
+                if(CurrFrame == -1)
+                {
+                    gameController.ClearScene();
+                } else
+                {
+                    gameController.LoadFrame(data[CurrFrame]);
+                }
                 frontendController.DumpCurrFrame(CurrFrame);
             }
             if(propsPending)

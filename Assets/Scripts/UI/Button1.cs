@@ -25,8 +25,8 @@ public class Button1 : MonoBehaviour
         get => currFrame; 
         set { 
             currFrame = value;
-            if (currFrame >= totalFrames - 1)
-                nextFrameButton.SetActive(false);
+            //if (currFrame >= totalFrames - 1)
+            //    nextFrameButton.SetActive(false);
         } }
     public void Play()
     {

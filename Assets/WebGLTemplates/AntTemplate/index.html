@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | {{{ PRODUCT_NAME }}}</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="shortcut icon" href="https://player.dev.saiblo.net/2023TEST/TemplateData/favicon.ico">
+    <link rel="stylesheet" href="https://player.dev.saiblo.net/2023TEST/TemplateData/style.css">
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -26,7 +26,7 @@
       </div>
     </div>
     <script>
-      var buildUrl = "Build";
+      var buildUrl = "https://player.dev.saiblo.net/2023TEST/Build";
       var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
       var config = {
         dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
@@ -50,14 +50,14 @@
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");
       var mobileWarning = document.querySelector("#unity-mobile-warning");
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      /*if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         container.className = "unity-mobile";
         config.devicePixelRatio = 1;
         mobileWarning.style.display = "block";
         setTimeout(() => {
           mobileWarning.style.display = "none";
         }, 5000);
-      } else {
+      } else */{
         canvas.style.width = "{{{ WIDTH }}}px";
         canvas.style.height = "{{{ HEIGHT }}}px";
       }
@@ -68,40 +68,43 @@
 
       var script = document.createElement("script");
       var w_src = null
+      var src_msg = null
+      var unity_instance = null
+      window.addEventListener('message', (e) => {
+        w_src = e.source
+        const payload = e.data
+        const send_to_player = payload => {
+          src_msg = payload
+          if(unity_instance !== null)
+            unity_instance.SendMessage('Scripts', 'HandleMessage', JSON.stringify(src_msg))
+        }
+        if(payload.message === 'init_replay_player') {
+          // setting up the reader
+          const reader = new FileReader();
+
+          // here we tell the reader what to do when it's done reading...
+          reader.onload = readerEvent => {
+            payload.payload = readerEvent.target.result; // this is the content!
+            payload.replay_data = []
+            send_to_player(payload)
+          }
+
+          // Read the blob contents
+          reader.readAsText(payload.replay_data,'UTF-8');
+        } else {
+          send_to_player(payload)
+        }        
+      }, false);
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
         }).then((unityInstance) => {
+          unity_instance = unityInstance
           loadingBar.style.display = "none";
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
           };
-          window.addEventListener('message', (e) => {
-            w_src = e.source
-            const payload = e.data
-            const send_to_player = payload => {
-              unityInstance.SendMessage('Scripts', 'HandleMessage', JSON.stringify(payload))
-            }
-            if(payload.message === 'init_replay_player') {
-              // setting up the reader
-              const reader = new FileReader();
-
-              // here we tell the reader what to do when it's done reading...
-              reader.onload = readerEvent => {
-                payload.payload = readerEvent.target.result; // this is the content!
-                payload.replay_data = []
-                send_to_player(payload)
-              }
-
-              // Read the blob contents
-              reader.readAsText(payload.replay_data,'UTF-8');
-            } else {
-              send_to_player(payload)
-            }
-            //payload.replay_data = null
-            
-          }, false);
         }).catch((message) => {
           alert(message);
         });
@@ -115,7 +118,7 @@
             break;
           case 'init_successfully':
           case 'resized':
-            w_src.postMessage(packet)
+            w_src.postMessage(packet, '*')
             break;
           case 'initialize_result':
             if(packet.init_result === false) {
@@ -134,6 +137,17 @@
               document.body.removeChild(a);
             }
             break;
+            case 'loaded':
+            {
+              w_src.postMessage({
+                message: 'resized',
+                height: 800
+              }, '*')
+              w_src.document.querySelector('#content').style.width = "1400px"
+              if(src_msg !== null) {
+                unity_instance.SendMessage('Scripts', 'HandleMessage', JSON.stringify(src_msg))
+              }
+            }break;
           default:
             break;
         }

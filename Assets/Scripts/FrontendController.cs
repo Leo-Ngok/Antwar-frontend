@@ -17,20 +17,14 @@ namespace Frontend
     // https://www.patrykgalach.com/2020/05/04/communication-between-unity-webgl-and-page/
     // https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html
 
-    public class BottonController : MonoBehaviour
-    {
-
-    }
-
-   
-
+    
     public class FrontendController : MonoBehaviour
     {
         RemoteController remoteController;
         RecordHandler recordHandler;
         GameController gameController;
         public Text frameHint;
-        public int currFrame { get; set; }
+        // public int currFrame { get; set; }
         //public InputField pathHint;
         public int FrameCount { get; set; }
         public Toggle debugMode;
@@ -98,7 +92,7 @@ namespace Frontend
                     EstablishConnection(msg.token, msg.message);
                     break;
                 case MsgType.load_frame:
-                    //recordHandler.RenderFrameAt(int.Parse(_payload));
+                    recordHandler.RenderFrameAt(msg.index - 1);
                     break;
                 case MsgType.load_next_frame:
                     PlayNext();
@@ -240,7 +234,7 @@ namespace Frontend
                 number_of_frames = count
             };
             Send(replyData);
-            DumpCurrFrame(0);
+            DumpCurrFrame(recordHandler.CurrFrame);
         }
 
         public void DumpCurrFrame(int rank)
@@ -274,6 +268,13 @@ namespace Frontend
             Send(new FrontendReplyData() { 
                 message = FrontendReplyData.MsgType.error_marker,
                 err_msg = message
+            });
+        }
+        public void DumpInitComplete()
+        {
+            Send(new FrontendReplyData()
+            {
+                message = FrontendReplyData.MsgType.loaded,
             });
         }
         /// <summary>
