@@ -42,6 +42,12 @@ namespace Models
                     Deploy();
                     break;
             }
+
+            SpriteRenderer sp = this.gameObject.GetComponent<SpriteRenderer>();
+            if (this.tower.player == 1)
+                sp.color = Color.red;
+            else
+                sp.color = Color.blue;
         }
 
         public override void Set(Base tower)

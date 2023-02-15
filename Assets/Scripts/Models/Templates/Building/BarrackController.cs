@@ -49,6 +49,12 @@ namespace Models
                     Deploy();
                     break;
             }
+
+            SpriteRenderer sp = this.gameObject.GetComponent<SpriteRenderer>();
+            if (this.barrack.player == 1)
+                sp.color = new Color(200,0,0);
+            else
+                sp.color = new Color(0, 0, 200);
         }
 
         public override void Set(Base barrack)
