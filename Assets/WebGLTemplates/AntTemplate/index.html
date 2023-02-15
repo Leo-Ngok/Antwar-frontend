@@ -24,13 +24,6 @@
         <div id="unity-fullscreen-button"></div>
         <div id="unity-build-title">{{{ PRODUCT_NAME }}}</div>
       </div>
-      <div id="GamePlay buttons">
-        <button id="play-button">Play</button>
-        <button id="replay-button">Replay</button>
-        <button id="spectate-button">Spectate</button>
-        <button id="save-button">Save</button>
-        <button id="next-frame-button"> >> </button>
-      </div>
     </div>
     <script>
       var buildUrl = "Build";
@@ -57,13 +50,6 @@
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");
       var mobileWarning = document.querySelector("#unity-mobile-warning");
-      // add button controls here
-      var replayBtn = document.querySelector('#replay-button');
-      var nextFrameBtn = document.querySelector('#next-frame-button');
-      var saveBtn = document.querySelector('#save-button');
-
-      var playBtn = document.querySelector('#play-button');
-      var spectateBtn = document.querySelector('#spectate-button');
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         container.className = "unity-mobile";
         config.devicePixelRatio = 1;
@@ -81,6 +67,7 @@
       loadingBar.style.display = "block";
 
       var script = document.createElement("script");
+      var w_src = null
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
@@ -90,61 +77,31 @@
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
           };
-          replayBtn.onclick = () => {
-            var input = document.createElement('input');
-            input.type = 'file';
-
-            input.onchange = e => { 
-
-              // getting a hold of the file reference
-              var file = e.target.files[0]; 
-
+          window.addEventListener('message', (e) => {
+            w_src = e.source
+            const payload = e.data
+            const send_to_player = payload => {
+              unityInstance.SendMessage('Scripts', 'HandleMessage', JSON.stringify(payload))
+            }
+            if(payload.message === 'init_replay_player') {
               // setting up the reader
-              var reader = new FileReader();
-              reader.readAsText(file,'UTF-8');
+              const reader = new FileReader();
 
               // here we tell the reader what to do when it's done reading...
               reader.onload = readerEvent => {
-                  var content = readerEvent.target.result; // this is the content!
-                  unityInstance.SendMessage('Scripts', 'HandleMessage', content);
-                  //console.log( content );
+                payload.payload = readerEvent.target.result; // this is the content!
+                payload.replay_data = []
+                send_to_player(payload)
               }
 
+              // Read the blob contents
+              reader.readAsText(payload.replay_data,'UTF-8');
+            } else {
+              send_to_player(payload)
             }
-
-            input.click();
-          }
-
-          nextFrameBtn.onclick = () => {
-            payload = JSON.stringify({
-              message: 'load_next_frame'
-            });
-            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
-          };
-
-          saveBtn.onclick = () => {
-            payload = JSON.stringify({
-              message: 'save_result'
-            });
-            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
-          };
-
-          playBtn.onclick = () => {
-            payload = JSON.stringify({
-              message: 'init_player_player',
-              token : 'MTI3LjAuMC4xOjg3NjU='
-            });
-            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
-          };
-
-          spectateBtn.onclick = () => {
-            payload = JSON.stringify({
-              message: 'init_spectator_player',
-              // TODO: modify token here.
-              token : 'MTI3LjAuMC4xOjg3NjU='
-            });
-            unityInstance.SendMessage('Scripts', 'HandleMessage', payload);
-          };
+            //payload.replay_data = null
+            
+          }, false);
         }).catch((message) => {
           alert(message);
         });
@@ -158,16 +115,10 @@
             break;
           case 'init_successfully':
           case 'resized':
+            w_src.postMessage(packet)
             break;
           case 'initialize_result':
-            if(packet.init_result === true) {
-              playBtn.style.visibility = 'hidden';
-              replayBtn.style.visibility = 'hidden';
-              spectateBtn.style.visibility = 'hidden';
-              if(!(packet.game_status === 'Replay')) {
-                nextFrameBtn.style.visibility = 'hidden';
-              }
-            } else {
+            if(packet.init_result === false) {
               window.alert("Initialization failed");
             }
             break;

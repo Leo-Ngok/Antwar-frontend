@@ -91,7 +91,8 @@ namespace Frontend
                     EstablishConnection(msg.token, msg.message);
                     break;
                 case MsgType.init_replay_player:
-                    LoadFrames(msg.replay_data);
+                    //LoadFrames(msg.replay_data);
+                    LoadFrames(msg.payload);
                     break;
                 case MsgType.init_spectator_player:
                     EstablishConnection(msg.token, msg.message);
@@ -137,6 +138,11 @@ namespace Frontend
                 default:
                     break;
             }
+        }
+        private void LoadFrames(string gameData)
+        {
+            List<ReplayEntry> replayEntries = Utilities.Deserialize<List<ReplayEntry>>(gameData);
+            LoadFrames(replayEntries);
         }
         /// <summary>
         /// Handle game record in the form of an array of json string that

@@ -20,7 +20,7 @@ namespace Helper
         [Obsolete]
         public int Coins { get; set; }
 
-        public List<List<List<List<dynamic>>>> pheromone { get; set; }
+        public List<List<List<List<double>>>> pheromone { get; set; }
         /// <summary>
         /// Time in milliseconds elapsed since
         /// Jan-1, 1970
@@ -38,7 +38,7 @@ namespace Helper
             barracks = new List<Building>();
             towers = new List<Building>();
             attacks = new List<Bullet>();
-            pheromone = new List<List<List<List<dynamic>>>>();
+            pheromone = new List<List<List<List<double>>>>();
         }
     }
     /// <summary>

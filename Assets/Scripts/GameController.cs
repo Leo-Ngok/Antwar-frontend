@@ -319,7 +319,7 @@ public class GameController : MonoBehaviour
         return coins;
     }
 
-    private void UpdatePheromones(List<List<List<List<dynamic>>>> pheromones)
+    private void UpdatePheromones(List<List<List<List<double>>>> pheromones)
     {
         for(int ii = 0; ii < DimX; ++ii)
             for(int jj = 0; jj < DimY; ++jj)
