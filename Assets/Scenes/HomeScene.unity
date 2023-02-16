@@ -344,7 +344,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -598,7 +598,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 1
@@ -1105,7 +1105,7 @@ PrefabInstance:
     - target: {fileID: 7715195235280218301, guid: 9832019a48bb8114480c589102c6c579, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 7715195235280218301, guid: 9832019a48bb8114480c589102c6c579, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -1388,7 +1388,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -1531,7 +1531,7 @@ PrefabInstance:
     - target: {fileID: 7822354165233520329, guid: 32375712f6a94d44cbda693575facc7e, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 7822354165233520329, guid: 32375712f6a94d44cbda693575facc7e, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 0
@@ -1628,7 +1628,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 0
@@ -1871,7 +1871,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -2210,7 +2210,7 @@ PrefabInstance:
     - target: {fileID: 5707607718603109290, guid: d33d4d961c0af394593b4d70734df6ef, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 5707607718603109290, guid: d33d4d961c0af394593b4d70734df6ef, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 0
@@ -13864,7 +13864,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 1
@@ -14341,7 +14341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14778,7 +14778,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -14857,6 +14857,18 @@ PrefabInstance:
     - target: {fileID: 2665417230116920915, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
       propertyPath: m_Text
       value: "<color=white>\u5EFA\u8425</color>"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2665417230116920915, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2665417230116920915, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2665417230116920915, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2665417230116920915, guid: 375194d742bfbab478dfeed006c2c608, type: 3}
       propertyPath: m_FontData.m_Font
@@ -15752,6 +15764,8 @@ MonoBehaviour:
   UpdateConfirmInfo: {fileID: 1432682002}
   TownHallInfo: {fileID: 892359516}
   gameController: {fileID: 970941106}
+  BasicTowerCost: {fileID: 1356781475}
+  BasicBarrackCost: {fileID: 566525333}
   SetupTower: {fileID: 1189680185}
   SetupBarrack: {fileID: 187050558}
   BasicTowerUpOrDown: {fileID: 1374686788}
@@ -15906,7 +15920,7 @@ PrefabInstance:
     - target: {fileID: 1950753723198010621, guid: 384aff5fb158f5d45911d78477208eac, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 1950753723198010621, guid: 384aff5fb158f5d45911d78477208eac, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -16159,7 +16173,7 @@ PrefabInstance:
     - target: {fileID: 1950753723198010621, guid: 384aff5fb158f5d45911d78477208eac, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 1950753723198010621, guid: 384aff5fb158f5d45911d78477208eac, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -16733,7 +16747,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -16970,7 +16984,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -17337,7 +17351,7 @@ PrefabInstance:
     - target: {fileID: 3872583010153952046, guid: f750990ebcb228c4996dfdbf260cf51c, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 3872583010153952046, guid: f750990ebcb228c4996dfdbf260cf51c, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -17509,7 +17523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 0.99215686, g: 0.99215686, b: 0.99215686, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -17844,7 +17858,7 @@ PrefabInstance:
     - target: {fileID: 143367179463707906, guid: fe4aa6ea5cfdd4b449f142f397045ac8, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 143367179463707906, guid: fe4aa6ea5cfdd4b449f142f397045ac8, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -18149,7 +18163,7 @@ PrefabInstance:
     - target: {fileID: 315581300967724282, guid: c6304480940c0394d8eefb2773c67ab5, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 315581300967724282, guid: c6304480940c0394d8eefb2773c67ab5, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -18465,7 +18479,7 @@ PrefabInstance:
     - target: {fileID: 9087689894890376102, guid: cd15480c33985fe4890c47400eed991b, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 9087689894890376102, guid: cd15480c33985fe4890c47400eed991b, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -18672,7 +18686,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -26294,7 +26308,7 @@ PrefabInstance:
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -26354,7 +26368,7 @@ PrefabInstance:
     - target: {fileID: 6969625824695915871, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625824695915871, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -26544,7 +26558,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 1
@@ -26699,7 +26713,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -34795,7 +34809,7 @@ PrefabInstance:
     - target: {fileID: 8766981059343110697, guid: 973581161af69d2429dda4f05178856e, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 8766981059343110697, guid: 973581161af69d2429dda4f05178856e, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -35053,7 +35067,7 @@ PrefabInstance:
     - target: {fileID: 5172262290482400107, guid: a5f3d2b2815e6c34195220539bbd715f, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 5172262290482400107, guid: a5f3d2b2815e6c34195220539bbd715f, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 40
@@ -35182,7 +35196,7 @@ PrefabInstance:
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_MinSize
       value: 4
@@ -35226,7 +35240,7 @@ PrefabInstance:
     - target: {fileID: 6969625824695915871, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625825479518968, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -35396,7 +35410,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+    m_Font: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 1
@@ -35553,7 +35567,7 @@ PrefabInstance:
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625824573599557, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1
@@ -35601,7 +35615,7 @@ PrefabInstance:
     - target: {fileID: 6969625824695915871, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_Font
       value: 
-      objectReference: {fileID: 12800000, guid: 11524516bb0f95d4ba72a86cdd3756e0, type: 3}
+      objectReference: {fileID: 12800000, guid: 266c876b559ab6d4992391051c836e53, type: 3}
     - target: {fileID: 6969625824695915871, guid: 58a1a5acf3a5b504c9d097827a67076a, type: 3}
       propertyPath: m_FontData.m_BestFit
       value: 1

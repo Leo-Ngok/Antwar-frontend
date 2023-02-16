@@ -167,8 +167,8 @@ public class UIController : MonoBehaviour
         BuildBarrackButton.onClick.AddListener(() => { SetEmptyConfirmInfo(1,point,cost2); });
         //BuildTowerButton.onClick.AddListener(() => { BuildTower(point); });
         //BuildBarrackButton.onClick.AddListener(() => { BuildBarrack(point); });
-        //if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
-        //if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
+        if (cost1 > GetCoins() || GetRegionType(point) == -1) BuildTowerButton.interactable = false;
+        if (cost2 > GetCoins() || GetRegionType(point) != 1) BuildBarrackButton.interactable = false;
     }
     public void SetEmptyConfirmInfo(int val,Point point,int cost)
     {
