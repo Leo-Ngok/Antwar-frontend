@@ -13,6 +13,8 @@ public class Scaling : MonoBehaviour
     private Vector3 lastMousePosition = Vector3.zero;
     void Update()
     {
+        return;
+        /*
         if (Input.GetAxis("Mouse ScrollWheel") != 0)
         {
             //print(map.transform.localScale);
@@ -50,5 +52,6 @@ public class Scaling : MonoBehaviour
                 lastMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             }
         }
+        */
     }
 }

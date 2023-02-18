@@ -78,7 +78,7 @@ public class TileButtonSetController : MonoBehaviour
                 var color = tilemap.GetColor(tpos);
                 tilemap.SetTileFlags(tpos, TileFlags.None);
                 tilemap.SetColor(tpos, Color.red);
-                Coroutine c = StartCoroutine(ResetTileColor(tilemap, tpos, color));
+                Coroutine c = StartCoroutine(ResetTileColor(tilemap, tpos, Color.white));
 
                 point = absPos;
                 baseController = GetBuildingTypeByTpos(absPos);
