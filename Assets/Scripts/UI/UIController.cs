@@ -22,7 +22,8 @@ public class UIController : MonoBehaviour
     public GameObject UpdateConfirmInfo;
     public GameObject TownHallInfo;
     public GameController gameController;
-    public Text BasicTowerCost,BasicBarrackCost,SetupTower, SetupBarrack, BasicTowerUpOrDown, BarrackDemolish, OneLevelTowerCharacs, TwoLevelTowerCharacs, From, To, TownHallDescription, TownHallHP;
+    public Text BasicTowerCost,BasicBarrackCost,SetupTower, SetupBarrack, BasicTowerUpOrDown, BarrackDemolish, 
+            OneLevelTowerCharacs, TwoLevelTowerCharacs, From, To, TownHallDescription, TownHallHP,Coins;
     public Button BuildBarrackButton, BuildTowerButton, UpgradeTowerButton1, UpgradeTowerButton2, UpgradeTowerButton3, DemolishBarrackButton, DemolishTowerButton, FinishTowerButton0, FinishTowerButton1, OneLevelDowngradeTowerButton, TwoLevelDowngradeTowerButton, ConfirmButton, BackButton, ExitButton;
     public Tilemap tilemap, phTilemap;
     Transform tilemapTransform, phTilemapTransform;
@@ -99,7 +100,10 @@ public class UIController : MonoBehaviour
         UpgradeTowerButton3.interactable = true;
         FinishTowerButton0.interactable = true;
         FinishTowerButton1.interactable = true;
-    }
+
+        //update Coin
+        Coins.text = GetCoins().ToString();
+    }   
 
     int GetPlayerID()
     {
