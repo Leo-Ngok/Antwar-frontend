@@ -115,7 +115,6 @@ public class UIController : MonoBehaviour
         //#if UNITY_EDITOR
         //        return 50;
         //#endif
-        return 1000;
         return gameController.coins;
     }
     
