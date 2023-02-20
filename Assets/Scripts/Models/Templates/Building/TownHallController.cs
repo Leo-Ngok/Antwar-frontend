@@ -9,13 +9,16 @@ namespace Models
     public class TownHallController : BaseController
     {
         private Building townHall;
-        public Slider hpslider;
+        //public Slider hpslider;
+        public Image hpBar;
+        public Text hpText;
         public int test;
         public int HP { get { return townHall.hp; } private set { townHall.hp = HP; } }
         public void Start()
         {
             // townHall = new Building();
-            hpslider.value = 1.0f;
+            hpBar.fillAmount = 1.0f;
+            hpText.text = "100/100";
         }
         // <summary>
         /// Mimic the town hall being hurt by an ant.
@@ -24,7 +27,8 @@ namespace Models
         public void Hurt(int hp)
         {
             townHall.hp = hp;
-            hpslider.value = (float)townHall.hp / 100;
+            hpBar.fillAmount = (float)townHall.hp / 100;
+            hpText.text = townHall.hp + "/100";
             if (townHall.hp <= 0)
             {
                 Demolish();
