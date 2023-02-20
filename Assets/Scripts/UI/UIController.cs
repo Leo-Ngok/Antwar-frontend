@@ -126,16 +126,16 @@ public class UIController : MonoBehaviour
         int y = tpos.y;
         if (y % 2 != 0 && x >= 7)
         {
-            return GetPlayerID() == 0 ? 1 : -1;
+            return GetPlayerID() == 0 ? -1 : 1;
         }
         else if (y % 2 == 0 && x >= 8)
         {
-            return GetPlayerID() == 0 ? 1 : -1;
+            return GetPlayerID() == 0 ? -1 : 1;
         }
         else if (x <= -8)
         {
-            if (GetPlayerID() == 0) return -1;
-            else return 1;
+            if (GetPlayerID() == 0) return 1;
+            else return -1;
         }
         else
         {
