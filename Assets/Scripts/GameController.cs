@@ -73,10 +73,17 @@ public class GameController : MonoBehaviour
     /// <param name="objTemplate">Prefab to be made</param>
     private void LoadObject(List<GameObject> given, IEnumerable<Models.Base> dataset, GameObject objTemplate)
     {
-        foreach(var dataObject in dataset)
+        //Temporary:Delete All object before update. TODO:update
+        foreach (var dataObject in given)
+        {
+            Destroy(dataObject);
+        }
+        given.Clear();
+        //Update Object
+        foreach (var dataObject in dataset)
         {
             BaseController controller;
-            if(dataObject.id< given.Count)
+            /* if(dataObject.id < given.Count)
             {
                 if (given[dataObject.id] != null)
                 {
@@ -85,13 +92,15 @@ public class GameController : MonoBehaviour
                 }
             } 
             else
-            {
+            {*/
                 GameObject obj = Instantiate(objTemplate);
                 controller = obj.GetComponent<BaseController>();
                 controller.Setup(dataObject, tile);
                 given.Add(obj);
-            }
+            //}
         }
+
+        //Delete Object When Playing backward
     }
 
     public void ClearScene()

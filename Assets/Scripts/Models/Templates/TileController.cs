@@ -49,6 +49,33 @@ namespace Models
             tilemap = GetComponent<Tilemap>();
             StoreBuilding(gameController.TownHall0absPos, townHallController0);
             StoreBuilding(gameController.TownHall1absPos, townHallController1);
+            //System.Random random = new System.Random();
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < MAX_SIZE; j++)
+            //    {
+            //        for (int k = 0; k < MAX_SIZE; k++)
+            //        {
+            //            for (int l = 0; l < Edges; l++)
+            //            {
+            //                Pheromones[i, j, k, l] = random.Next(0, 100);
+            //            }
+            //        }
+            //    }
+            //}
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < MAX_SIZE; j++)
+            //    {
+            //        for (int k = 0; k < MAX_SIZE; k++)
+            //        {
+            //            for (int l = 0; l < Edges; l++)
+            //            {
+            //                Pheromones[i, j, k, l] = maxPh * Mathf.Exp(-Mathf.Pow((j - 10), 2) / 20 - Mathf.Pow((k - 10), 2) / 20);
+            //            }
+            //        }
+            //    }
+            //}
         }
         void Update()
         {

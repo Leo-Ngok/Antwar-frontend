@@ -65,6 +65,15 @@ namespace Models
             this.ant = (Ant)ant;
             this.tilemap = tilemap;
             gameObject.transform.position = Utilities.FromAbsCoordinate(this.ant.pos, tilemap);
+
+            SpriteRenderer sp = this.gameObject.GetComponent<SpriteRenderer>();
+            if (this.ant.player == 1)
+            {
+                sp.color = new Color(100, 0, 0);
+                this.gameObject.transform.Rotate(180.0f, 0.0f, 0.0f, Space.World);
+            }
+            else
+                sp.color = new Color(0, 0, 100);
         }
 
         public override void Set(Base ant)
